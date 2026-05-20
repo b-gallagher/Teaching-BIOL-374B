@@ -1,6 +1,0 @@
-"0","# Create habitat dataset with one observation per site"
-"0","habdata <- fishdata |>"
-"0","  # Use slice_head() to retain first observation at each site"
-"0","  slice_head(n = 1, by = SiteNumber) |>"
-"0","  # Remove fish taxonomic info since we are not using it"
-"0","  select(-c(CommonName:Type))"

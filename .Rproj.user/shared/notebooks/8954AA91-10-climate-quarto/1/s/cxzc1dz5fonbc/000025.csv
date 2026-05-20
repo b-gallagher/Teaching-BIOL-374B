@@ -1,5 +1,0 @@
-"0",""
-"0","# Make histogram of Effort_min"
-"0","ggplot(data = sculpins_v4, aes(x = Effort_min)) +"
-"0","  # Use geom_histogram for univariate data"
-"0","  geom_histogram()"

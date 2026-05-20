@@ -1,7 +1,0 @@
-"0","# Convert smallmouth into an sf object"
-"0","smallmouth <- smallmouth |>"
-"0","  # First, convert lat/lon to CRS 4326 in units of degrees"
-"0","  st_as_sf(coords = c(""Longitude_dd"", ""Latitude_dd""), "
-"0","           crs = 4326, remove = FALSE) |>"
-"0","  # Second, convert to CRS 9311 in units of meters"
-"0","  st_transform(crs = 9311)"

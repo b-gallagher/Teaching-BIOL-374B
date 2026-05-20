@@ -1,5 +1,0 @@
-"0","#> Data Wrangling -----"
-"0","# Subset columns with key taxonomic info"
-"0","fishdata |>"
-"0","  select(SampleID, Agency, SiteNumber, CollectionDate, CommonName, Count, "
-"0","         Species, Genus, Family, Order, Status, Type)"

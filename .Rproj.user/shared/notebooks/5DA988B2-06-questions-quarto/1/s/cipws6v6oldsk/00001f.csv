@@ -1,8 +1,0 @@
-"0",""
-"0","# Visualize Effort_min vs log10_LengthFished"
-"0","ggplot(data = rainbows_final, "
-"0","       aes(x = Effort_min, y = log10_LengthFished)) +"
-"0","  # Use scatter plot for numeric predictor"
-"0","  geom_point(alpha = 0.2) +"
-"0","  # Add linear trendline"
-"0","  geom_smooth(method = lm)"

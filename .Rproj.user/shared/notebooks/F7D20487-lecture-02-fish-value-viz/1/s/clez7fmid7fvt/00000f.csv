@@ -1,5 +1,0 @@
-"0","# Summarize and Plot Data -----"
-"0","# Show species observed in each sample"
-"0","fishdata |> "
-"0","  # Use count() to get number of rows for each sample and species"
-"0","  count(SampleID, CommonName)"

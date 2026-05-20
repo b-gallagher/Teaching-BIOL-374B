@@ -1,3 +1,0 @@
-"0","# Subset rows with game fish species in WA"
-"0","fishdata |>"
-"0","  filter(Type == ""Game"", State == ""WA"")"

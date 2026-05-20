@@ -1,5 +1,0 @@
-"0","#| echo: false"
-"0","#| out-width: ""90%"""
-"0","# Visualize fish counts"
-"0","ggplot(data = fishdata, aes(x = Count)) +"
-"0","  geom_histogram(bins = 100)"

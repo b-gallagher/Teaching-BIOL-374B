@@ -1,5 +1,0 @@
-"0",""
-"0","# Make histogram of Diameter_mm"
-"0","ggplot(data = rainbows_v2, aes(x = Diameter_mm)) +"
-"0","  # Use geom_histogram for univariate data"
-"0","  geom_histogram()"

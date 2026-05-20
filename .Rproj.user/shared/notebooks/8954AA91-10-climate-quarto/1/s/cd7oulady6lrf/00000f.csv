@@ -1,5 +1,0 @@
-"0","# Create new version of sculpin data with necessary columns"
-"0","sculpins_v3 <- sculpins_v2 |>"
-"0","  # Select ten columns from above"
-"0","  select(SiteNumber, CommonName, Count, MaxTemp_ws, Width_m, StreamOrder, "
-"0","         LengthFished_m, Effort_min, SampleTypeCode, geometry)"

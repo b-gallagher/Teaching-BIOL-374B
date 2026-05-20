@@ -1,7 +1,0 @@
-"0","# Remove NAs and non-independent obs from rainbow trout dataset "
-"0","rainbows_v2 <- rainbows_v1 |>"
-"0","  drop_na() |>"
-"0","  slice_head(n = 1, by = SiteNumber)"
-"0",""
-"0","# View updated version of rainbow trout dataset"
-"0","rainbows_v2"

@@ -1,3 +1,0 @@
-"0","# Run model using lm()"
-"0","mod <- lm(data = rainbows_final, "
-"0","          log_Count ~ log10_Diameter + SampleTypeCode + Effort_min)"

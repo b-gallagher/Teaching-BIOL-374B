@@ -1,5 +1,0 @@
-"0",""
-"0","# Make histogram of MaxTemp_ws"
-"0","ggplot(data = sculpins_v4, aes(x = MaxTemp_ws)) +"
-"0","  # Use geom_histogram for univariate data"
-"0","  geom_histogram()"

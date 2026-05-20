@@ -1,4 +1,0 @@
-"0","# Visualize SampleTypeCode vs Effort_min"
-"0","ggplot(data = rainbows_final, aes(x = SampleTypeCode, y = Effort_min)) +"
-"0","  # Use boxplot for categorical predictor"
-"0","  geom_boxplot()"

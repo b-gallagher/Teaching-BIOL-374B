@@ -1,6 +1,0 @@
-"0","#| echo: false"
-"0","# Read in fish data and select HUC columns"
-"0","fishdata |>"
-"0","  select(SiteNumber, HUC2:HUC8) |>"
-"0","  slice_head(n = 1, by = SiteNumber) |>"
-"0","  head()"

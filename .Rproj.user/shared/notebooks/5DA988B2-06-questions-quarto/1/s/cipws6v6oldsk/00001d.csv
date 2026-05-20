@@ -1,6 +1,0 @@
-"0",""
-"0","# Visualize SampleTypeCode vs log10_LengthFished"
-"0","ggplot(data = rainbows_final, "
-"0","       aes(x = SampleTypeCode, y = log10_LengthFished)) +"
-"0","  # Use boxplot for categorical predictor"
-"0","  geom_boxplot()"
