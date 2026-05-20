@@ -1,0 +1,20 @@
+"0","# Create new dataset that joins StreamCat data with sculpin data"
+"0","sculpins_v2 <- sculpins_v1 |>"
+"0","  left_join(scdata, by = join_by(COMID))"
+"0",""
+"0","# Inspect new version of sculpin dataset"
+"0","sculpins_v2 |>"
+"0","  select(SampleID, SiteNumber, CommonName, Count, MaxTemp_ws, geometry)"
+"1","Simple feature collection with 163 features and 5 fields"
+"1","
+"
+"1","Geometry type: POINT
+"
+"1","Dimension:     XY
+"
+"1","Bounding box:  "
+"1","xmin: -1850080 ymin: 2090094 xmax: 2135217 ymax: 2984737"
+"1","
+"
+"1","Projected CRS: NAD83 / Conus Albers
+"

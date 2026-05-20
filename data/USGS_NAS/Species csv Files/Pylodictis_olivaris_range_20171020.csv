@@ -1,0 +1,835 @@
+SPECIES_NAME,HUC8,NAME,ORIGIN,POINTDATA
+Pylodictis olivaris,03030003,Deep,Introduced,TRUE
+Pylodictis olivaris,03030004,Upper Cape Fear,Introduced,TRUE
+Pylodictis olivaris,03030005,Lower Cape Fear,Introduced,TRUE
+Pylodictis olivaris,03030007,Northeast Cape Fear,Introduced,FALSE
+Pylodictis olivaris,03040101,Upper Yadkin,Introduced,TRUE
+Pylodictis olivaris,03040103,Lower Yadkin,Introduced,TRUE
+Pylodictis olivaris,03040104,Upper Pee Dee,Introduced,TRUE
+Pylodictis olivaris,03040105,Rocky,Introduced,TRUE
+Pylodictis olivaris,06010202,Upper Little Tennessee,Native,TRUE
+Pylodictis olivaris,06010203,Tuckasegee,Native,FALSE
+Pylodictis olivaris,03050101,Upper Catawba,Introduced,FALSE
+Pylodictis olivaris,06010103,Watauga,Native,FALSE
+Pylodictis olivaris,06010105,Upper French Broad,Native,TRUE
+Pylodictis olivaris,06010106,Pigeon,Native,TRUE
+Pylodictis olivaris,06010108,Nolichucky,Native,TRUE
+Pylodictis olivaris,06010204,Lower Little Tennessee,Native,TRUE
+Pylodictis olivaris,03010102,Middle Roanoke,Introduced,FALSE
+Pylodictis olivaris,03010103,Upper Dan,Introduced,FALSE
+Pylodictis olivaris,03010104,Lower Dan,Introduced,TRUE
+Pylodictis olivaris,03010106,Roanoke Rapids,Introduced,FALSE
+Pylodictis olivaris,05050001,Upper New,Native,TRUE
+Pylodictis olivaris,10180014,Lower North Platte,Native,TRUE
+Pylodictis olivaris,10200101,Middle Platte-Buffalo,Native,FALSE
+Pylodictis olivaris,10200102,Wood,Native,FALSE
+Pylodictis olivaris,10200103,Middle Platte-Prairie,Native,TRUE
+Pylodictis olivaris,10200201,Lower Platte-Shell,Native,FALSE
+Pylodictis olivaris,10200202,Lower Platte,Native,TRUE
+Pylodictis olivaris,10200203,Salt,Native,TRUE
+Pylodictis olivaris,10210002,Dismal,Native,FALSE
+Pylodictis olivaris,10210004,South Loup,Native,FALSE
+Pylodictis olivaris,10210007,Lower North Loup,Native,FALSE
+Pylodictis olivaris,10210009,Loup,Native,TRUE
+Pylodictis olivaris,10210010,Cedar,Native,FALSE
+Pylodictis olivaris,10220001,Upper Elkhorn,Native,TRUE
+Pylodictis olivaris,10220002,North Fork Elkhorn,Native,FALSE
+Pylodictis olivaris,10220003,Lower Elkhorn,Native,TRUE
+Pylodictis olivaris,10220004,Logan,Native,TRUE
+Pylodictis olivaris,10240006,Little Nemaha,Native,TRUE
+Pylodictis olivaris,10250008,Medicine,Native,TRUE
+Pylodictis olivaris,10270201,Upper Big Blue,Native,FALSE
+Pylodictis olivaris,10270202,Middle Big Blue,Native,TRUE
+Pylodictis olivaris,10270203,West Fork Big Blue,Native,TRUE
+Pylodictis olivaris,10270204,Turkey,Native,TRUE
+Pylodictis olivaris,10240001,Keg-Weeping Water,Native,TRUE
+Pylodictis olivaris,10240008,Big Nemaha,Native,TRUE
+Pylodictis olivaris,10250009,Harlan County Reservoir,Native,TRUE
+Pylodictis olivaris,10270206,Upper Little Blue,Native,TRUE
+Pylodictis olivaris,10170101,Lewis and Clark Lake,Native,TRUE
+Pylodictis olivaris,02030105,Raritan,Introduced,FALSE
+Pylodictis olivaris,02040105,Middle Delaware-Musconetcong,Introduced,FALSE
+Pylodictis olivaris,02040201,Crosswicks-Neshaminy,Introduced,FALSE
+Pylodictis olivaris,02040202,Lower Delaware,Introduced,FALSE
+Pylodictis olivaris,13020211,Elephant Butte Reservoir,Native,FALSE
+Pylodictis olivaris,13030101,Caballo,Native,FALSE
+Pylodictis olivaris,13060003,Upper Pecos,Native,FALSE
+Pylodictis olivaris,13060007,Upper Pecos-Long Arroyo,Native,FALSE
+Pylodictis olivaris,13060011,Upper Pecos-Black,Native,FALSE
+Pylodictis olivaris,15040001,Upper Gila,Introduced,TRUE
+Pylodictis olivaris,15040002,Upper Gila-Mangas,Introduced,FALSE
+Pylodictis olivaris,13030102,El Paso-Las Cruces,Native,TRUE
+Pylodictis olivaris,04100007,Auglaize,Introduced,TRUE
+Pylodictis olivaris,04100009,Lower Maumee,Introduced,TRUE
+Pylodictis olivaris,04100010,Cedar-Portage,Introduced,TRUE
+Pylodictis olivaris,04100011,Sandusky,Introduced,TRUE
+Pylodictis olivaris,04100012,Huron-Vermilion,Introduced,TRUE
+Pylodictis olivaris,04110001,Black-Rocky,Introduced,TRUE
+Pylodictis olivaris,04110002,Cuyahoga,Introduced,TRUE
+Pylodictis olivaris,04110003,Ashtabula-Chagrin,Introduced,FALSE
+Pylodictis olivaris,05030204,Hocking,Native,TRUE
+Pylodictis olivaris,05040003,Walhonding,Native,TRUE
+Pylodictis olivaris,05040004,Muskingum,Native,TRUE
+Pylodictis olivaris,05040005,Wills,Native,TRUE
+Pylodictis olivaris,05040006,Licking,Native,TRUE
+Pylodictis olivaris,05060002,Lower Scioto,Native,TRUE
+Pylodictis olivaris,05060003,Paint,Native,TRUE
+Pylodictis olivaris,05090202,Little Miami,Native,TRUE
+Pylodictis olivaris,05080002,Lower Great Miami,Native,TRUE
+Pylodictis olivaris,05120101,Upper Wabash,Introduced,TRUE
+Pylodictis olivaris,04100006,Tiffin,Introduced,TRUE
+Pylodictis olivaris,11050001,Lower Cimarron-Eagle Chief,Native,TRUE
+Pylodictis olivaris,11050003,Lower Cimarron,Native,TRUE
+Pylodictis olivaris,11060006,Black Bear-Red Rock,Native,TRUE
+Pylodictis olivaris,11070105,Lower Verdigris,Native,TRUE
+Pylodictis olivaris,11070107,Bird,Native,TRUE
+Pylodictis olivaris,11070209,Lower Neosho,Native,TRUE
+Pylodictis olivaris,11090201,Lower Canadian-Deer,Introduced,TRUE
+Pylodictis olivaris,11090202,Lower Canadian-Walnut,Native,TRUE
+Pylodictis olivaris,11090203,Little,Native,TRUE
+Pylodictis olivaris,11090204,Lower Canadian,Native,TRUE
+Pylodictis olivaris,11100301,Middle North Canadian,Native,TRUE
+Pylodictis olivaris,11100302,Lower North Canadian,Native,TRUE
+Pylodictis olivaris,11100303,Deep Fork,Native,TRUE
+Pylodictis olivaris,11110101,Polecat-Snake,Native,TRUE
+Pylodictis olivaris,11110102,Dirty-Greenleaf,Native,TRUE
+Pylodictis olivaris,11120303,Lower North Fork Red,Native,TRUE
+Pylodictis olivaris,11130202,Cache,Native,TRUE
+Pylodictis olivaris,11130203,West Cache,Introduced,TRUE
+Pylodictis olivaris,11130208,Northern Beaver,Native,TRUE
+Pylodictis olivaris,11130302,Upper Washita,Native,TRUE
+Pylodictis olivaris,11130303,Middle Washita,Native,TRUE
+Pylodictis olivaris,11130304,Lower Washita,Native,TRUE
+Pylodictis olivaris,11140102,Blue,Native,TRUE
+Pylodictis olivaris,11140103,Muddy Boggy,Native,TRUE
+Pylodictis olivaris,11140104,Clear Boggy,Native,TRUE
+Pylodictis olivaris,11140107,Upper Little,Native,TRUE
+Pylodictis olivaris,11110103,Illinois,Native,TRUE
+Pylodictis olivaris,11110104,Robert S. Kerr Reservoir,Native,TRUE
+Pylodictis olivaris,11110105,Poteau,Native,TRUE
+Pylodictis olivaris,11140105,Kiamichi,Native,TRUE
+Pylodictis olivaris,11040002,Upper Cimarron,Introduced,FALSE
+Pylodictis olivaris,11060001,Kaw Lake,Native,TRUE
+Pylodictis olivaris,11060004,Lower Salt Fork Arkansas,Introduced,TRUE
+Pylodictis olivaris,11060005,Chikaskia,Native,TRUE
+Pylodictis olivaris,11070103,Middle Verdigris,Native,TRUE
+Pylodictis olivaris,11070106,Caney,Native,TRUE
+Pylodictis olivaris,11120302,Middle North Fork Red,Native,FALSE
+Pylodictis olivaris,11120304,Elm Fork Red,Native,FALSE
+Pylodictis olivaris,11130102,Blue-China,Native,TRUE
+Pylodictis olivaris,11130201,Farmers-Mud,Native,TRUE
+Pylodictis olivaris,11130301,Washita Headwaters,Native,TRUE
+Pylodictis olivaris,02040106,Lehigh,Introduced,FALSE
+Pylodictis olivaris,02040203,Schuylkill,Introduced,TRUE
+Pylodictis olivaris,02050107,Upper Susquehanna-Lackawanna,Introduced,FALSE
+Pylodictis olivaris,02050301,Lower Susquehanna-Penns,Introduced,FALSE
+Pylodictis olivaris,02050305,Lower Susquehanna-Swatara,Introduced,FALSE
+Pylodictis olivaris,05010003,Middle Allegheny-Tionesta,Native,FALSE
+Pylodictis olivaris,05010006,Middle Allegheny-Redbank,Native,FALSE
+Pylodictis olivaris,05010007,Conemaugh,Native,FALSE
+Pylodictis olivaris,05010008,Kiskiminetas,Native,FALSE
+Pylodictis olivaris,05010009,Lower Allegheny,Native,FALSE
+Pylodictis olivaris,02050306,Lower Susquehanna,Introduced,FALSE
+Pylodictis olivaris,05030102,Shenango,Native,FALSE
+Pylodictis olivaris,05020005,Lower Monongahela,Native,FALSE
+Pylodictis olivaris,05030101,Upper Ohio,Native,TRUE
+Pylodictis olivaris,05030106,Upper Ohio-Wheeling,Native,TRUE
+Pylodictis olivaris,03040202,Lynches,Introduced,TRUE
+Pylodictis olivaris,03040207,Carolina Coastal-Sampit,Introduced,FALSE
+Pylodictis olivaris,03050104,Wateree,Introduced,FALSE
+Pylodictis olivaris,03050110,Congaree,Introduced,TRUE
+Pylodictis olivaris,03050111,Lake Marion,Introduced,FALSE
+Pylodictis olivaris,03050112,Santee,Introduced,FALSE
+Pylodictis olivaris,03050201,Cooper,Introduced,FALSE
+Pylodictis olivaris,03140301,Upper Conecuh,Introduced,FALSE
+Pylodictis olivaris,03140304,Lower Conecuh,Introduced,TRUE
+Pylodictis olivaris,03150106,Middle Coosa,Native,TRUE
+Pylodictis olivaris,03150107,Lower Coosa,Native,TRUE
+Pylodictis olivaris,03150109,Middle Tallapoosa,Native,TRUE
+Pylodictis olivaris,03150110,Lower Tallapoosa,Native,TRUE
+Pylodictis olivaris,03150201,Upper Alabama,Native,FALSE
+Pylodictis olivaris,03150202,Cahaba,Native,TRUE
+Pylodictis olivaris,03150203,Middle Alabama,Native,TRUE
+Pylodictis olivaris,03150204,Lower Alabama,Native,TRUE
+Pylodictis olivaris,03160105,Luxapallila,Native,TRUE
+Pylodictis olivaris,03160107,Sipsey,Native,TRUE
+Pylodictis olivaris,03160109,Mulberry,Native,TRUE
+Pylodictis olivaris,03160110,Sipsey Fork,Native,TRUE
+Pylodictis olivaris,03160111,Locust,Native,TRUE
+Pylodictis olivaris,03160112,Upper Black Warrior,Native,TRUE
+Pylodictis olivaris,03160113,Lower Black Warrior,Native,FALSE
+Pylodictis olivaris,03160201,Middle Tombigbee-Chickasaw,Native,TRUE
+Pylodictis olivaris,03160203,Lower Tombigbee,Native,TRUE
+Pylodictis olivaris,03160204,Mobile-Tensaw,Native,TRUE
+Pylodictis olivaris,06030002,Wheeler Lake,Native,TRUE
+Pylodictis olivaris,06030006,Bear,Native,TRUE
+Pylodictis olivaris,03140106,Perdido,Introduced,TRUE
+Pylodictis olivaris,03130002,Middle Chattahoochee-Lake Harding,Introduced,FALSE
+Pylodictis olivaris,03130003,Middle Chattahoochee-Walter F,Introduced,FALSE
+Pylodictis olivaris,03150108,Upper Tallapoosa,Native,TRUE
+Pylodictis olivaris,03160106,Middle Tombigbee-Lubbub,Native,TRUE
+Pylodictis olivaris,03160108,Noxubee,Native,TRUE
+Pylodictis olivaris,03170002,Upper Chickasawhay,Native,TRUE
+Pylodictis olivaris,06030005,Pickwick Lake,Native,TRUE
+Pylodictis olivaris,06030001,Guntersville Lake,Native,FALSE
+Pylodictis olivaris,06030004,Lower Elk,Native,TRUE
+Pylodictis olivaris,08020205,L'Anguille,Native,TRUE
+Pylodictis olivaris,03050203,North Fork Edisto,Introduced,FALSE
+Pylodictis olivaris,03050204,South Fork Edisto,Introduced,FALSE
+Pylodictis olivaris,03050206,Edisto River,Introduced,FALSE
+Pylodictis olivaris,03060102,Tugaloo,Introduced,FALSE
+Pylodictis olivaris,03060103,Upper Savannah,Introduced,TRUE
+Pylodictis olivaris,03060106,Middle Savannah,Introduced,FALSE
+Pylodictis olivaris,03040201,Lower Pee Dee,Introduced,TRUE
+Pylodictis olivaris,03040203,Lumber,Introduced,TRUE
+Pylodictis olivaris,03040204,Little Pee Dee,Introduced,FALSE
+Pylodictis olivaris,03040206,Waccamaw,Introduced,TRUE
+Pylodictis olivaris,03050109,Saluda,Introduced,TRUE
+Pylodictis olivaris,03060101,Seneca,Introduced,FALSE
+Pylodictis olivaris,10160011,Lower James,Introduced,FALSE
+Pylodictis olivaris,05130106,Upper Cumberland-Cordell Hull Reservoir,Native,FALSE
+Pylodictis olivaris,05130108,Caney,Native,TRUE
+Pylodictis olivaris,05130201,Lower Cumberland-Old Hickory Lake,Native,TRUE
+Pylodictis olivaris,05130203,Stones,Native,FALSE
+Pylodictis olivaris,05130204,Harpeth,Native,TRUE
+Pylodictis olivaris,06010104,Holston,Native,TRUE
+Pylodictis olivaris,06010107,Lower French Broad,Native,TRUE
+Pylodictis olivaris,06010201,Watts Bar Lake,Native,TRUE
+Pylodictis olivaris,06010207,Lower Clinch,Native,FALSE
+Pylodictis olivaris,06010208,Emory,Native,TRUE
+Pylodictis olivaris,06020004,Sequatchie,Native,FALSE
+Pylodictis olivaris,06040001,Lower Tennessee-Beech,Native,TRUE
+Pylodictis olivaris,06040002,Upper Duck,Native,TRUE
+Pylodictis olivaris,06040003,Lower Duck,Native,TRUE
+Pylodictis olivaris,06040004,Buffalo,Native,TRUE
+Pylodictis olivaris,08010203,South Fork Obion,Native,FALSE
+Pylodictis olivaris,08010206,Forked Deer,Native,TRUE
+Pylodictis olivaris,08010209,Loosahatchie,Native,TRUE
+Pylodictis olivaris,06030003,Upper Elk,Native,TRUE
+Pylodictis olivaris,05130104,South Fork Cumberland,Native,TRUE
+Pylodictis olivaris,05130105,Obey,Native,TRUE
+Pylodictis olivaris,05130205,Lower Cumberland,Native,FALSE
+Pylodictis olivaris,06040005,Kentucky Lake,Native,FALSE
+Pylodictis olivaris,08010202,Obion,Native,TRUE
+Pylodictis olivaris,08010208,Lower Hatchie,Native,TRUE
+Pylodictis olivaris,08010211,Horn Lake-Nonconnah,Native,FALSE
+Pylodictis olivaris,06010205,Upper Clinch,Native,TRUE
+Pylodictis olivaris,06010206,Powell,Native,FALSE
+Pylodictis olivaris,08020301,Lower White-Bayou Des Arc,Native,FALSE
+Pylodictis olivaris,08020302,Cache,Native,TRUE
+Pylodictis olivaris,08020303,Lower White,Native,TRUE
+Pylodictis olivaris,08020304,Big,Native,TRUE
+Pylodictis olivaris,08020401,Lower Arkansas,Native,TRUE
+Pylodictis olivaris,08020402,Bayou Meto,Native,FALSE
+Pylodictis olivaris,08040101,Ouachita Headwaters,Native,TRUE
+Pylodictis olivaris,08040102,Upper Ouachita,Native,TRUE
+Pylodictis olivaris,08040103,Little Missouri,Native,FALSE
+Pylodictis olivaris,08040201,Lower Ouachita-Smackover,Native,TRUE
+Pylodictis olivaris,08040203,Upper Saline,Native,TRUE
+Pylodictis olivaris,08040204,Lower Saline,Native,TRUE
+Pylodictis olivaris,11010004,Middle White,Native,TRUE
+Pylodictis olivaris,11010005,Buffalo,Native,TRUE
+Pylodictis olivaris,11010009,Lower Black,Native,TRUE
+Pylodictis olivaris,11010010,Spring,Native,FALSE
+Pylodictis olivaris,11010012,Strawberry,Native,FALSE
+Pylodictis olivaris,11010013,Upper White-Village,Native,FALSE
+Pylodictis olivaris,11010014,Little Red,Native,TRUE
+Pylodictis olivaris,11110201,Frog-Mulberry,Native,TRUE
+Pylodictis olivaris,11110202,Dardanelle Reservoir,Native,TRUE
+Pylodictis olivaris,11110203,Lake Conway-Point Remove,Native,FALSE
+Pylodictis olivaris,11110204,Petit Jean,Native,TRUE
+Pylodictis olivaris,11110205,Cadron,Native,TRUE
+Pylodictis olivaris,11110206,Fourche La Fave,Native,TRUE
+Pylodictis olivaris,11110207,Lower Arkansas-Maumelle,Native,FALSE
+Pylodictis olivaris,11140109,Lower Little Arkansas,Native,TRUE
+Pylodictis olivaris,11140201,McKinney-Posten Bayous,Native,TRUE
+Pylodictis olivaris,11140205,Bodcau Bayou,Native,TRUE
+Pylodictis olivaris,08020203,Lower St. Francis,Native,TRUE
+Pylodictis olivaris,08020204,Little River Ditches,Native,TRUE
+Pylodictis olivaris,11010001,Beaver Reservoir,Native,TRUE
+Pylodictis olivaris,11010003,Bull Shoals Lake,Native,FALSE
+Pylodictis olivaris,11010006,North Fork White,Native,FALSE
+Pylodictis olivaris,11010007,Upper Black,Native,TRUE
+Pylodictis olivaris,11010011,Eleven Point,Native,FALSE
+Pylodictis olivaris,11140108,Mountain Fork,Native,TRUE
+Pylodictis olivaris,11070206,Lake O' The Cherokees,Native,TRUE
+Pylodictis olivaris,08010100,Lower Mississippi-Memphis,Native,TRUE
+Pylodictis olivaris,15030204,Bill Williams,Introduced,FALSE
+Pylodictis olivaris,15040005,Upper Gila-San Carlos Reservoir,Introduced,TRUE
+Pylodictis olivaris,15050100,Middle Gila,Introduced,FALSE
+Pylodictis olivaris,15050301,Upper Santa Cruz,Introduced,FALSE
+Pylodictis olivaris,15060102,White,Introduced,FALSE
+Pylodictis olivaris,15060103,Upper Salt,Introduced,TRUE
+Pylodictis olivaris,15060106,Lower Salt,Introduced,TRUE
+Pylodictis olivaris,15060202,Upper Verde,Introduced,TRUE
+Pylodictis olivaris,15070102,Aqua Fria,Introduced,FALSE
+Pylodictis olivaris,15070201,Lower Gila,Introduced,FALSE
+Pylodictis olivaris,15030107,Lower Colorado,Introduced,FALSE
+Pylodictis olivaris,15030108,Yuma Desert,Introduced,FALSE
+Pylodictis olivaris,11120301,Upper North Fork Red,Native,FALSE
+Pylodictis olivaris,11130103,North Pease,Native,FALSE
+Pylodictis olivaris,11130104,Middle Pease,Native,FALSE
+Pylodictis olivaris,11130105,Pease,Native,FALSE
+Pylodictis olivaris,11130204,North Wichita,Native,TRUE
+Pylodictis olivaris,11130205,South Wichita,Native,FALSE
+Pylodictis olivaris,11130206,Wichita,Native,TRUE
+Pylodictis olivaris,11130207,Southern Beaver,Native,FALSE
+Pylodictis olivaris,11130209,Little Wichita,Native,TRUE
+Pylodictis olivaris,11140106,Pecan-Waterhole,Native,TRUE
+Pylodictis olivaris,11140301,Sulphur Headwaters,Native,TRUE
+Pylodictis olivaris,11140303,White Oak Bayou,Native,FALSE
+Pylodictis olivaris,11140305,Lake O'the Pines,Native,FALSE
+Pylodictis olivaris,11140306,Caddo Lake,Native,TRUE
+Pylodictis olivaris,11140307,Little Cypress,Native,FALSE
+Pylodictis olivaris,12010001,Upper Sabine,Native,TRUE
+Pylodictis olivaris,12010002,Middle Sabine,Native,TRUE
+Pylodictis olivaris,12010003,Lake Fork,Native,FALSE
+Pylodictis olivaris,12020001,Upper Neches,Native,FALSE
+Pylodictis olivaris,12020002,Middle Neches,Native,FALSE
+Pylodictis olivaris,12020003,Lower Neches,Native,FALSE
+Pylodictis olivaris,12020004,Upper Angelina,Native,FALSE
+Pylodictis olivaris,12020005,Lower Angelina,Native,FALSE
+Pylodictis olivaris,12020006,Village,Native,TRUE
+Pylodictis olivaris,12020007,Pine Island Bayou,Native,TRUE
+Pylodictis olivaris,12030101,Upper West Fork Trinity,Native,TRUE
+Pylodictis olivaris,12030102,Lower West Fork Trinity,Native,FALSE
+Pylodictis olivaris,12030103,Elm Fork Trinity,Native,TRUE
+Pylodictis olivaris,12030104,Denton,Native,TRUE
+Pylodictis olivaris,12030105,Upper Trinity,Native,TRUE
+Pylodictis olivaris,12030106,East Fork Trinity,Native,TRUE
+Pylodictis olivaris,12030107,Cedar,Native,TRUE
+Pylodictis olivaris,12030108,Richland,Native,FALSE
+Pylodictis olivaris,12030109,Chambers,Native,TRUE
+Pylodictis olivaris,12030201,Lower Trinity-Tehuacana,Native,FALSE
+Pylodictis olivaris,12030202,Lower Trinity-Kickapoo,Native,TRUE
+Pylodictis olivaris,12030203,Lower Trinity,Native,TRUE
+Pylodictis olivaris,12040101,West Fork San Jacinto,Native,TRUE
+Pylodictis olivaris,12040102,Spring,Native,FALSE
+Pylodictis olivaris,12040103,East Fork San Jacinto,Native,FALSE
+Pylodictis olivaris,12040104,Buffalo-San Jacinto,Native,FALSE
+Pylodictis olivaris,12040202,East Galveston Bay,Native,TRUE
+Pylodictis olivaris,12040203,North Galveston Bay,Native,FALSE
+Pylodictis olivaris,12040204,West Galveston Bay,Native,FALSE
+Pylodictis olivaris,12040205,Austin-Oyster,Native,FALSE
+Pylodictis olivaris,12060101,Middle Brazos-Millers,Native,FALSE
+Pylodictis olivaris,12060102,Upper Clear Fork Brazos,Native,FALSE
+Pylodictis olivaris,12060103,Paint,Native,TRUE
+Pylodictis olivaris,12060104,Lower Clear Fork Brazos,Native,FALSE
+Pylodictis olivaris,12060105,Hubbard,Native,FALSE
+Pylodictis olivaris,12060201,Middle Brazos-Palo Pinto,Native,TRUE
+Pylodictis olivaris,12060202,Middle Brazos-Lake Whitney,Native,TRUE
+Pylodictis olivaris,12060203,Bosque,Native,TRUE
+Pylodictis olivaris,12060204,North Bosque,Native,TRUE
+Pylodictis olivaris,12070101,Lower Brazos-Little Brazos,Native,TRUE
+Pylodictis olivaris,12070102,Yegua,Native,TRUE
+Pylodictis olivaris,12070103,Navasota,Native,TRUE
+Pylodictis olivaris,12070104,Lower Brazos,Native,TRUE
+Pylodictis olivaris,12070201,Leon,Native,FALSE
+Pylodictis olivaris,12070202,Cowhouse,Native,FALSE
+Pylodictis olivaris,12070203,Lampasas,Native,TRUE
+Pylodictis olivaris,12070204,Little,Native,TRUE
+Pylodictis olivaris,12070205,San Gabriel,Native,TRUE
+Pylodictis olivaris,12090101,Middle Colorado-Elm,Native,TRUE
+Pylodictis olivaris,12090102,South Concho,Native,TRUE
+Pylodictis olivaris,12090103,Middle Concho,Native,FALSE
+Pylodictis olivaris,12090104,North Concho,Native,FALSE
+Pylodictis olivaris,12090105,Concho,Native,TRUE
+Pylodictis olivaris,12090106,Middle Colorado,Native,TRUE
+Pylodictis olivaris,12090107,Pecan Bayou,Native,FALSE
+Pylodictis olivaris,12090108,Jim Ned,Native,FALSE
+Pylodictis olivaris,12090109,San Saba,Native,TRUE
+Pylodictis olivaris,12090110,Brady,Native,FALSE
+Pylodictis olivaris,12090201,Buchanan-Lyndon B. Johnson Lakes,Native,FALSE
+Pylodictis olivaris,12090202,North Llano,Native,FALSE
+Pylodictis olivaris,12090204,Llano,Native,TRUE
+Pylodictis olivaris,12090205,Austin-Travis Lakes,Native,TRUE
+Pylodictis olivaris,12090206,Pedernales,Native,TRUE
+Pylodictis olivaris,12090301,Lower Colorado-Cummins,Native,TRUE
+Pylodictis olivaris,12090302,Lower Colorado,Native,FALSE
+Pylodictis olivaris,12090401,San Bernard,Native,FALSE
+Pylodictis olivaris,12090402,East Matagorda Bay,Native,FALSE
+Pylodictis olivaris,12100102,Navidad,Native,TRUE
+Pylodictis olivaris,12100201,Upper Guadalupe,Native,TRUE
+Pylodictis olivaris,12100202,Middle Guadalupe,Native,TRUE
+Pylodictis olivaris,12100203,San Marcos,Native,TRUE
+Pylodictis olivaris,12100204,Lower Guadalupe,Native,TRUE
+Pylodictis olivaris,12100301,Upper San Antonio,Native,FALSE
+Pylodictis olivaris,12100303,Lower San Antonio,Native,FALSE
+Pylodictis olivaris,12100304,Cibolo,Native,FALSE
+Pylodictis olivaris,15040004,San Francisco,Introduced,TRUE
+Pylodictis olivaris,12100401,East Matagorda Bay,Native,FALSE
+Pylodictis olivaris,12100402,West Matagorda Bay,Native,FALSE
+Pylodictis olivaris,12100405,Aransas Bay,Native,FALSE
+Pylodictis olivaris,12100406,Mission,Native,FALSE
+Pylodictis olivaris,12100407,Aransas,Native,FALSE
+Pylodictis olivaris,12110101,Nueces Headwaters,Native,TRUE
+Pylodictis olivaris,12110102,West Nueces,Native,FALSE
+Pylodictis olivaris,12110103,Upper Nueces,Native,TRUE
+Pylodictis olivaris,12110104,Turkey,Native,FALSE
+Pylodictis olivaris,12110105,Middle Nueces,Native,TRUE
+Pylodictis olivaris,12110106,Upper Frio,Native,FALSE
+Pylodictis olivaris,12110107,Hondo,Native,FALSE
+Pylodictis olivaris,12110108,Lower Frio,Native,TRUE
+Pylodictis olivaris,12110109,San Miguel,Native,FALSE
+Pylodictis olivaris,12110110,Atascosa,Native,FALSE
+Pylodictis olivaris,12110111,Lower Nueces,Native,TRUE
+Pylodictis olivaris,12110206,Palo Blanco,Native,FALSE
+Pylodictis olivaris,12110208,South Laguna Madre,Native,FALSE
+Pylodictis olivaris,13040100,Rio Grande-Fort Quitman,Native,TRUE
+Pylodictis olivaris,13040201,Cibolo-Red Light,Native,FALSE
+Pylodictis olivaris,13040202,Alamito,Native,FALSE
+Pylodictis olivaris,13040203,Black Hills-Fresno,Native,TRUE
+Pylodictis olivaris,13040204,Terlingua,Native,FALSE
+Pylodictis olivaris,13040205,Big Bend,Native,TRUE
+Pylodictis olivaris,13040206,Maravillas,Native,FALSE
+Pylodictis olivaris,13040207,Santiago Draw,Native,FALSE
+Pylodictis olivaris,13040208,Reagan-Sanderson,Native,TRUE
+Pylodictis olivaris,13040209,San Francisco,Native,FALSE
+Pylodictis olivaris,13040210,Lozier Canyon,Native,FALSE
+Pylodictis olivaris,13040211,Big Canyon,Native,FALSE
+Pylodictis olivaris,13040212,Amistad Reservoir,Native,TRUE
+Pylodictis olivaris,13040301,Upper Devils,Native,FALSE
+Pylodictis olivaris,13040302,Lower Devils,Native,TRUE
+Pylodictis olivaris,13040303,Dry Devils,Native,FALSE
+Pylodictis olivaris,13070002,Delaware,Native,FALSE
+Pylodictis olivaris,13070003,Toyah,Native,FALSE
+Pylodictis olivaris,13070004,Salt Draw,Native,FALSE
+Pylodictis olivaris,13070005,Barrilla Draw,Native,FALSE
+Pylodictis olivaris,13070006,Coyanosa-Hackberry Draws,Native,FALSE
+Pylodictis olivaris,13070008,Pecos,Native,FALSE
+Pylodictis olivaris,13070009,Tunas,Native,FALSE
+Pylodictis olivaris,13070010,Independence,Native,TRUE
+Pylodictis olivaris,13070011,Howard Draw,Native,FALSE
+Pylodictis olivaris,13070012,Lower Pecos,Native,TRUE
+Pylodictis olivaris,13080001,Elm-Sycamore,Native,TRUE
+Pylodictis olivaris,13080002,San Ambrosia-Santa Isabel,Native,TRUE
+Pylodictis olivaris,13080003,International Falcon Reservoir,Native,FALSE
+Pylodictis olivaris,13090001,Los Olmos,Native,FALSE
+Pylodictis olivaris,11140302,Lower Sulpher,Native,TRUE
+Pylodictis olivaris,12010004,Toledo Bend Reservoir,Native,TRUE
+Pylodictis olivaris,12040201,Sabine Lake,Native,FALSE
+Pylodictis olivaris,13070001,Lower Pecos-Red Bluff Reservoir,Native,FALSE
+Pylodictis olivaris,13070007,Landreth-Monument Draws,Native,FALSE
+Pylodictis olivaris,11100201,Lower Beaver,Introduced,FALSE
+Pylodictis olivaris,11100203,Lower Wolf,Introduced,TRUE
+Pylodictis olivaris,11130101,Groesbeck-Sandy,Native,TRUE
+Pylodictis olivaris,11130210,Lake Texoma,Native,TRUE
+Pylodictis olivaris,11140101,Bois D'arc-Island,Native,TRUE
+Pylodictis olivaris,04100004,St. Marys,Introduced,FALSE
+Pylodictis olivaris,11050002,Lower Cimarron-Skeleton,Native,TRUE
+Pylodictis olivaris,03050106,Lower Broad,Introduced,FALSE
+Pylodictis olivaris,03150105,Upper Coosa,Native,TRUE
+Pylodictis olivaris,08020100,Lower Mississippi-Helena,Native,TRUE
+Pylodictis olivaris,05130101,Upper Cumberland,Native,TRUE
+Pylodictis olivaris,06010102,South Fork Holston,Native,FALSE
+Pylodictis olivaris,15060203,Lower Verde,Introduced,TRUE
+Pylodictis olivaris,15030104,Imperial Reservoir,Introduced,TRUE
+Pylodictis olivaris,12090203,South Llano,Native,TRUE
+Pylodictis olivaris,12100101,Lavaca,Native,TRUE
+Pylodictis olivaris,12100302,Medina,Native,TRUE
+Pylodictis olivaris,05050008,Lower Kanawha,Native,TRUE
+Pylodictis olivaris,07060001,Coon-Yellow,Native,TRUE
+Pylodictis olivaris,07090005,Lower Rock,Native,TRUE
+Pylodictis olivaris,07130004,Mackinaw,Native,TRUE
+Pylodictis olivaris,17050117,Lower Malheur,Introduced,FALSE
+Pylodictis olivaris,11030016,Ninnescah,Native,TRUE
+Pylodictis olivaris,11070202,Upper Cottonwood,Native,TRUE
+Pylodictis olivaris,08070205,Tangipahoa,Native,FALSE
+Pylodictis olivaris,10290102,Lower Marais Des Cygnes,Native,TRUE
+Pylodictis olivaris,03170005,Lower Leaf,Native,TRUE
+Pylodictis olivaris,08030203,Yocona,Native,FALSE
+Pylodictis olivaris,03020202,Middle Neuse,Introduced,FALSE
+Pylodictis olivaris,18070302,Santa Margarita,Introduced,FALSE
+Pylodictis olivaris,18100204,Salton Sea,Introduced,FALSE
+Pylodictis olivaris,15030101,Havasu-Mohave Lakes,Introduced,FALSE
+Pylodictis olivaris,04120200,Lake Erie,Introduced,TRUE
+Pylodictis olivaris,10190003,Middle South Platte-Cherry Creek,Introduced,FALSE
+Pylodictis olivaris,11020002,Upper Arkansas,Introduced,FALSE
+Pylodictis olivaris,11020009,Upper Arkansas-John Martin Reservoir,Introduced,FALSE
+Pylodictis olivaris,02080105,Mattaponi,Introduced,FALSE
+Pylodictis olivaris,02080106,Pamunkey,Introduced,FALSE
+Pylodictis olivaris,02080201,Upper James,Introduced,FALSE
+Pylodictis olivaris,02080203,Middle James-Buffalo,Introduced,TRUE
+Pylodictis olivaris,02080205,Middle James-Willis,Introduced,TRUE
+Pylodictis olivaris,02080206,Lower James,Introduced,FALSE
+Pylodictis olivaris,03010101,Upper Roanoke,Introduced,TRUE
+Pylodictis olivaris,03010105,Banister,Introduced,TRUE
+Pylodictis olivaris,05070202,Upper Levisa,Native,TRUE
+Pylodictis olivaris,02070010,Middle Potomac-Anacostia-Occoquan,Introduced,FALSE
+Pylodictis olivaris,06010101,North Fork Holston,Native,FALSE
+Pylodictis olivaris,05050002,Middle New,Native,TRUE
+Pylodictis olivaris,04030201,Upper Fox,Introduced,TRUE
+Pylodictis olivaris,04030202,Wolf,Introduced,TRUE
+Pylodictis olivaris,04030203,Lake Winnebago,Introduced,FALSE
+Pylodictis olivaris,04030204,Lower Fox,Introduced,TRUE
+Pylodictis olivaris,04040003,Milwaukee,Introduced,FALSE
+Pylodictis olivaris,07040005,Trempealeau,Native,FALSE
+Pylodictis olivaris,07040007,Black,Native,FALSE
+Pylodictis olivaris,07050005,Lower Chippewa,Native,TRUE
+Pylodictis olivaris,07050006,Eau Claire,Native,FALSE
+Pylodictis olivaris,07050007,Red Cedar,Native,FALSE
+Pylodictis olivaris,07070003,Castle Rock,Native,FALSE
+Pylodictis olivaris,07070004,Baraboo,Native,FALSE
+Pylodictis olivaris,07070005,Lower Wisconsin,Native,TRUE
+Pylodictis olivaris,07090001,Upper Rock,Introduced,TRUE
+Pylodictis olivaris,07090002,Middle Rock,Introduced,TRUE
+Pylodictis olivaris,07030005,Lower St. Croix,Native,TRUE
+Pylodictis olivaris,05020002,West Fork,Native,FALSE
+Pylodictis olivaris,05030203,Little Kanawha,Native,TRUE
+Pylodictis olivaris,05050003,Greenbrier,Native,FALSE
+Pylodictis olivaris,05050004,Lower New,Native,TRUE
+Pylodictis olivaris,05050005,Gauley,Native,TRUE
+Pylodictis olivaris,05050006,Upper Kanawha,Native,TRUE
+Pylodictis olivaris,05050007,Elk,Native,TRUE
+Pylodictis olivaris,05050009,Coal,Native,FALSE
+Pylodictis olivaris,10250003,South Fork Republican,Introduced,FALSE
+Pylodictis olivaris,03120003,Lower Ochlockonee,Introduced,FALSE
+Pylodictis olivaris,03130011,Apalachicola,Introduced,TRUE
+Pylodictis olivaris,03140105,Pensacola Bay,Introduced,FALSE
+Pylodictis olivaris,03130012,Chipola,Introduced,TRUE
+Pylodictis olivaris,03140103,Yellow,Introduced,FALSE
+Pylodictis olivaris,03140203,Lower Choctawhatchee,Introduced,FALSE
+Pylodictis olivaris,03140305,Escambia,Introduced,TRUE
+Pylodictis olivaris,03130004,Lower Chattahoochee,Introduced,FALSE
+Pylodictis olivaris,03060105,Little,Introduced,FALSE
+Pylodictis olivaris,05070101,Upper Guyandotte,Native,TRUE
+Pylodictis olivaris,05070102,Lower Guyandotte,Native,TRUE
+Pylodictis olivaris,05090102,Twelvepole,Native,FALSE
+Pylodictis olivaris,05030201,Little Muskingum-Middle Island,Native,TRUE
+Pylodictis olivaris,05030202,Upper Ohio-Shade,Native,TRUE
+Pylodictis olivaris,05090101,Raccoon-Symmes,Native,TRUE
+Pylodictis olivaris,05070201,Tug,Native,TRUE
+Pylodictis olivaris,03070101,Upper Oconee,Introduced,FALSE
+Pylodictis olivaris,03070102,Lower Oconee,Introduced,FALSE
+Pylodictis olivaris,03070103,Upper Ocmulgee,Introduced,TRUE
+Pylodictis olivaris,03070104,Lower Ocmulgee,Introduced,TRUE
+Pylodictis olivaris,03070106,Altamaha,Introduced,FALSE
+Pylodictis olivaris,03070107,Ohoopee,Introduced,FALSE
+Pylodictis olivaris,03070201,Satilla,Introduced,FALSE
+Pylodictis olivaris,03120002,Upper Ochlockonee,Introduced,FALSE
+Pylodictis olivaris,03130001,Upper Chattahoochee,Introduced,FALSE
+Pylodictis olivaris,03130005,Upper Flint,Introduced,TRUE
+Pylodictis olivaris,03130006,Middle Flint,Introduced,TRUE
+Pylodictis olivaris,03130008,Lower Flint,Introduced,FALSE
+Pylodictis olivaris,03130010,Spring,Introduced,FALSE
+Pylodictis olivaris,03150101,Conasauga,Native,TRUE
+Pylodictis olivaris,03150102,Coosawattee,Native,TRUE
+Pylodictis olivaris,03150103,Oostanaula,Native,FALSE
+Pylodictis olivaris,03150104,Etowah,Native,TRUE
+Pylodictis olivaris,06020003,Ocoee,Native,TRUE
+Pylodictis olivaris,06020001,Middle Tennessee-Chickamauga,Native,TRUE
+Pylodictis olivaris,06020002,Hiwassee,Native,TRUE
+Pylodictis olivaris,07060004,Turkey,Native,FALSE
+Pylodictis olivaris,07060006,Maquoketa,Native,TRUE
+Pylodictis olivaris,07080102,Upper Wapsipinicon,Native,FALSE
+Pylodictis olivaris,07080103,Lower Wapsipinicon,Native,FALSE
+Pylodictis olivaris,07080105,South Skunk,Native,TRUE
+Pylodictis olivaris,07080106,North Skunk,Native,TRUE
+Pylodictis olivaris,07080107,Skunk,Native,TRUE
+Pylodictis olivaris,07080205,Middle Cedar,Native,TRUE
+Pylodictis olivaris,07080206,Lower Cedar,Native,TRUE
+Pylodictis olivaris,07080207,Upper Iowa,Native,FALSE
+Pylodictis olivaris,07080208,Middle Iowa,Native,FALSE
+Pylodictis olivaris,07080209,Lower Iowa,Native,TRUE
+Pylodictis olivaris,07100004,Middle Des Moines,Native,FALSE
+Pylodictis olivaris,07100005,Boone,Native,FALSE
+Pylodictis olivaris,07100006,North Raccoon,Native,FALSE
+Pylodictis olivaris,07100007,South Raccoon,Native,TRUE
+Pylodictis olivaris,07100008,Lake Red Rock,Native,TRUE
+Pylodictis olivaris,07100009,Lower Des Moines,Native,TRUE
+Pylodictis olivaris,10230003,Little Sioux,Native,FALSE
+Pylodictis olivaris,10230004,Monona-Harrison Ditch,Native,FALSE
+Pylodictis olivaris,10240002,West Nishnabotna,Native,FALSE
+Pylodictis olivaris,07060005,Apple-Plum,Native,TRUE
+Pylodictis olivaris,10280102,Thompson,Native,TRUE
+Pylodictis olivaris,10230001,Blackbird-Soldier,Native,TRUE
+Pylodictis olivaris,10230006,Big Papillion-Mosquito,Native,FALSE
+Pylodictis olivaris,10170203,Lower Big Sioux,Native,TRUE
+Pylodictis olivaris,07060003,Grant-Little Maquoketa,Native,TRUE
+Pylodictis olivaris,05120109,Vermilion,Native,TRUE
+Pylodictis olivaris,05120112,Embarras,Native,TRUE
+Pylodictis olivaris,05120114,Little Wabash,Native,TRUE
+Pylodictis olivaris,05120115,Skillet,Native,TRUE
+Pylodictis olivaris,05140204,Saline,Native,TRUE
+Pylodictis olivaris,07120005,Upper Illinois,Introduced,TRUE
+Pylodictis olivaris,07120007,Lower Fox,Native,TRUE
+Pylodictis olivaris,07130003,Lower Illinois-Lake Chautauqua,Native,TRUE
+Pylodictis olivaris,07130005,Spoon,Native,TRUE
+Pylodictis olivaris,07130006,Upper Sangamon,Native,TRUE
+Pylodictis olivaris,07130007,South Fork Sangamon,Native,TRUE
+Pylodictis olivaris,17050103,Middle Snake-Succor,Introduced,FALSE
+Pylodictis olivaris,17050115,Middle Snake-Payette,Introduced,TRUE
+Pylodictis olivaris,07130008,Lower Sangamon,Native,TRUE
+Pylodictis olivaris,07130009,Salt,Native,TRUE
+Pylodictis olivaris,07130010,La Moine,Native,TRUE
+Pylodictis olivaris,07130011,Lower Illinois,Native,TRUE
+Pylodictis olivaris,07130012,Macoupin,Native,TRUE
+Pylodictis olivaris,07140106,Big Muddy,Native,TRUE
+Pylodictis olivaris,07140108,Cache,Native,TRUE
+Pylodictis olivaris,07140201,Upper Kaskaskia,Native,TRUE
+Pylodictis olivaris,07140202,Middle Kaskaskia,Native,TRUE
+Pylodictis olivaris,07140203,Shoal,Native,TRUE
+Pylodictis olivaris,07140204,Lower Kaskaskia,Native,TRUE
+Pylodictis olivaris,07080101,Copperas-Duck,Native,TRUE
+Pylodictis olivaris,07080104,Flint-Henderson,Native,TRUE
+Pylodictis olivaris,05120113,Lower Wabash,Native,TRUE
+Pylodictis olivaris,07120002,Iroquois,Native,TRUE
+Pylodictis olivaris,07120003,Chicago,Introduced,FALSE
+Pylodictis olivaris,05140203,Lower Ohio-Bay,Native,TRUE
+Pylodictis olivaris,07110004,The Sny,Native,TRUE
+Pylodictis olivaris,07110009,Peruque-Piasa,Native,TRUE
+Pylodictis olivaris,07140101,Cahokia-Joachim,Native,TRUE
+Pylodictis olivaris,07140105,Upper Mississippi-Cape Girardeau,Native,TRUE
+Pylodictis olivaris,07090003,Pecatonica,Native,TRUE
+Pylodictis olivaris,07090004,Sugar,Native,FALSE
+Pylodictis olivaris,07120004,Des Plaines,Introduced,TRUE
+Pylodictis olivaris,07120006,Upper Fox,Introduced,TRUE
+Pylodictis olivaris,04040001,Little Calumet-Galien,Introduced,TRUE
+Pylodictis olivaris,04100005,Upper Maumee,Introduced,TRUE
+Pylodictis olivaris,05080003,Whitewater,Native,TRUE
+Pylodictis olivaris,05120102,Salamonie,Native,FALSE
+Pylodictis olivaris,05120104,Eel,Native,FALSE
+Pylodictis olivaris,05120105,Middle Wabash-Deer,Native,FALSE
+Pylodictis olivaris,05120106,Tippecanoe,Native,TRUE
+Pylodictis olivaris,05120107,Wildcat,Native,FALSE
+Pylodictis olivaris,05120110,Sugar,Native,FALSE
+Pylodictis olivaris,05120201,Upper White,Native,FALSE
+Pylodictis olivaris,05120202,Lower White,Native,TRUE
+Pylodictis olivaris,05120203,Eel,Native,TRUE
+Pylodictis olivaris,05120204,Driftwood,Native,FALSE
+Pylodictis olivaris,05120205,Flatrock-Haw,Native,FALSE
+Pylodictis olivaris,05120206,Upper East Fork White,Native,FALSE
+Pylodictis olivaris,05120207,Muscatatuck,Native,FALSE
+Pylodictis olivaris,05120208,Lower East Fork White,Native,TRUE
+Pylodictis olivaris,05120209,Patoka,Native,FALSE
+Pylodictis olivaris,05120108,Middle Wabash-Little Vermilion,Native,FALSE
+Pylodictis olivaris,05120111,Middle Wabash-Busseron,Native,TRUE
+Pylodictis olivaris,07120001,Kankakee,Native,TRUE
+Pylodictis olivaris,05140101,Silver-Little Kentucky,Native,TRUE
+Pylodictis olivaris,04050001,St. Joseph,Introduced,FALSE
+Pylodictis olivaris,04100003,St. Joseph,Introduced,FALSE
+Pylodictis olivaris,05090203,Middle Ohio-Laughery,Native,TRUE
+Pylodictis olivaris,05120103,Mississinewa,Native,TRUE
+Pylodictis olivaris,10250017,Lower Republican,Native,TRUE
+Pylodictis olivaris,10260003,Upper Smoky Hill,Introduced,FALSE
+Pylodictis olivaris,10260006,Middle Smoky Hill,Native,TRUE
+Pylodictis olivaris,10260007,Big,Native,TRUE
+Pylodictis olivaris,10260008,Lower Smoky Hill,Introduced,TRUE
+Pylodictis olivaris,10260009,Upper Saline,Native,TRUE
+Pylodictis olivaris,10260010,Lower Saline,Native,TRUE
+Pylodictis olivaris,10260012,Lower North Fork Solomon,Native,TRUE
+Pylodictis olivaris,10260013,Upper South Fork Solomon,Introduced,TRUE
+Pylodictis olivaris,10260015,Solomon,Introduced,TRUE
+Pylodictis olivaris,10270101,Upper Kansas,Native,TRUE
+Pylodictis olivaris,10270102,Middle Kansas,Native,TRUE
+Pylodictis olivaris,10270103,Delaware,Native,TRUE
+Pylodictis olivaris,10270104,Lower Kansas,Native,TRUE
+Pylodictis olivaris,10290101,Upper Marais Des Cygnes,Native,TRUE
+Pylodictis olivaris,11030004,Coon-Pickerel,Introduced,TRUE
+Pylodictis olivaris,11030010,Gar-Peace,Native,TRUE
+Pylodictis olivaris,11030012,Little Arkansas,Native,TRUE
+Pylodictis olivaris,11030013,Middle Arkansas-Slate,Native,TRUE
+Pylodictis olivaris,11030014,North Fork Ninnescah,Native,TRUE
+Pylodictis olivaris,11030015,South Fork Ninnescah,Native,TRUE
+Pylodictis olivaris,11030017,Upper Walnut River,Native,TRUE
+Pylodictis olivaris,11030018,Lower Walnut River,Native,TRUE
+Pylodictis olivaris,11070101,Upper Verdigris,Native,TRUE
+Pylodictis olivaris,11070102,Fall,Native,TRUE
+Pylodictis olivaris,11070104,Elk,Native,TRUE
+Pylodictis olivaris,11070201,Neosho Headwaters,Native,TRUE
+Pylodictis olivaris,11070203,Lower Cottonwood,Native,TRUE
+Pylodictis olivaris,11070204,Upper Neosho,Native,TRUE
+Pylodictis olivaris,11070205,Middle Neosho,Native,TRUE
+Pylodictis olivaris,17050201,Brownlee Reservoir,Introduced,TRUE
+Pylodictis olivaris,17070101,Middle Columbia-Lake Wallula,Introduced,FALSE
+Pylodictis olivaris,10300101,Lower Missouri-Crooked,Native,TRUE
+Pylodictis olivaris,11070207,Spring,Native,TRUE
+Pylodictis olivaris,10240005,Tarkio-Wolf,Native,TRUE
+Pylodictis olivaris,10240007,South Fork Big Nemaha,Native,TRUE
+Pylodictis olivaris,10250016,Middle Republican,Native,TRUE
+Pylodictis olivaris,10270205,Lower Big Blue,Native,TRUE
+Pylodictis olivaris,10270207,Lower Little Blue,Native,TRUE
+Pylodictis olivaris,05070203,Lower Levisa,Native,TRUE
+Pylodictis olivaris,05070204,Big Sandy,Native,FALSE
+Pylodictis olivaris,05090104,Little Sandy,Native,TRUE
+Pylodictis olivaris,05100101,Licking,Native,TRUE
+Pylodictis olivaris,05100102,South Fork Licking,Native,FALSE
+Pylodictis olivaris,05100201,North Fork Kentucky,Native,TRUE
+Pylodictis olivaris,05100202,Middle Fork Kentucky,Native,TRUE
+Pylodictis olivaris,05100203,South Fork Kentucky,Native,TRUE
+Pylodictis olivaris,05100204,Upper Kentucky,Native,FALSE
+Pylodictis olivaris,05100205,Lower Kentucky,Native,FALSE
+Pylodictis olivaris,05110001,Upper Green,Native,TRUE
+Pylodictis olivaris,05110002,Barren,Native,TRUE
+Pylodictis olivaris,05110003,Middle Green,Native,TRUE
+Pylodictis olivaris,05110004,Rough,Native,FALSE
+Pylodictis olivaris,05110005,Lower Green,Native,TRUE
+Pylodictis olivaris,05110006,Pond,Native,FALSE
+Pylodictis olivaris,05130102,Rockcastle,Native,FALSE
+Pylodictis olivaris,05130103,Upper Cumberland-Lake Cumberland,Native,TRUE
+Pylodictis olivaris,05140102,Salt,Native,TRUE
+Pylodictis olivaris,05140103,Rolling Fork,Native,TRUE
+Pylodictis olivaris,05140205,Tradewater,Native,FALSE
+Pylodictis olivaris,06040006,Lower Tennessee,Native,TRUE
+Pylodictis olivaris,05140206,Lower Ohio,Native,TRUE
+Pylodictis olivaris,05140104,Blue-Sinking,Native,TRUE
+Pylodictis olivaris,05140201,Lower Ohio-Little Pigeon,Native,TRUE
+Pylodictis olivaris,05140202,Highland-Pigeon,Native,TRUE
+Pylodictis olivaris,05090103,Little Scioto-Tygarts,Native,TRUE
+Pylodictis olivaris,05090201,Ohio Brush-Whiteoak,Native,TRUE
+Pylodictis olivaris,08010201,Bayou De Chien-Mayfield,Native,TRUE
+Pylodictis olivaris,08040207,Lower Ouachita,Native,TRUE
+Pylodictis olivaris,08040301,Lower Red,Native,TRUE
+Pylodictis olivaris,08040302,Castor,Native,FALSE
+Pylodictis olivaris,08040303,Dugdemona,Native,FALSE
+Pylodictis olivaris,08040304,Little,Native,TRUE
+Pylodictis olivaris,08040305,Black,Native,TRUE
+Pylodictis olivaris,08040306,Bayou Cocodrie,Native,FALSE
+Pylodictis olivaris,08050003,Tensas,Native,FALSE
+Pylodictis olivaris,08070100,Lower Mississippi-Baton Rouge,Native,TRUE
+Pylodictis olivaris,08070203,Tickfaw,Native,FALSE
+Pylodictis olivaris,08070204,Lake Maurepas,Native,TRUE
+Pylodictis olivaris,08070300,Lower Grand,Native,FALSE
+Pylodictis olivaris,08080101,Atchafalaya,Native,TRUE
+Pylodictis olivaris,08080102,Bayou Teche,Native,TRUE
+Pylodictis olivaris,08080103,Vermilion,Native,FALSE
+Pylodictis olivaris,08080201,Mermentau Headwaters,Native,FALSE
+Pylodictis olivaris,08080202,Mermentau,Native,TRUE
+Pylodictis olivaris,08080203,Upper Calcasieu,Native,TRUE
+Pylodictis olivaris,08080204,Whisky Chitto,Native,TRUE
+Pylodictis olivaris,08080205,West Fork Calcasieu,Native,FALSE
+Pylodictis olivaris,08080206,Lower Calcasieu,Native,FALSE
+Pylodictis olivaris,08090100,Lower Mississippi-New Orleans,Native,TRUE
+Pylodictis olivaris,08090201,Liberty Bayou-Tchefuncta,Native,TRUE
+Pylodictis olivaris,08090203,Eastern Louisiana Coastal,Native,TRUE
+Pylodictis olivaris,08090301,East Central Louisiana Coastal,Native,TRUE
+Pylodictis olivaris,08090302,West Central Louisiana Coastal,Native,FALSE
+Pylodictis olivaris,11140202,Middle Red-Coushatta,Native,FALSE
+Pylodictis olivaris,11140204,Red Chute,Native,FALSE
+Pylodictis olivaris,11140206,Bayou Pierre,Native,FALSE
+Pylodictis olivaris,11140207,Lower Red-Lake Iatt,Native,TRUE
+Pylodictis olivaris,11140208,Saline Bayou,Native,TRUE
+Pylodictis olivaris,11140209,Black Lake Bayou,Native,FALSE
+Pylodictis olivaris,08040202,Lower Ouachita-Bayou De Loutre,Native,TRUE
+Pylodictis olivaris,08040205,Bayou Bartholomew,Native,TRUE
+Pylodictis olivaris,08040206,Bayou D'Arbonne,Native,FALSE
+Pylodictis olivaris,08050001,Boeuf,Native,TRUE
+Pylodictis olivaris,08050002,Bayou Macon,Native,FALSE
+Pylodictis olivaris,11140203,Loggy Bayou,Native,FALSE
+Pylodictis olivaris,03180005,Bogue Chitto,Native,TRUE
+Pylodictis olivaris,08030208,Lower Yazoo,Native,TRUE
+Pylodictis olivaris,08030209,Deer-Steele,Native,TRUE
+Pylodictis olivaris,08060100,Lower Mississippi-Natchez,Native,TRUE
+Pylodictis olivaris,08070201,Bayou Sara-Thompson,Native,TRUE
+Pylodictis olivaris,08070202,Amite,Native,TRUE
+Pylodictis olivaris,08030100,Lower Mississippi-Greenville,Native,TRUE
+Pylodictis olivaris,12010005,Lower Sabine,Native,TRUE
+Pylodictis olivaris,11140304,Cross Bayou,Native,FALSE
+Pylodictis olivaris,04050002,Black-Macatawa,Introduced,FALSE
+Pylodictis olivaris,04050003,Kalamazoo,Introduced,TRUE
+Pylodictis olivaris,04050004,Upper Grand,Introduced,FALSE
+Pylodictis olivaris,04050005,Maple,Introduced,FALSE
+Pylodictis olivaris,04050006,Lower Grand,Introduced,TRUE
+Pylodictis olivaris,04050007,Thornapple,Introduced,FALSE
+Pylodictis olivaris,04060101,Pere Marquette-White,Introduced,FALSE
+Pylodictis olivaris,04090004,Detroit,Introduced,FALSE
+Pylodictis olivaris,07010204,Crow,Introduced,FALSE
+Pylodictis olivaris,07010205,South Fork Crow,Native,FALSE
+Pylodictis olivaris,07010206,Twin Cities,Native,TRUE
+Pylodictis olivaris,07010207,Rum,Native,FALSE
+Pylodictis olivaris,07020006,Redwood,Native,TRUE
+Pylodictis olivaris,07020007,Middle Minnesota,Native,TRUE
+Pylodictis olivaris,07020008,Cottonwood,Native,FALSE
+Pylodictis olivaris,07020010,Watonwan,Native,FALSE
+Pylodictis olivaris,07020012,Lower Minnesota,Introduced,TRUE
+Pylodictis olivaris,07040002,Cannon,Native,FALSE
+Pylodictis olivaris,07040004,Zumbro,Native,FALSE
+Pylodictis olivaris,07040001,Rush-Vermillion,Native,TRUE
+Pylodictis olivaris,07040003,Buffalo-Whitewater,Native,TRUE
+Pylodictis olivaris,07040006,La Crosse-Pine,Native,TRUE
+Pylodictis olivaris,07110003,South Fabius,Native,TRUE
+Pylodictis olivaris,07110005,North Fork Salt,Native,TRUE
+Pylodictis olivaris,07110006,South Fork Salt,Native,TRUE
+Pylodictis olivaris,07110007,Salt,Native,TRUE
+Pylodictis olivaris,07110008,Cuivre,Native,TRUE
+Pylodictis olivaris,07140102,Meramec,Native,FALSE
+Pylodictis olivaris,07140103,Bourbeuse,Native,FALSE
+Pylodictis olivaris,07140104,Big,Native,TRUE
+Pylodictis olivaris,07140107,Whitewater,Native,FALSE
+Pylodictis olivaris,08020201,New Madrid-St. Johns,Native,FALSE
+Pylodictis olivaris,08020202,Upper St. Francis,Native,FALSE
+Pylodictis olivaris,10280202,Lower Chariton,Native,FALSE
+Pylodictis olivaris,10290106,Sac,Native,FALSE
+Pylodictis olivaris,10290108,South Grand,Native,TRUE
+Pylodictis olivaris,10290109,Lake of the Ozarks,Native,FALSE
+Pylodictis olivaris,10290110,Niangua,Native,FALSE
+Pylodictis olivaris,10290111,Lower Osage,Native,TRUE
+Pylodictis olivaris,10290201,Upper Gasconade,Native,FALSE
+Pylodictis olivaris,10290202,Big Piney,Native,FALSE
+Pylodictis olivaris,10290203,Lower Gasconade,Native,FALSE
+Pylodictis olivaris,10300102,Lower Missouri-Moreau,Native,TRUE
+Pylodictis olivaris,10300103,Lamine,Native,TRUE
+Pylodictis olivaris,10300200,Lower Missouri,Native,TRUE
+Pylodictis olivaris,11010002,James,Native,FALSE
+Pylodictis olivaris,11010008,Current,Native,TRUE
+Pylodictis olivaris,10240010,Nodaway,Native,FALSE
+Pylodictis olivaris,10240012,Platte,Native,TRUE
+Pylodictis olivaris,10280101,Upper Grand,Native,TRUE
+Pylodictis olivaris,10280201,Upper Chariton,Native,TRUE
+Pylodictis olivaris,10240011,Independence-Sugar,Native,TRUE
+Pylodictis olivaris,10290103,Little Osage,Native,TRUE
+Pylodictis olivaris,10290104,Marmaton,Native,TRUE
+Pylodictis olivaris,11070208,Elk,Native,FALSE
+Pylodictis olivaris,03160102,Town,Native,FALSE
+Pylodictis olivaris,03160104,Tibbee,Native,TRUE
+Pylodictis olivaris,03170001,Chunky-Okatibbee,Native,TRUE
+Pylodictis olivaris,03170006,Pascagoula,Native,TRUE
+Pylodictis olivaris,03180001,Upper Pearl,Native,TRUE
+Pylodictis olivaris,03180002,Middle Pearl-Strong,Native,TRUE
+Pylodictis olivaris,03180003,Middle Pearl-Silver,Native,TRUE
+Pylodictis olivaris,08030201,Little Tallahatchie,Native,TRUE
+Pylodictis olivaris,08030202,Tallahatchie,Native,FALSE
+Pylodictis olivaris,08030204,Coldwater,Native,TRUE
+Pylodictis olivaris,08030205,Yalobusha,Native,TRUE
+Pylodictis olivaris,08030206,Upper Yazoo,Native,TRUE
+Pylodictis olivaris,08030207,Big Sunflower,Native,TRUE
+Pylodictis olivaris,08060201,Upper Big Black,Native,TRUE
+Pylodictis olivaris,08060202,Lower Big Black,Native,TRUE
+Pylodictis olivaris,08060203,Bayou Pierre,Native,TRUE
+Pylodictis olivaris,08060204,Coles Creek,Native,FALSE
+Pylodictis olivaris,08060205,Homochitto,Native,TRUE
+Pylodictis olivaris,08060206,Buffalo,Native,TRUE
+Pylodictis olivaris,03160101,Upper Tombigbee,Native,TRUE
+Pylodictis olivaris,03160103,Buttahatchee,Native,TRUE
+Pylodictis olivaris,03160202,Sucarnoochee,Native,TRUE
+Pylodictis olivaris,03170003,Lower Chickasawhay,Native,FALSE
+Pylodictis olivaris,03170008,Escatawpa,Native,TRUE
+Pylodictis olivaris,03170009,Mississippi Coastal,Native,TRUE
+Pylodictis olivaris,03180004,Lower Pearl,Native,TRUE
+Pylodictis olivaris,08010207,Upper Hatchie,Native,TRUE
+Pylodictis olivaris,08010210,Wolf,Native,TRUE
+Pylodictis olivaris,03020101,Upper Tar,Introduced,TRUE
+Pylodictis olivaris,03020103,Lower Tar,Introduced,FALSE
+Pylodictis olivaris,03020201,Upper Neuse,Introduced,TRUE
+Pylodictis olivaris,03020203,Contentnea,Introduced,FALSE
+Pylodictis olivaris,03020301,White Oak River,Introduced,TRUE
+Pylodictis olivaris,03030002,Haw,Introduced,TRUE
+Pylodictis olivaris,04060102,Muskegon,Introduced,TRUE
+Pylodictis olivaris,04060103,Manistee,Introduced,FALSE
+Pylodictis olivaris,04080201,Tittabawassee,Introduced,TRUE
+Pylodictis olivaris,04080203,Shiawassee,Introduced,FALSE
+Pylodictis olivaris,04080204,Flint,Introduced,FALSE
+Pylodictis olivaris,04080205,Cass,Introduced,FALSE
+Pylodictis olivaris,04070006,Thunder Bay,Introduced,FALSE
+Pylodictis olivaris,04070007,Au Sable,Introduced,FALSE
+Pylodictis olivaris,04080206,Saginaw,Introduced,TRUE
+Pylodictis olivaris,12110204,San Fernando,Native,FALSE
+Pylodictis olivaris,12110205,Baffin Bay,Native,FALSE
+Pylodictis olivaris,12110207,Central Laguna Madre,Native,FALSE
+Pylodictis olivaris,04060105,Boardman-Charlevoix,Introduced,FALSE
+Pylodictis olivaris,04060200,Lake Michigan,Introduced,FALSE
+Pylodictis olivaris,04090002,Lake St. Clair,Introduced,FALSE
+Pylodictis olivaris,04080300,Lake Huron,Introduced,FALSE
+Pylodictis olivaris,04090001,St. Clair,Introduced,TRUE
+Pylodictis olivaris,05060001,Upper Scioto,Native,TRUE
+Pylodictis olivaris,10250015,Prairie Dog,Introduced,FALSE

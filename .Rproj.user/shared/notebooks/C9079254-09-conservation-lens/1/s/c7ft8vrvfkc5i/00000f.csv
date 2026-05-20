@@ -1,0 +1,6 @@
+"0","# Create dataset for cutthroat and mooneye observations"
+"0","sp_data <- fishdata |>"
+"0","  # Use filter to only keep rows with the two target species"
+"0","  filter(Species %in% c(""Oncorhynchus clarkii"", ""Hiodon alosoides"")) |>"
+"0","  # Use slice_head() to retain first observation at each site"
+"0","  slice_head(n = 1, by = SiteNumber)"

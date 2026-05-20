@@ -1,0 +1,343 @@
+---
+title: "Lecture #7"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-21
+date-format: "DD MMMM, YYYY"
+format:
+  html:
+    embed-resources: true
+    page-layout: article
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete the quiz. Raise your hand if you have any questions.
+
+![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}
+
+## Lecture Outline
+
+-   We are using a Quarto document now!
+-   **Part 1 (fish):** Human impacts on fishes
+    -   How do human activities shape fish ecology?
+-   **Part 2 (R):** Adding new variables to a dataset in R
+    -   How can we access useful data that already exists?
+
+## Dataset Questions
+
+-   We are working with a **massive dataset** in this class
+
+    -   \>55,000 observations of \>180 fish species from \>7,400 unique samples collected by EPA and USGS
+
+-   *What do we do if we are missing a variable that is necessary to answer a research question?*
+
+## Variables of Interest
+
+We
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+# Call tidyverse
+library(tidyverse)
+
+# Turn off scientific notation
+options(scipen = 999)
+
+# Import fish data
+fishdata <- readRDS("fish-data.RDS")
+
+# Read in fish data and create minimalist dataset for rainbow trout
+fishdata |>
+  arrange(desc(CollectionDate)) |>
+  filter(Species == "Oncorhynchus mykiss") |>
+  select(SiteNumber, Species, Count, COMID) |>
+  drop_na() |>
+  slice_head(n = 1, by = SiteNumber)
+```
+
+# Part 1: Human Impacts
+
+## Influence of Geography
+
+-   The locations of water bodies, mountain ranges, and extensive lowlands have a massive influence on the geography of human impacts
+
+-   Where are most cities? Where is most farmland?
+
+[![Source: GIS Geography](images/07-USmap.jpg){width="600"}](https://gisgeography.com/physical-map-united-states/)
+
+## Influence of Climate Normals
+
+-   Geography similarly shapes average climate conditions around the US
+
+-   How does climate differ in the eastern and western US?
+
+[![Source: climate.gov](images/07-ClimateNormals.png){width="600"}](https://www.climate.gov/news-features/featured-images/new-maps-annual-average-temperature-and-precipitation-us-climate)
+
+## Watershed Integrity
+
+-   More human impacts (mostly agriculture and urbanization) tend to reduce watershed integrity
+-   Where is watershed integrity highest?
+
+![](images/05-IWI.png){width="600"}
+
+## Dams
+
+-   There are over 50,000 large dams in the US, which **limit fish dispersal** and break up watersheds into many smaller fragments
+-   Which areas look like they are most affected by dams?
+
+[![Source: Cooper et al. 2017](images/04-BasinsDams.png){width="500"}](https://www.sciencedirect.com/science/article/pii/S004896971730308X)
+
+## Introduced Species
+
+-   Some game fish species like smallmouth bass (*Micropterus dolomieu*) have been **widely introduced** to watersheds outside their native range
+-   As large predators, what are some possible impacts of smallmouth bass in their introduced range?
+
+[![](images/04-RangeMap.png){width="600"}](https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=396)
+
+## Changes in Temperature
+
+-   In the last 30 years, most of the US **has gotten warmer**
+
+[![](images/07-TempTrendMap.gif){width="600"}](https://www.ncei.noaa.gov/access/monitoring/us-trends/)
+
+## Changes in Preciptiation
+
+-   In the last 30 years, precipitation patterns have **changed drastically**
+-   How do impacts differ between the western US and eastern US?
+
+[![](images/07-PrecipTrendMap.gif){width="600"}](https://www.ncei.noaa.gov/access/monitoring/us-trends/)
+
+## What Else?
+
+-   What are some other human impacts that probably have effects on fish and other freshwater/aquatic organisms?
+-   Do we have any direct information on these human impacts in our current dataset?
+    -   If not, we have to **add new variables ourselves**
+
+# Part 2: Adding New Variables
+
+## Setting Up R
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 21, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-07.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse package for data wrangling and visualization
+library(tidyverse)
+
+# Load sf package for spatial analysis
+library(sf)
+
+
+# Import Data -----
+# Load fish dataset from Canvas
+fishdata <- read_rds("fish-data.RDS")
+
+# Load state boundaries as an sf object from Canvas
+states <- read_rds("sf-states.RDS")
+
+
+# Settings -----
+# Turn off scientific notation
+options(scipen = 999)
+```
+
+## Resarch Question
+
+Let's say we want to modify our research question from yesterday...
+
+[New question:]{.underline} *"How is the abundance of rainbow trout (Oncorhynchus mykiss) at different sites influenced by the **Index of Watershed Integrity (IWI)**?"*
+
+[Prediction:]{.underline} Abundance will **increase** with IWI
+
+## Building A Dataset
+
+We can use a similar workflow as our last class to create a new minimalist rainbow trout dataset that now includes `COMID` instead of `Diameter_mm`
+
+-   `COMID` will help us answer our new research question!
+
+-   Removed NAs and non-independent site observations
+
+-   Used `mutate()` to add new column for `log_Count`
+
+```{r}
+# Create first version of minimalist dataset for rainbow trout
+rainbows_v1 <- fishdata |>
+  # Pull out rows with rainbow trout
+  filter(Species == "Oncorhynchus mykiss") |>
+  # Keep COMID, plus seven other columns needed for analysis
+  select(SiteNumber, Species, Count, COMID, Effort_min, 
+         SampleTypeCode, Latitude_dd, Longitude_dd) |>
+  # Drop all NAs
+  drop_na() |>
+  # Keep only one observation per site
+  slice_head(n = 1, by = SiteNumber) |>
+  # Add natural log-tranformed count variable
+  mutate(log_Count = log(Count))
+
+# View first version
+rainbows_v1
+```
+
+## Missing Information
+
+[New question:]{.underline} *"How is the abundance of rainbow trout (Oncorhynchus mykiss) at different sites influenced by the **Index of Watershed Integrity (IWI)**?"*
+
+[New problem:]{.underline} We don't have any information about watershed integrity in our dataset! If we want to answer our question, we are going to have to get it from an external data source and add it to our dataset...
+
+## StreamCat
+
+-   If you want data about human impacts on freshwaters across the lower 48 US states, **StreamCat** is the best place to get it!
+
+-   EPA database with over 600 metrics available ([list here](https://www.epa.gov/national-aquatic-resource-surveys/streamcat-metrics-and-definitions))
+
+-   Can be accessed in R using the `StreamCatTools` package ([link](https://usepa.github.io/StreamCatTools/))
+
+    ![](images/07-StreamCat.png)
+
+```{r}
+# Load library for StreamCatTools
+library(StreamCatTools)
+```
+
+## How to Link Datasets
+
+-   Adding a new variable from another source in R usually has **three steps**
+
+    1.  Start with an initial dataset that is missing the variable you want
+
+    2.  Create a new dataset that has the variable you want
+
+    3.  Join the two datasets together
+
+-   To complete Step #3, both datasets **need to have a shared variable!**
+
+## Shared Variable: COMID
+
+-   A **COMID** (Common Identifier) is a unique integer used by the USGS to identify individual stream segments within the National Hydrography Dataset
+
+-   Can also be linked to boundaries for **riparian zones** (Rp), **catchments** (Cat), and **watersheds** (Ws) in StreamCat
+
+[![Source: EPA](images/07-StreamCatExample.png){width="550"}](https://www.epa.gov/national-aquatic-resource-surveys/streamcat-dataset-readme)
+
+## Obtain List of COMIDS
+
+-   When obtaining data from `StreamCatTools` and other R packages, it is usually good to use store your shared variable as a **list**
+
+-   Lists are very easy for computers to read, so you get your data **faster**!
+
+```{r}
+# Create list of unique COMIDs from rainbows_v1
+comids <- rainbows_v1 |>
+  # Select COMID column
+  select(COMID) |>
+  # Retain unique values of COMID
+  unique() |>
+  # Use pull() to create a list
+  pull()
+
+# Print first few entries of comids list
+head(comids)
+```
+
+## Get Data from StreamCat
+
+-   Now, we can feed our list of COMID values to `StreamCatTools` using the `sc_get_data()` function, and get `IWI` values for each one
+
+```{r}
+# Extract IWI data for each COMID and exclude area calculations
+scdata <- sc_get_data(metric = 'iwi', aoi = 'other', 
+                      comid = comids, showAreaSqKm = FALSE) |>
+  # Rename variables so they are uppercase
+  rename(
+    COMID = comid,
+    IWI = iwi
+  )
+
+# View data extracted from StreamCat in scdata
+head(scdata)
+
+# Create histogram of IWI data from StreamCat
+ggplot(data = scdata, aes(x = IWI)) +
+  geom_histogram()
+```
+
+## Join with Initial Dataset
+
+-   Once we verify that our shared COMID variable has the same data type in both datasets, we can combine them by using `left_join()` in `dplyr`
+
+-   Function documentation is available online ([link](https://dplyr.tidyverse.org/reference/mutate-joins.html))
+
+```{r}
+# Verify that COMID is an integer in rainbows_v1
+class(rainbows_v1$COMID)
+
+# Verify that COMID is an integer in scdata
+class(rainbows_v1$COMID)
+
+# Create new dataset that joins scdata with rainbows_v1
+rainbows_final <- rainbows_v1 |>
+  left_join(scdata, by = join_by(COMID))
+
+# View rainbows_final
+rainbows_final
+```
+
+## Build a Model
+
+Similar to last lecture, we can now use `lm()` to build a model:
+
+-   [Data:]{.underline} finalized rainbow trout dataset (`rainbows_final`)
+
+-   [Response variable (y):]{.underline} natural log-transformed abundance (`log_Count`)
+
+-   [Key predictor variable (x):]{.underline} index of wateshed integrity (`IWI`)
+
+-   [Other predictor variables (x):]{.underline} sampling details for each site (`Effort_min` and `SampleTypeCode`)
+
+```{r}
+# Run model using lm()
+mod <- lm(data = rainbows_final, 
+          log_Count ~ IWI + SampleTypeCode + Effort_min)
+```
+
+## Answer Your Question
+
+Just like last lecture, we can use `summary()` to view our model coefficients. The coefficient for `IWI` is **positive**, with a **low p-value** (p\<0.05)
+
+-   Suggests rainbow trout get significantly *more abundant as watershed integrity increases*
+
+-   Supports our original prediction, but variance explained is very low (R^2^ = 0.04)
+
+```{r}
+# View model summary
+summary(mod)
+```
+
+After looking at our model summary, we can verify the positive slope using `geom_smooth()`
+
+```{r}
+# Plot relationship between log counts and IWI
+ggplot(data = rainbows_final, aes(x = IWI, y = log_Count)) +
+  # Create scatter plot with transparent points
+  geom_point(size = 3, alpha = 0.5) +
+  # Add linear trendline with simplified formula
+  geom_smooth(method = lm, formula = "y ~ x")
+```
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## [Next lecture topics:]{.underline} Discussing and voting for final project topics {.center align="center" style="text-align: center;"}

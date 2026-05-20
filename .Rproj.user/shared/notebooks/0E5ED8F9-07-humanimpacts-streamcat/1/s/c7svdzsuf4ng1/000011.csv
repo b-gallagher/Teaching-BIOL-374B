@@ -1,0 +1,4 @@
+"0",""
+"0","# Create histogram of IWI data from StreamCat"
+"0","ggplot(data = scdata, aes(x = IWI)) +"
+"0","  geom_histogram()"

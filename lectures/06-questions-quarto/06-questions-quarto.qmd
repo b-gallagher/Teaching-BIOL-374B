@@ -1,0 +1,500 @@
+---
+title: "Lecture #6"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-20
+date-format: "DD MMMM, YYYY"
+format:
+  html:
+    embed-resources: true
+    page-layout: article
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete the quiz. Raise your hand if you have any questions.
+
+![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}
+
+## Lecture Outline
+
+-   We are using a Quarto document now!
+-   **Part 1 (fish):** Research questions in fish ecology
+    -   What exactly do we want to know?
+    -   How can we build a data analysis workflow to answer a research question?
+-   **Part 2 (R):** Applying our data analysis workflow to answer a research question
+    -   How do we translate a research question into a dataset and a model?
+
+## Dataset Questions
+
+-   We are working with a **massive dataset** in this class
+
+    -   \>55,000 observations of \>180 fish species from \>7,400 unique samples collected by EPA and USGS
+
+-   *How can we create a small dataset that only has the information we need to answer a question?*
+
+## Variables of Interest
+
+We are going to create a dataset for rainbow trout (*Oncorhynchus mykiss*), which will only have **essential information** to answer a specific question.
+
+```{r}
+#| include: false
+# Call tidyverse
+library(tidyverse)
+```
+
+```{r}
+#| echo: false
+# Turn off scientific notation
+options(scipen = 999)
+
+# Import fish data
+fishdata <- readRDS("fish-data.RDS")
+
+# Read in fish data and create minimalist dataset for rainbow trout
+readRDS("fish-data.RDS") |>
+  filter(Species == "Oncorhynchus mykiss") |>
+  select(SiteNumber, Species, Count, LengthFished_m:Longitude_dd, 
+         Diameter_mm) |>
+  drop_na() |>
+  slice_head(n = 1, by = SiteNumber)
+```
+
+# Part 1: Research Questions
+
+## Disclaimer
+
+-   This is **not** a statistics course!
+
+-   There is **not enough time** to teach you the ins and outs of statistical analysis in R
+
+    -   Even a 4-credit class would not be comprehensive
+
+    -   Don't worry! Most people don't gain comprehensive data analysis skills until well after undergrad (including me)
+
+-   Instead, we are going to focus on **research questions** and how they impact data analysis
+
+## Data Analysis Workflow
+
+Broken up into five steps:
+
+1.  Ask a Question (use your brain)
+
+    **MOST IMPORTANT STEP!** This influences everything else...
+
+2.  Create a Minimalist Dataset (use `dplyr`)
+
+3.  Visualize and Clean Dataset (use `ggplot` and `dplyr`)
+
+4.  Build a Model (use `lm()` in base R)
+
+5.  Answer Your Question (use model output and `ggplot`)
+
+## Step 1: Ask a Question
+
+Many (but not all) fish ecologists are interested in explaining **how species abundance is influenced by environmental factors**. This is what we will focus on in class!
+
+Example question: *"How is the abundance of rainbow trout (Oncorhynchus mykiss) at different sites influenced by sediment diameter?"*
+
+Prediction: Abundance will **increase** with sediment diameter
+
+-   Field guides describe rainbow trout as preferring boulders, cobbles, and other large "rocky" sediments
+
+[![Source: Wikipedia](images/clipboard-3034684833.png){width="600"}](https://simple.wikipedia.org/wiki/Rainbow_trout#/media/File:Rainbow_Trout.jpg)
+
+## Step 2: Create a Minimalist Dataset
+
+Example question: *"How is the **abundance** of **rainbow trout** (Oncorhynchus mykiss) at different **sites** influenced by **sediment diameter**?"*
+
+Based on this, we already have some idea which variables are necessary to answer our question:
+
+-   [Sampling unit:]{.underline} sites (`SiteNumber`)
+-   [Species of interest:]{.underline} rainbow trout (`CommonName` or `Species`)
+-   [Response variable:]{.underline} abundance (`Count`)
+-   [Key predictor variable:]{.underline} sediment diameter (`Diameter_mm`)
+
+But we should also include other variables that likely influence abundance, or that can help us visualize our data:
+
+-   [Other predictor variables:]{.underline} sampling details for each site (`LengthFished_m`, `Effort_min`, `SampleTypeCode`)
+
+-   [Helpful for visualization:]{.underline} coordinates for making maps (`Latitude_dd`, `Longitude_dd`)
+
+Together, this suggests we should create a **minimalist dataset with about 9 columns!**
+
+## Step 3: Clean and Visualize Dataset
+
+Example question: *"How is the abundance of rainbow trout (Oncorhynchus mykiss) at different sites influenced by sediment diameter?"*
+
+We also want to **remove NAs** and **remove non-independent observations**. NAs are removed from models by default, and typically create warning messages. Non-independent observations violate the assumptions of models we will use.
+
+-   You should use `drop_na()` from `dplyr` to remove NAs
+-   You should use `slice_head()` from `dplyr` to remove non-independent observations, so that each sampling unit has only one observation
+
+We also want to make sure our numeric variables **aren't overly skewed**. Models of skewed data are harder to interpret!
+
+-   You should visually check every numeric variable by using using `geom_histogram()` within `ggplot()`
+
+-   For all variables that are highly skewed, such as `Diameter_mm` or other habitat variables, you should use `mutate()` to create a new column with natural log or log~10~ transformations of each variable (e.g., `log(Diameter_mm)`, `log10(Diameter_mm)`)
+
+## Step 4: Build a Model
+
+Example question: *"How is the abundance of rainbow trout (Oncorhynchus mykiss) at different sites influenced by sediment diameter?"*
+
+Now that our dataset has less skewed data and no NAs, we should be able to **build and interpret a statistical model**.
+
+But first, let's go over the most common models that are covered in introductory statistics courses:
+
+-   **T-test** (categorical predictor with 2 groups)
+
+-   **ANOVA** (categorical predictor with \>2 groups)
+
+-   **Regression** (continuous predictor)
+
+![Source: Gemini](images/clipboard-2457562347.png){width="600"}
+
+All three of these common models are different forms of a **linear model**!
+
+-   Very flexible, and can include multiple predictors that can be either numeric or categorical
+
+-   Ideally, there should **not be strong relationships** among your predictors
+
+-   You should use `lm()` in base R to run your model
+
+## Step 5: Answer Your Question
+
+Example question: *"How is the abundance of rainbow trout (Oncorhynchus mykiss) at different sites **influenced by sediment diameter**?"*
+
+After you run a linear model, you can use its **coefficients** to answer your question!
+
+-   Coefficients estimate the effects of each predictor variable on your response (`Count`)
+
+-   Our key predictor is sediment diameter (`Diameter_mm`), which is numeric and has been log~10~ transformed
+
+-   There should be a coefficient for `log10_Diameter`, which is the slope with your response variable (`Count`)
+
+    -   Is the **slope positive or negative**? Is the **p-value small or large**?
+
+    -   What are the **units** of your slope? Keep in mind transformations of your response and/or predictor variables.
+
+    -   This is what tells us the answer to our question!
+
+## Another Disclaimer
+
+-   It is **very very hard** to know things
+
+-   Science and statistics are often the best methods we have, but they are **not perfect**
+
+-   Every time an analysis is done, it involves **many subjective decisions**
+
+    -   Well-defined questions and workflows help, but don't solve the problem fully
+
+    -   As a result, very **few scientists analyze data the same way** (even with PhDs)
+
+## Relevance for Final Project
+
+-   We will be choosing the topic for our final project **this Wednesday (April 22)**
+
+-   Everyone will answer the **same question** about the **same species or group of species**
+
+-   BUT, there will be **no totally correct answer!**
+
+    -   You will all need to build datasets and run models however you think is best, based on your intuition and what you learn in this class
+
+    -   This will result in **different answers** to the research question from each of you
+
+# Part 2: Workflow in R
+
+## Setting Up R
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 20, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-06.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse package for data wrangling and visualization
+library(tidyverse)
+
+# Load sf package for spatial analysis
+library(sf)
+
+
+# Import Data -----
+# Load fish dataset from Canvas
+fishdata <- read_rds("fish-data.RDS")
+
+
+# Settings -----
+# Turn off scientific notation
+options(scipen = 999)
+```
+
+## Step 1: Ask a Question
+
+Example question: *"How is the abundance of rainbow trout (Oncorhynchus mykiss) at different sites influenced by sediment diameter?"*
+
+Prediction: Abundance will **increase** with sediment diameter
+
+-   Field guides describe rainbow trout as preferring boulders, cobbles, and other large "rocky" sediments
+
+## Step 2: Create a Minimalist Dataset
+
+First, we should use filter() and select() to reduce the number of rows and columns
+
+-   Should only have what we need!
+
+```{r}
+# Create first version of minimalist dataset for rainbow trout
+rainbows_v1 <- fishdata |>
+  # Pull out rows with rainbow trout
+  filter(Species == "Oncorhynchus mykiss") |>
+  # Keep nine columns that are necessary for analysis
+  select(SiteNumber, Species, Count, LengthFished_m, Effort_min, 
+         SampleTypeCode, Latitude_dd, Longitude_dd, Diameter_mm)
+
+# View first version
+rainbows_v1
+```
+
+## Step 3: Clean and Visualize Dataset
+
+Now that we have a minimalist dataset, we can clean it by dropping NAs, and removing non-independent observations
+
+-   Remove NAs with `drop_na()`
+
+-   Remove non-independent observations with `slice_head()`
+
+```{r}
+# Remove NAs and non-independent obs from rainbow trout dataset 
+rainbows_v2 <- rainbows_v1 |>
+  # Drop all NAs
+  drop_na() |>
+  # Keep only one observation per site
+  slice_head(n = 1, by = SiteNumber)
+
+# View updated version of rainbow trout dataset
+rainbows_v2
+```
+
+Then, we can use `geom_histogram()` within `ggplot()` to visually inspect all of our numeric variables and check if they're skewed
+
+-   Identify numeric variables by using `glimpse()`
+
+-   Plot them all individually in `ggplot()`
+
+```{r}
+# View variable types using glimpse()
+glimpse(rainbows_v2)
+
+# Make histogram of Count
+ggplot(data = rainbows_v2, aes(x = Count)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+
+# Make histogram of LengthFished_m
+ggplot(data = rainbows_v2, aes(x = LengthFished_m)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+
+# Make histogram of Effort_min
+ggplot(data = rainbows_v2, aes(x = Effort_min)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+
+# Make histogram of Diameter_mm
+ggplot(data = rainbows_v2, aes(x = Diameter_mm)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+```
+
+Lastly, we can use `mutate()` to transform skewed variables
+
+-   Histograms suggest that **three variables** are skewed in various ways: `Count`, `LengthFished_m`, and `Diameter_mm`
+
+-   Use `mutate()` to create log~10~-transformed length fished (`log10_LengthFished`), sediment diameter (`log10_Diameter`), and natural log-transformed fish counts (`log_Count`)
+
+-   Give the final version of your dataset a **descriptive name** (e.g., `rainbows_final`)
+
+```{r}
+# Create final rainbow trout dataset with transformed variables
+rainbows_final <- rainbows_v2 |>
+  # Create three new log or log10 transformed columns
+  mutate(
+    log10_LengthFished = log10(LengthFished_m),
+    log10_Diameter = log10(Diameter_mm),
+    log_Count = log(Count)
+  )
+
+# View final rainbow trout dataset
+rainbows_final
+```
+
+## Step 4: Build a Model
+
+We now have our dataset exactly the way we want! But before we run our model, we need to figure out **exactly** **which predictors** we want to include
+
+-   We definitely want to include `log10_Diameter`
+
+-   Ideally, there should **not be strong relationships** among your other predictors (i.e., collinearity)
+
+-   In our current rainbow trout dataset, `SampleTypeCode` is strongly related to `log10_LengthFished`, so we **do not need to include both**!
+
+```{r}
+# Visualize SampleTypeCode vs Effort_min
+ggplot(data = rainbows_final, aes(x = SampleTypeCode, y = Effort_min)) +
+  # Use boxplot for categorical predictor
+  geom_boxplot()
+
+# Visualize SampleTypeCode vs log10_LengthFished
+ggplot(data = rainbows_final, 
+       aes(x = SampleTypeCode, y = log10_LengthFished)) +
+  # Use boxplot for categorical predictor
+  geom_boxplot()
+
+# Visualize Effort_min vs log10_LengthFished
+ggplot(data = rainbows_final, 
+       aes(x = Effort_min, y = log10_LengthFished)) +
+  # Use scatter plot for numeric predictor
+  geom_point(alpha = 0.2) +
+  # Add linear trendline
+  geom_smooth(method = lm)
+```
+
+To build a linear model in R using `lm()`, we need two things:
+
+-   [Data:]{.underline} cleaned dataset to run the model
+
+-   [Model formula:]{.underline} mathematical expression of your response (y) and predictors (x)
+
+    *y \~ x1 + x2 + x3 ... + xn*
+
+With this in mind, we can build a model with the following specifications:
+
+-   [Data:]{.underline} finalized rainbow trout dataset (`rainbows_final`)
+
+-   [Response variable (y):]{.underline} natural log-transformed abundance (`log_Count`)
+
+-   [Key predictor variable (x):]{.underline} log~10~-transformed sediment diameter (`log10_Diameter`)
+
+-   [Other predictor variables (x):]{.underline} sampling details for each site (`Effort_min` and `SampleTypeCode`, but NOT `LengthFished_m`)
+
+```{r}
+# Run model using lm()
+mod <- lm(data = rainbows_final, 
+          log_Count ~ log10_Diameter + SampleTypeCode + Effort_min)
+```
+
+## Step 5: Answer Your Question
+
+We can use `summary()` to view our model coefficients. The coefficient for `log10_Diameter` is **positive**, with a **low p-value** (p\<0.05)
+
+-   Suggests rainbow trout get more significantly *more abundant as sediment diameter increases*, even after accounting for sampling differences
+
+-   Supports our original prediction, but variance explained is very low (R^2^ = 0.06)
+
+-   Slope is estimated on log-log~10~ scale: log-scale `Count` increases by \~0.26 for every log~10~-scale increase in `Diameter_mm`
+
+```{r}
+# View model summary
+summary(mod)
+```
+
+After looking at our model summary, we can verify the positive slope using `geom_smooth()`
+
+-   This **also shows a positive slope!**
+
+```{r}
+# Plot relationship between log counts and log10 diameter
+ggplot(data = rainbows_final, aes(x = log10_Diameter, y = log_Count)) +
+  # Create scatter plot with transparent points
+  geom_point(size = 3, alpha = 0.5) +
+  # Add linear trendline with simplified formula
+  geom_smooth(method = lm, formula = "y ~ x")
+```
+
+Lastly, it can be useful to check if your results align with habitat preferences for the species using `geom_density()`
+
+-   Compared to all available sites (dark grey), rainbow trout tend to be found at sites with high sediment diameter (orange)
+
+-   This **does align** with our linear model results!
+
+```{r}
+# Create dataset for all habitat as a comparison
+all_hab <- fishdata |>
+  # Select columns with site IDs and habitat data
+  select(SiteNumber, StreamOrder:WoodyCover) |>
+  # Only keep one observation per site
+  slice_head(n = 1, by = SiteNumber) |>
+  # Remove NAs for sediment diameter
+  drop_na(Diameter_mm)
+
+# Create density plots for all habitat vs rainbow trout habitat
+ggplot() +
+  # Show all values of Diameter_mm in the background
+  geom_density(data = all_hab, aes(x = Diameter_mm),
+               fill = "darkgrey") +
+  # Compare to values of Diameter_mm for rainbow trout
+  geom_density(data = rainbows_final, aes(x = Diameter_mm),
+               fill = "orange", alpha = 0.5) +
+  # Log10 transform x-axis
+  scale_x_log10()
+```
+
+## Resources
+
+There are a lot of steps and a lot of choices you will still need to make! There are no websites or other resources that will solve these problems for you. Instead, I'll just give you a **general** **checklist** (see below) and refer you to the Resources slides from my previous lectures.
+
+[**Final Project Checklist:**]{.underline}
+
+-   Ask a research question
+
+-   Import our massive fish dataset from Canvas (`fish-data.RDS`)
+
+-   Use `filter()` and `select()` to only retain the observations (rows) and variables (columns) you think you'll need
+
+-   Remove non-independent observations and `NA` values
+
+-   Use `ggplot()` to visualize all numeric variables to see if any of them are skewed
+
+-   For each variable that is skewed, use `mutate()` to add a new column with log-transformed or log~10~-transformed values
+
+-   Use `ggplot()` to explore relationships between predictor variables, to see if any are strongly correlated with each other
+
+-   Use `lm()` to build a linear model, with a response variable and key predictor variable based on your research question. Other predictors that seem likely to influence the response variable (e.g., sampling variables, stream width, etc.) should be included as well
+
+-   Answer your question by using `summary()` to view your linear model coefficients
+
+-   Use `ggplot()` to visually assess whether your linear model results make sense
+
+## Summary
+
+-   Data analysis is hard, but should **revolve around a research question**
+
+-   Your workflow will benefit from **continually thinking about your question**
+
+    -   *What species am I focusing on?*
+
+    -   *What is the response variable and the most important predictor variable?*
+
+    -   *What other predictors could influence my response? How can I include some of these without over-complicating my model?*
+
+-   You will still need to make many subjective decisions for the final project, which means there will be **no absolutely correct answers**
+
+    -   I will evaluate you based on your ability to build a workflow to answer a question
+
+    -   Our checklist should be useful, but it is vague
+
+    -   We will compare (anonymous) answers during our last lecture!
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## [Next lecture topics:]{.underline} Human impacts on fishes and adding new variables in Quarto {.center align="center" style="text-align: center;"}

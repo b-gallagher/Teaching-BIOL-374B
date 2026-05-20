@@ -1,0 +1,309 @@
+---
+title: "Lecture #9"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-27
+date-format: "DD MMMM, YYYY"
+format:
+  revealjs:
+    embed-resources: true
+    df-print: tibble
+    code-line-numbers: false
+    # This CSS block forces grey background and removes the scrollbar
+    include-in-header:
+      text: |
+        <style>
+        .reveal pre.sourceCode {
+          background-color: #f0f0f0 !important;
+          border: 1px solid #ccc !important;
+          overflow-x: auto !important;
+          width: 100% !important;
+          box-sizing: border-box;
+        }
+        </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete our first quiz. Raise your hand if you have any questions.
+
+![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}
+
+## Lecture Outline
+
+-   **Part 1 (fish and R):** Review of Assignments #1 and #2 through the lens of conservation and management
+    -   How do species distributions and habitat characteristics influence their exposure to different human impacts?
+    -   How does this exposure influence conservation and management strategies?
+    -   [Two species:]{.underline} cutthroat trout (*Oncorhynchus clarkii*) and mooneye (*Hiodon alosoides*)
+
+## Cutthroat Trout {.smaller}
+
+-   [Family:]{.underline} Salmonidae
+
+-   Multiple subspecies that are related to Ice Age biogeography ([link](https://landpotential.org/habitat-hub/inland-cutthroat-trout/))
+
+-   Detailed species information available from USGS ([link](https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=890)) and FishBase ([link](https://fishbase.se/summary/2688))
+
+![Source: Wikimedia Commons](images/09-cutthroat.png){width="500"}
+
+## Goldeye {.smaller}
+
+-   [Family:]{.underline} Hiodontidae
+
+-   One of the most ancient and primitive teleost fishes in North America ([link](https://onlinelibrary.wiley.com/doi/full/10.1111/geb.13253))
+
+-   Detailed species information available from USGS ([link](https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=726)) and FishBase ([link](https://www.fishbase.se/summary/Hiodon-alosoides.html))
+
+![Source: Wikimedia Commons](images/09-goldeye.jpg){width="500"}
+
+# Part 1: Conservation Lens {.center align="center" style="text-align: center;"}
+
+## R Setup and Data Import
+
+As usual for any R script, we start with:
+
+-   Descriptive `#>multi-line comments` at the top
+
+-   Use `library()` to call our R packages
+
+-   Import datasets from Canvas
+
+-   Separate different parts of our workflow with
+
+    `# Section headers -----`
+
+-   Adjusting settings for plots
+
+## R Setup and Data Import
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 27, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-09.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse package for data wrangling and visualization
+library(tidyverse)
+
+# Load sf package for spatial analysis
+library(sf)
+
+
+# Import Data -----
+# Load sf object for US states from Canvas
+states <- read_rds("sf-states.RDS")
+
+# Load sf object for HUC2 boundaries from Canvas
+huc2 <- read_rds("sf-huc2.RDS")
+
+# Load fish dataset from Canvas and convert it to an sf object
+fishdata <- read_rds("fish-data.RDS") |>
+  # First, convert lat/lon to CRS 4326 in units of degrees
+  st_as_sf(coords = c("Longitude_dd", "Latitude_dd"), 
+           crs = 4326, remove = FALSE) |>
+  # Second, convert to CRS 9311 in units of meters
+  st_transform(crs = 5070)
+
+
+# Settings -----
+# Turn off scientific notation
+options(scipen = 999)
+
+# Use simple black and white theme for all ggplots
+theme_set(theme_bw(base_size = 18))
+```
+
+## Species Dataset
+
+Next, let's subset fishdata so we can create a smaller dataset that only has one observation per site for cutthroat trout and mooneye (`sp_data`)
+
+```{r}
+# Create dataset for cutthroat and mooneye observations
+sp_data <- fishdata |>
+  # Use filter to only keep rows with the two target species
+  filter(Species %in% c("Oncorhynchus clarkii", "Hiodon alosoides")) |>
+  # Use slice_head() to retain first observation at each site
+  slice_head(n = 1, by = SiteNumber)
+```
+
+## Nationwide Habitat Dataset
+
+To compare the habitat use of each species with available habitats across the US, we also need to create a habitat dataset (`habdata`) with one observation per site
+
+```{r}
+# Create habitat dataset with one observation per site
+habdata <- fishdata |>
+  # Use slice_head() to retain first observation at each site
+  slice_head(n = 1, by = SiteNumber) |>
+  # Remove fish taxonomic info since we are not using it
+  select(-c(CommonName:Type))
+```
+
+## Species Distributions
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Map distributions of both species
+ggplot() +
+  geom_sf(data = states, fill = "grey70", linetype = "dotted") +
+  geom_sf(data = huc2, fill = NA, color = "firebrick") +
+  geom_sf(data = sp_data, size = 1.5, aes(color = CommonName)) +
+  scale_color_manual(values = c("lightgreen", "lightgoldenrod"))
+```
+
+## Stream Width
+
+```{r}
+#| warning: false
+#| echo: false
+#| out-width: "100%"
+# Look at density plots of Width_m across the US and for each species
+ggplot() +
+  geom_density(data = habdata, aes(x = Width_m), fill = "grey70") +
+  geom_density(data = sp_data, aes(x = Width_m, fill = CommonName),
+               alpha = 0.7) +
+  scale_fill_manual(values = c("lightgreen", "lightgoldenrod"), guide = "none") +
+  scale_x_log10() +
+  labs(y = "Density", x = "Wetted Width (m)") +
+  facet_wrap(~CommonName, ncol = 2)
+```
+
+## Slope
+
+```{r}
+#| warning: false
+#| echo: false
+#| out-width: "100%"
+# Look at density plots of Slope_pct across the US and for each species
+ggplot() +
+  geom_density(data = habdata, aes(x = Slope_pct), fill = "grey70") +
+  geom_density(data = sp_data, aes(x = Slope_pct, fill = CommonName),
+               alpha = 0.7) +
+  scale_fill_manual(values = c("lightgreen", "lightgoldenrod"), guide = "none") +
+  scale_x_log10() +
+  labs(y = "Density", x = "Slope (%)") +
+  facet_wrap(~CommonName, ncol = 2)
+```
+
+## Sediment Diameter
+
+```{r}
+#| warning: false
+#| echo: false
+#| out-width: "100%"
+# Look at density plots of Diameter_mm across the US and for each species
+ggplot() +
+  geom_density(data = habdata, aes(x = Diameter_mm), fill = "grey70") +
+  geom_density(data = sp_data, aes(x = Diameter_mm, fill = CommonName),
+               alpha = 0.7) +
+  scale_fill_manual(values = c("lightgreen", "lightgoldenrod"), guide = "none") +
+  scale_x_log10() +
+  labs(y = "Density", x = "Sediment Diamter (mm)") +
+  facet_wrap(~CommonName, ncol = 2)
+```
+
+## Riparian Woody Cover
+
+```{r}
+#| warning: false
+#| echo: false
+#| out-width: "100%"
+# Look at density plots of WoodyCover across the US and for each species
+ggplot() +
+  geom_density(data = habdata, aes(x = WoodyCover), fill = "grey70") +
+  geom_density(data = sp_data, aes(x = WoodyCover, fill = CommonName),
+               alpha = 0.7) +
+  scale_fill_manual(values = c("lightgreen", "lightgoldenrod"), guide = "none") +
+  labs(y = "Density", x = "Riparian Woody Cover") +
+  facet_wrap(~CommonName, ncol = 2)
+```
+
+## General Patterns {.smaller}
+
+[Cutthroat trout:]{.underline}
+
+-   *Habitat:* prefers **narrow streams** (\<15m) with **steep slopes** (1-10%), **large rocky sediments** (\<10mm), and **moderate woody cover**
+
+-   *Landforms:* mostly headwater streams in the **western mountains**
+
+[Goldeye:]{.underline}
+
+-   *Habitat:* prefers **large rivers** (\>100m) with **flat slopes** (\<0.05%), **fine sandy or silty sediments** (\<1mm), and **low woody cover**
+
+-   *Landforms:* mostly mainstem sections of large rivers in the **Mississippi Basin**
+
+## Human Impacts
+
+-   Based on our previous lectures, what kinds of human impacts are **cutthroat trout** most likely to be exposed to?
+
+    -   *What has changed, or is changing, in **headwater streams in the western US**?*
+
+    -   Think back to Assignment #2 (e.g., [here](https://www.alberta.ca/westslope-cutthroat-trout-fsi))
+
+-   What about **goldeye**?
+
+    -   *What has changed, or is changing, in **large rivers in the central US**?*
+
+    -   Think back to Assignment #2 (e.g., [here](https://www.alberta.ca/goldeye-fsi))
+
+## Geographic Patterns
+
+![](images/09-impacts-review-01.png){width="598"}
+
+## Management Options
+
+-   What can we do about these human impacts for each species?
+
+    -   *How would we manage and conserve **cutthroat trout** in headwater streams in the western mountains?*
+
+    -   *What about **goldeye** in large rivers in the central lowlands?*
+
+    -   Think about your answers in **Assignment #2**
+
+    -   Spoiler: You would NOT do the same thing!
+
+## Effectiveness
+
+-   Not all conservation and management strategies are practical or effective!
+
+-   *Given their habitat preferences, would it be easier to **restore degraded habitats** for cutthroat trout or for goldeye?*
+
+-   *Similarly, how difficult would it be to **remove invasive species** from preferred habitats for each species?*
+
+-   *Given the fact that cutthroat trout **support popular recreational fisheries** and goldeye **mostly do not**, how does this change the feasibility of conservation action?*
+
+## Summary {.smaller}
+
+-   Reminder: habitat data provides a lot of valuable information about *where* *fishes live and why*
+
+    -   This is why agencies **work hard** to collect it!
+
+-   You can learn **a lot** by assessing species one at a time, then comparing your results
+
+    -   Cutthroat trout and goldeye are useful examples, but there are **184 species** in our dataset!
+
+-   Fundamentally, the spatial distribution and habitat characteristics of a species shape the human impacts it is exposed to
+
+    -   Key differences are **east vs. west**, and **large rivers vs. small streams**
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## [Next lecture topics:]{.underline} Future impacts of climate change, with an example in Quarto {.center align="center" style="text-align: center;"}

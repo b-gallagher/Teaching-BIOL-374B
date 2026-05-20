@@ -1,0 +1,5 @@
+"0","#| echo: false"
+"0","# Read in state boundaries and display in ggplot"
+"0","ggplot() +"
+"0","  geom_sf(data = readRDS(""sf-states.RDS""), fill = ""beige"") +"
+"0","  theme_bw()"

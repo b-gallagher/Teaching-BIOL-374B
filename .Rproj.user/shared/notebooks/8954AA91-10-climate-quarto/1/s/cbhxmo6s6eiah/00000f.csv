@@ -1,0 +1,4 @@
+"0","# Run model using lm() and include width*effort interaction"
+"0","mod <- lm(data = sculpins_final, "
+"0","          log_Count ~ MaxTemp_ws + log10_Width + Effort_min + "
+"0","            log10_Width*Effort_min)"

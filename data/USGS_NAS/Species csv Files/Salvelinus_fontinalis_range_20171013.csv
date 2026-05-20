@@ -1,0 +1,648 @@
+SPECIES_NAME,HUC8,NAME,ORIGIN,POINTDATA
+Salvelinus fontinalis,03040101,Upper Yadkin,Native,TRUE
+Salvelinus fontinalis,06010202,Upper Little Tennessee,Native,TRUE
+Salvelinus fontinalis,06010203,Tuckasegee,Native,TRUE
+Salvelinus fontinalis,03050101,Upper Catawba,Native,TRUE
+Salvelinus fontinalis,06010103,Watauga,Native,TRUE
+Salvelinus fontinalis,06010105,Upper French Broad,Native,TRUE
+Salvelinus fontinalis,06010106,Pigeon,Native,TRUE
+Salvelinus fontinalis,06010108,Nolichucky,Native,TRUE
+Salvelinus fontinalis,06010204,Lower Little Tennessee,Native,TRUE
+Salvelinus fontinalis,03010103,Upper Dan,Native,TRUE
+Salvelinus fontinalis,05050001,Upper New,Native,TRUE
+Salvelinus fontinalis,10120108,Hat,Introduced,TRUE
+Salvelinus fontinalis,10150007,Lower Niobrara,Introduced,TRUE
+Salvelinus fontinalis,10180014,Lower North Platte,Introduced,FALSE
+Salvelinus fontinalis,10200202,Lower Platte,Introduced,FALSE
+Salvelinus fontinalis,10210008,Calamus,Introduced,FALSE
+Salvelinus fontinalis,10270203,West Fork Big Blue,Introduced,FALSE
+Salvelinus fontinalis,10140201,Upper White,Introduced,TRUE
+Salvelinus fontinalis,10150004,Middle Niobrara,Introduced,TRUE
+Salvelinus fontinalis,10170101,Lewis and Clark Lake,Introduced,FALSE
+Salvelinus fontinalis,10150002,Niobrara Headwaters,Introduced,TRUE
+Salvelinus fontinalis,10180009,Middle North Platte-Scotts Bluff,Introduced,TRUE
+Salvelinus fontinalis,01070001,Pemigewasset,Native,TRUE
+Salvelinus fontinalis,01070002,Winnipesaukee River,Native,TRUE
+Salvelinus fontinalis,01070003,Contoocook,Native,TRUE
+Salvelinus fontinalis,01040001,Upper Androscoggin,Native,TRUE
+Salvelinus fontinalis,01060002,Saco,Native,TRUE
+Salvelinus fontinalis,01060003,Piscataqua-Salmon Falls,Native,TRUE
+Salvelinus fontinalis,01080103,Waits,Native,TRUE
+Salvelinus fontinalis,01080104,Upper Connecticut-Mascoma,Native,TRUE
+Salvelinus fontinalis,01080106,Black-Ottauquechee,Native,TRUE
+Salvelinus fontinalis,01080107,West,Native,TRUE
+Salvelinus fontinalis,01080101,Upper Connecticut,Native,TRUE
+Salvelinus fontinalis,02030103,Hackensack-Passaic,Native,TRUE
+Salvelinus fontinalis,02030104,Sandy Hook-Staten Island,Native,FALSE
+Salvelinus fontinalis,02030105,Raritan,Native,TRUE
+Salvelinus fontinalis,02040206,Cohansey-Maurice,Introduced,TRUE
+Salvelinus fontinalis,02020007,Rondout,Native,TRUE
+Salvelinus fontinalis,02040105,Middle Delaware-Musconetcong,Native,TRUE
+Salvelinus fontinalis,11080001,Canadian Headwaters,Introduced,TRUE
+Salvelinus fontinalis,11080004,Mora,Introduced,TRUE
+Salvelinus fontinalis,13020101,Upper Rio Grande,Introduced,TRUE
+Salvelinus fontinalis,13020102,Rio Chama,Introduced,TRUE
+Salvelinus fontinalis,13020201,Rio Grande-Santa Fe,Introduced,TRUE
+Salvelinus fontinalis,13020203,Rio Grande-Albuquerque,Introduced,FALSE
+Salvelinus fontinalis,13020207,Rio San Jose,Introduced,FALSE
+Salvelinus fontinalis,13060001,Pecos Headwaters,Introduced,TRUE
+Salvelinus fontinalis,13010005,Conejos,Introduced,FALSE
+Salvelinus fontinalis,15010011,White,Introduced,FALSE
+Salvelinus fontinalis,16020307,Pilot-Thousand Springs,Introduced,FALSE
+Salvelinus fontinalis,16040101,Upper Humboldt,Introduced,TRUE
+Salvelinus fontinalis,16040103,South Fork Humboldt,Introduced,TRUE
+Salvelinus fontinalis,16040105,Middle Humboldt,Introduced,TRUE
+Salvelinus fontinalis,16040107,Reese,Introduced,TRUE
+Salvelinus fontinalis,16040108,Lower Humboldt,Introduced,TRUE
+Salvelinus fontinalis,16040109,Little Humboldt,Introduced,TRUE
+Salvelinus fontinalis,16050103,Pyramid-Winnemucca Lakes,Introduced,FALSE
+Salvelinus fontinalis,16050202,Middle Carson,Introduced,FALSE
+Salvelinus fontinalis,16050303,Walker,Introduced,FALSE
+Salvelinus fontinalis,16060001,Dixie Valley,Introduced,TRUE
+Salvelinus fontinalis,16060003,Southern Big Smoky Valley,Introduced,TRUE
+Salvelinus fontinalis,16060005,Diamond-Monitor Valleys,Introduced,TRUE
+Salvelinus fontinalis,16060007,Long-Ruby Valleys,Introduced,TRUE
+Salvelinus fontinalis,16060008,Spring-Steptoe Valleys,Introduced,TRUE
+Salvelinus fontinalis,16060011,Ralston-Stone Cabin Valleys,Introduced,TRUE
+Salvelinus fontinalis,16040204,Massacre Lake,Introduced,FALSE
+Salvelinus fontinalis,16060010,Fish Lake-Soda Spring Valleys,Introduced,TRUE
+Salvelinus fontinalis,16040201,Upper Quinn,Introduced,TRUE
+Salvelinus fontinalis,16040205,Thousand-Virgin,Introduced,TRUE
+Salvelinus fontinalis,16020301,Hamlin-Snake Valleys,Introduced,TRUE
+Salvelinus fontinalis,02020001,Upper Hudson,Native,TRUE
+Salvelinus fontinalis,02020002,Sacandaga,Native,TRUE
+Salvelinus fontinalis,02020004,Mohawk,Native,TRUE
+Salvelinus fontinalis,02020005,Schoharie,Native,TRUE
+Salvelinus fontinalis,02020006,Middle Hudson,Native,TRUE
+Salvelinus fontinalis,02020008,Hudson-Wappinger,Native,TRUE
+Salvelinus fontinalis,02030102,Bronx,Native,FALSE
+Salvelinus fontinalis,02030201,Northern Long Island,Native,TRUE
+Salvelinus fontinalis,02030202,Southern Long Island,Native,TRUE
+Salvelinus fontinalis,02040102,East Branch Delaware,Native,TRUE
+Salvelinus fontinalis,02050102,Chenango,Native,TRUE
+Salvelinus fontinalis,04120102,Cattaraugus,Native,TRUE
+Salvelinus fontinalis,04120103,Buffalo-Eighteenmile,Native,FALSE
+Salvelinus fontinalis,04130001,Oak Orchard-Twelvemile,Native,FALSE
+Salvelinus fontinalis,04130003,Lower Genesee,Native,TRUE
+Salvelinus fontinalis,04140101,Irondequoit-Ninemile,Native,FALSE
+Salvelinus fontinalis,04140102,Salmon-Sandy,Native,TRUE
+Salvelinus fontinalis,04140201,Seneca,Native,TRUE
+Salvelinus fontinalis,04140202,Oneida,Native,TRUE
+Salvelinus fontinalis,04140203,Oswego,Native,FALSE
+Salvelinus fontinalis,04150101,Black,Native,TRUE
+Salvelinus fontinalis,04150102,Chaumont-Perch,Native,FALSE
+Salvelinus fontinalis,04150302,Oswegatchie,Native,TRUE
+Salvelinus fontinalis,04150303,Indian,Native,TRUE
+Salvelinus fontinalis,04150304,Grass,Native,TRUE
+Salvelinus fontinalis,04150305,Raquette,Native,TRUE
+Salvelinus fontinalis,04150306,St. Regis,Native,TRUE
+Salvelinus fontinalis,04150307,Salmon,Native,TRUE
+Salvelinus fontinalis,04150309,Headwaters St. Lawrence River,Native,FALSE
+Salvelinus fontinalis,04150310,Raisin River-St. Lawrence River,Native,FALSE
+Salvelinus fontinalis,04150404,Ausable River,Native,TRUE
+Salvelinus fontinalis,04150406,Saranac River,Native,TRUE
+Salvelinus fontinalis,04150308,Chateaugay-English,Native,TRUE
+Salvelinus fontinalis,02030101,Lower Hudson,Native,TRUE
+Salvelinus fontinalis,04150401,Mettawee River,Native,TRUE
+Salvelinus fontinalis,04150408,Lake Champlain,Native,TRUE
+Salvelinus fontinalis,04100011,Sandusky,Introduced,TRUE
+Salvelinus fontinalis,04110003,Ashtabula-Chagrin,Native,TRUE
+Salvelinus fontinalis,05040004,Muskingum,Introduced,FALSE
+Salvelinus fontinalis,05080001,Upper Great Miami,Introduced,TRUE
+Salvelinus fontinalis,05080002,Lower Great Miami,Introduced,FALSE
+Salvelinus fontinalis,04120101,Chautauqua-Conneaut,Native,FALSE
+Salvelinus fontinalis,18010201,Williamson,Introduced,TRUE
+Salvelinus fontinalis,18010202,Sprague,Introduced,TRUE
+Salvelinus fontinalis,18010203,Upper Klamath Lake,Introduced,TRUE
+Salvelinus fontinalis,02040103,Lackawaxen,Native,TRUE
+Salvelinus fontinalis,02040106,Lehigh,Native,TRUE
+Salvelinus fontinalis,02040203,Schuylkill,Native,TRUE
+Salvelinus fontinalis,02050106,Upper Susquehanna-Tunkhannock,Native,TRUE
+Salvelinus fontinalis,02050107,Upper Susquehanna-Lackawanna,Native,TRUE
+Salvelinus fontinalis,02050201,Upper West Branch Susquehanna,Native,TRUE
+Salvelinus fontinalis,02050202,Sinnemahoning,Native,TRUE
+Salvelinus fontinalis,02050203,Middle West Branch Susquehanna,Native,TRUE
+Salvelinus fontinalis,02050204,Bald Eagle,Native,TRUE
+Salvelinus fontinalis,02050205,Pine,Native,TRUE
+Salvelinus fontinalis,02050206,Lower West Branch Susquehanna,Native,TRUE
+Salvelinus fontinalis,02050301,Lower Susquehanna-Penns,Native,TRUE
+Salvelinus fontinalis,02050302,Upper Juniata,Native,TRUE
+Salvelinus fontinalis,02050303,Raystown,Native,TRUE
+Salvelinus fontinalis,02050304,Lower Juniata,Native,FALSE
+Salvelinus fontinalis,02050305,Lower Susquehanna-Swatara,Native,TRUE
+Salvelinus fontinalis,05010003,Middle Allegheny-Tionesta,Native,TRUE
+Salvelinus fontinalis,05010004,French,Native,TRUE
+Salvelinus fontinalis,05010005,Clarion,Native,TRUE
+Salvelinus fontinalis,05010006,Middle Allegheny-Redbank,Native,TRUE
+Salvelinus fontinalis,05010007,Conemaugh,Native,TRUE
+Salvelinus fontinalis,02040104,Middle Delaware-Mongaup-Brodhead,Native,TRUE
+Salvelinus fontinalis,02040101,Upper Delaware,Native,TRUE
+Salvelinus fontinalis,02050101,Upper Susquehanna,Native,TRUE
+Salvelinus fontinalis,02050103,Owego-Wappasening,Native,TRUE
+Salvelinus fontinalis,02050104,Tioga,Native,FALSE
+Salvelinus fontinalis,02050105,Chemung,Native,TRUE
+Salvelinus fontinalis,04130002,Upper Genesee,Native,TRUE
+Salvelinus fontinalis,05010001,Upper Allegheny,Native,TRUE
+Salvelinus fontinalis,05010002,Conewango,Native,FALSE
+Salvelinus fontinalis,05020005,Lower Monongahela,Introduced,TRUE
+Salvelinus fontinalis,01090005,Pawcatuck-Wood,Native,TRUE
+Salvelinus fontinalis,01090004,Narragansett,Native,TRUE
+Salvelinus fontinalis,03150108,Upper Tallapoosa,Introduced,FALSE
+Salvelinus fontinalis,03060102,Tugaloo,Native,TRUE
+Salvelinus fontinalis,03060103,Upper Savannah,Introduced,FALSE
+Salvelinus fontinalis,03060106,Middle Savannah,Introduced,FALSE
+Salvelinus fontinalis,03050105,Upper Broad,Native,FALSE
+Salvelinus fontinalis,03060101,Seneca,Native,FALSE
+Salvelinus fontinalis,10120109,Middle Cheyenne-Spring,Introduced,TRUE
+Salvelinus fontinalis,10120110,Rapid,Introduced,TRUE
+Salvelinus fontinalis,10120111,Middle Cheyenne-Elk,Introduced,TRUE
+Salvelinus fontinalis,10120202,Lower Belle Fourche,Introduced,TRUE
+Salvelinus fontinalis,10120203,Redwater,Introduced,FALSE
+Salvelinus fontinalis,06010107,Lower French Broad,Native,FALSE
+Salvelinus fontinalis,06010201,Watts Bar Lake,Native,FALSE
+Salvelinus fontinalis,06020004,Sequatchie,Introduced,FALSE
+Salvelinus fontinalis,06010205,Upper Clinch,Introduced,FALSE
+Salvelinus fontinalis,06010206,Powell,Introduced,FALSE
+Salvelinus fontinalis,11110203,Lake Conway-Point Remove,Introduced,FALSE
+Salvelinus fontinalis,11010006,North Fork White,Introduced,FALSE
+Salvelinus fontinalis,15020008,Middle Little Colorado,Introduced,FALSE
+Salvelinus fontinalis,15040005,Upper Gila-San Carlos Reservoir,Introduced,FALSE
+Salvelinus fontinalis,15060101,Black,Introduced,FALSE
+Salvelinus fontinalis,15060103,Upper Salt,Introduced,FALSE
+Salvelinus fontinalis,15060105,Tonto,Introduced,FALSE
+Salvelinus fontinalis,12100202,Middle Guadalupe,Introduced,FALSE
+Salvelinus fontinalis,15080301,Whitewater Draw,Introduced,FALSE
+Salvelinus fontinalis,15040004,San Francisco,Introduced,FALSE
+Salvelinus fontinalis,14070007,Paria,Introduced,FALSE
+Salvelinus fontinalis,16050101,Lake Tahoe,Introduced,TRUE
+Salvelinus fontinalis,18010102,Mad-Redwood,Introduced,FALSE
+Salvelinus fontinalis,18010208,Scott,Introduced,FALSE
+Salvelinus fontinalis,18010209,Lower Klamath,Introduced,FALSE
+Salvelinus fontinalis,18010210,Salmon,Introduced,FALSE
+Salvelinus fontinalis,18010211,Trinity,Introduced,FALSE
+Salvelinus fontinalis,18020002,Upper Pit,Introduced,FALSE
+Salvelinus fontinalis,18020003,Lower Pit,Introduced,TRUE
+Salvelinus fontinalis,18020004,McCloud,Introduced,TRUE
+Salvelinus fontinalis,18020005,Sacramento Headwaters,Introduced,FALSE
+Salvelinus fontinalis,18020121,North Fork Feather,Introduced,TRUE
+Salvelinus fontinalis,18020125,Upper Yuba,Introduced,FALSE
+Salvelinus fontinalis,18020128,North Fork American,Introduced,FALSE
+Salvelinus fontinalis,18020129,South Fork American,Introduced,FALSE
+Salvelinus fontinalis,18020154,Clear Creek-Sacramento River,Introduced,FALSE
+Salvelinus fontinalis,18020158,Butte Creek,Introduced,FALSE
+Salvelinus fontinalis,18020159,Honcut Headwaters-Lower Feather,Introduced,FALSE
+Salvelinus fontinalis,18020161,Upper Coon-Upper Auburn,Introduced,FALSE
+Salvelinus fontinalis,18030001,Upper Kern,Introduced,FALSE
+Salvelinus fontinalis,18030007,Upper Kaweah,Introduced,TRUE
+Salvelinus fontinalis,18030010,Upper King,Introduced,FALSE
+Salvelinus fontinalis,18030012,Tulare Lake Bed,Introduced,FALSE
+Salvelinus fontinalis,18040006,Upper San Joaquin,Introduced,FALSE
+Salvelinus fontinalis,18040007,Fresno River,Introduced,TRUE
+Salvelinus fontinalis,18040008,Upper Merced,Introduced,TRUE
+Salvelinus fontinalis,18040009,Upper Tuolumne,Introduced,TRUE
+Salvelinus fontinalis,18040010,Upper Stanislaus,Introduced,TRUE
+Salvelinus fontinalis,18040013,Upper Cosumnes,Introduced,FALSE
+Salvelinus fontinalis,18050002,San Pablo Bay,Introduced,FALSE
+Salvelinus fontinalis,18050004,San Francisco Bay,Introduced,FALSE
+Salvelinus fontinalis,18060008,Santa Maria,Introduced,FALSE
+Salvelinus fontinalis,18060015,Monterey Bay,Introduced,TRUE
+Salvelinus fontinalis,13050003,Tularosa Valley,Introduced,FALSE
+Salvelinus fontinalis,14060003,Duchesne,Introduced,TRUE
+Salvelinus fontinalis,14060004,Strawberry,Introduced,FALSE
+Salvelinus fontinalis,14060010,Lower Green-Diamond,Introduced,FALSE
+Salvelinus fontinalis,14070003,Fremont,Introduced,FALSE
+Salvelinus fontinalis,14070005,Escalante,Introduced,FALSE
+Salvelinus fontinalis,16010101,Upper Bear,Introduced,TRUE
+Salvelinus fontinalis,16010203,Little Bear-Logan,Introduced,FALSE
+Salvelinus fontinalis,16020101,Upper Weber,Introduced,TRUE
+Salvelinus fontinalis,16020102,Lower Weber,Introduced,FALSE
+Salvelinus fontinalis,16020201,Utah Lake,Introduced,FALSE
+Salvelinus fontinalis,16020203,Provo,Introduced,FALSE
+Salvelinus fontinalis,16020204,Jordan,Introduced,FALSE
+Salvelinus fontinalis,03150105,Upper Coosa,Introduced,TRUE
+Salvelinus fontinalis,05130101,Upper Cumberland,Introduced,FALSE
+Salvelinus fontinalis,06010102,South Fork Holston,Native,TRUE
+Salvelinus fontinalis,18050001,Suisun Bay,Introduced,FALSE
+Salvelinus fontinalis,14060006,Willow,Introduced,TRUE
+Salvelinus fontinalis,07070006,Kickapoo,Native,TRUE
+Salvelinus fontinalis,05020001,Tygart Valley,Native,FALSE
+Salvelinus fontinalis,07060001,Coon-Yellow,Native,TRUE
+Salvelinus fontinalis,07090005,Lower Rock,Introduced,FALSE
+Salvelinus fontinalis,17040213,Salmon Falls,Introduced,FALSE
+Salvelinus fontinalis,01090001,Charles,Native,TRUE
+Salvelinus fontinalis,18070203,Santa Ana,Introduced,FALSE
+Salvelinus fontinalis,18070204,Newport Bay,Introduced,FALSE
+Salvelinus fontinalis,18070304,San Diego,Introduced,FALSE
+Salvelinus fontinalis,18080001,Surprise Valley,Introduced,FALSE
+Salvelinus fontinalis,18090101,Mono Lake,Introduced,FALSE
+Salvelinus fontinalis,18090102,Crowley Lake,Introduced,TRUE
+Salvelinus fontinalis,18090103,Owens Lake,Introduced,FALSE
+Salvelinus fontinalis,18090208,Mojave,Introduced,FALSE
+Salvelinus fontinalis,16050102,Truckee,Introduced,TRUE
+Salvelinus fontinalis,16050201,Upper Carson,Introduced,TRUE
+Salvelinus fontinalis,16050301,East Walker,Introduced,TRUE
+Salvelinus fontinalis,18080003,Honey-Eagle Lakes,Introduced,FALSE
+Salvelinus fontinalis,18010206,Upper Klamath,Introduced,FALSE
+Salvelinus fontinalis,18020001,Goose Lake,Introduced,FALSE
+Salvelinus fontinalis,01010009,Little River-Saint John River,Native,TRUE
+Salvelinus fontinalis,01010011,Keswick River-Saint John River,Native,FALSE
+Salvelinus fontinalis,01030001,Upper Kennebec,Native,TRUE
+Salvelinus fontinalis,04150200,Lake Ontario,Native,FALSE
+Salvelinus fontinalis,04150409,Richelieu River,Native,FALSE
+Salvelinus fontinalis,10180001,North Platte Headwaters,Introduced,TRUE
+Salvelinus fontinalis,10190001,South Platte Headwaters,Introduced,TRUE
+Salvelinus fontinalis,10190002,Upper South Platte,Introduced,TRUE
+Salvelinus fontinalis,10190003,Middle South Platte-Cherry Creek,Introduced,FALSE
+Salvelinus fontinalis,10190005,St. Vrain,Introduced,TRUE
+Salvelinus fontinalis,10190006,Big Thompson,Introduced,FALSE
+Salvelinus fontinalis,10190007,Cache La Poudre,Introduced,FALSE
+Salvelinus fontinalis,11020001,Arkansas Headwaters,Introduced,TRUE
+Salvelinus fontinalis,11020002,Upper Arkansas,Introduced,TRUE
+Salvelinus fontinalis,11020003,Fountain,Introduced,FALSE
+Salvelinus fontinalis,11020005,Upper Arkansas-Lake Meredith,Introduced,FALSE
+Salvelinus fontinalis,11020006,Huerfano,Introduced,TRUE
+Salvelinus fontinalis,13010001,Rio Grande Headwaters,Introduced,TRUE
+Salvelinus fontinalis,13010002,Alamosa-Trinchera,Introduced,FALSE
+Salvelinus fontinalis,13010003,San Luis,Introduced,FALSE
+Salvelinus fontinalis,14010001,Colorado Headwaters,Introduced,TRUE
+Salvelinus fontinalis,14010002,Blue,Introduced,TRUE
+Salvelinus fontinalis,14020002,Upper Gunnison,Introduced,TRUE
+Salvelinus fontinalis,14020003,Tomichi,Introduced,TRUE
+Salvelinus fontinalis,14020005,Lower Gunnison,Introduced,FALSE
+Salvelinus fontinalis,14030002,Upper Dolores,Introduced,TRUE
+Salvelinus fontinalis,14050001,Upper Yampa,Introduced,FALSE
+Salvelinus fontinalis,14050005,Upper White,Introduced,TRUE
+Salvelinus fontinalis,16030001,Upper Sevier,Introduced,FALSE
+Salvelinus fontinalis,16030002,East Fork Sevier,Introduced,TRUE
+Salvelinus fontinalis,14040106,Upper Green-Flaming Gorge Reservoir,Introduced,TRUE
+Salvelinus fontinalis,16010202,Middle Bear,Introduced,FALSE
+Salvelinus fontinalis,14040107,Blacks Fork,Introduced,TRUE
+Salvelinus fontinalis,02070005,South Fork Shenandoah,Native,TRUE
+Salvelinus fontinalis,02070006,North Fork Shenandoah,Native,FALSE
+Salvelinus fontinalis,02080103,Rapidan-Upper Rappahannock,Native,TRUE
+Salvelinus fontinalis,02080201,Upper James,Native,TRUE
+Salvelinus fontinalis,02080202,Maury,Native,TRUE
+Salvelinus fontinalis,02080203,Middle James-Buffalo,Native,TRUE
+Salvelinus fontinalis,02080204,Rivanna,Native,FALSE
+Salvelinus fontinalis,03010101,Upper Roanoke,Native,TRUE
+Salvelinus fontinalis,02070008,Middle Potomac-Catoctin,Native,FALSE
+Salvelinus fontinalis,06010101,North Fork Holston,Native,FALSE
+Salvelinus fontinalis,02070007,Shenandoah,Native,FALSE
+Salvelinus fontinalis,05050002,Middle New,Native,TRUE
+Salvelinus fontinalis,01080105,White,Native,TRUE
+Salvelinus fontinalis,04150402,Otter Creek,Native,TRUE
+Salvelinus fontinalis,04150403,Winooski River,Native,TRUE
+Salvelinus fontinalis,04150405,Lamoille River,Native,TRUE
+Salvelinus fontinalis,04150407,Missiquoi River,Native,TRUE
+Salvelinus fontinalis,04150500,St. Francois River,Native,TRUE
+Salvelinus fontinalis,01080102,Passumpsic,Native,TRUE
+Salvelinus fontinalis,04030101,Manitowoc-Sheboygan,Native,TRUE
+Salvelinus fontinalis,04030102,Door-Kewaunee,Native,TRUE
+Salvelinus fontinalis,04030103,Duck-Pensaukee,Native,FALSE
+Salvelinus fontinalis,04030104,Oconto,Native,TRUE
+Salvelinus fontinalis,04030105,Peshtigo,Native,TRUE
+Salvelinus fontinalis,04030201,Upper Fox,Native,TRUE
+Salvelinus fontinalis,04030202,Wolf,Native,TRUE
+Salvelinus fontinalis,04030203,Lake Winnebago,Native,FALSE
+Salvelinus fontinalis,04030204,Lower Fox,Native,TRUE
+Salvelinus fontinalis,04040003,Milwaukee,Native,TRUE
+Salvelinus fontinalis,07040005,Trempealeau,Native,TRUE
+Salvelinus fontinalis,07040007,Black,Native,TRUE
+Salvelinus fontinalis,07050003,South Fork Flambeau,Native,TRUE
+Salvelinus fontinalis,07050004,Jump,Native,TRUE
+Salvelinus fontinalis,07050005,Lower Chippewa,Native,TRUE
+Salvelinus fontinalis,07050006,Eau Claire,Native,TRUE
+Salvelinus fontinalis,07050007,Red Cedar,Native,TRUE
+Salvelinus fontinalis,07070002,Lake Dubay,Native,TRUE
+Salvelinus fontinalis,07070003,Castle Rock,Native,TRUE
+Salvelinus fontinalis,07070004,Baraboo,Native,TRUE
+Salvelinus fontinalis,07070005,Lower Wisconsin,Native,TRUE
+Salvelinus fontinalis,07090001,Upper Rock,Native,TRUE
+Salvelinus fontinalis,07030005,Lower St. Croix,Native,TRUE
+Salvelinus fontinalis,02070001,South Branch Potomac,Native,TRUE
+Salvelinus fontinalis,05050003,Greenbrier,Native,FALSE
+Salvelinus fontinalis,05050005,Gauley,Native,TRUE
+Salvelinus fontinalis,05050007,Elk,Native,TRUE
+Salvelinus fontinalis,14080102,Piedra,Introduced,FALSE
+Salvelinus fontinalis,10250003,South Fork Republican,Introduced,FALSE
+Salvelinus fontinalis,11020010,Purgatoire,Introduced,FALSE
+Salvelinus fontinalis,10180002,Upper North Platte,Introduced,TRUE
+Salvelinus fontinalis,10180010,Upper Laramie,Introduced,TRUE
+Salvelinus fontinalis,10190009,Crow,Introduced,TRUE
+Salvelinus fontinalis,14050003,Little Snake,Introduced,TRUE
+Salvelinus fontinalis,01080207,Farmington,Native,TRUE
+Salvelinus fontinalis,01100002,Shetucket,Native,TRUE
+Salvelinus fontinalis,01100003,Thames,Native,TRUE
+Salvelinus fontinalis,01100004,Quinnipiac,Native,TRUE
+Salvelinus fontinalis,01080205,Lower Connecticut,Native,TRUE
+Salvelinus fontinalis,01080206,Westfield,Native,TRUE
+Salvelinus fontinalis,01100001,Quinebaug,Native,TRUE
+Salvelinus fontinalis,01100006,Saugatuck,Native,TRUE
+Salvelinus fontinalis,01100005,Housatonic,Native,TRUE
+Salvelinus fontinalis,02030203,Long Island Sound,Native,FALSE
+Salvelinus fontinalis,02040205,Brandywine-Christina,Introduced,FALSE
+Salvelinus fontinalis,05020004,Cheat,Native,TRUE
+Salvelinus fontinalis,02070003,Cacapon-Town,Native,TRUE
+Salvelinus fontinalis,02070004,Conococheague-Opequon,Native,TRUE
+Salvelinus fontinalis,10080001,Upper Wind,Introduced,TRUE
+Salvelinus fontinalis,10080003,Popo Agie,Introduced,TRUE
+Salvelinus fontinalis,10080007,Upper Bighorn,Introduced,TRUE
+Salvelinus fontinalis,10080008,Nowood,Introduced,TRUE
+Salvelinus fontinalis,10080009,Greybull,Introduced,TRUE
+Salvelinus fontinalis,10080012,North Fork Shoshone,Introduced,TRUE
+Salvelinus fontinalis,10080013,South Fork Shoshone,Introduced,TRUE
+Salvelinus fontinalis,10090201,Middle Fork Powder,Introduced,TRUE
+Salvelinus fontinalis,10090203,South Fork Powder,Introduced,TRUE
+Salvelinus fontinalis,10090205,Crazy Woman,Introduced,TRUE
+Salvelinus fontinalis,10090206,Clear,Introduced,TRUE
+Salvelinus fontinalis,10180004,Medicine Bow,Introduced,TRUE
+Salvelinus fontinalis,10180005,Little Medicine Bow,Introduced,TRUE
+Salvelinus fontinalis,10180006,Sweetwater,Introduced,TRUE
+Salvelinus fontinalis,10180007,Middle North Platte-Casper,Introduced,TRUE
+Salvelinus fontinalis,10180008,Glendo Reservoir,Introduced,TRUE
+Salvelinus fontinalis,10180011,Lower Laramie,Introduced,TRUE
+Salvelinus fontinalis,14040101,Upper Green,Introduced,TRUE
+Salvelinus fontinalis,14040102,New Fork,Introduced,TRUE
+Salvelinus fontinalis,14040103,Upper Green-Slate,Introduced,FALSE
+Salvelinus fontinalis,14040200,Great Divide Closed Basin,Introduced,FALSE
+Salvelinus fontinalis,10070001,Yellowstone Headwaters,Introduced,TRUE
+Salvelinus fontinalis,10070006,Clarks Fork Yellowstone,Introduced,TRUE
+Salvelinus fontinalis,10080010,Big Horn Lake,Introduced,TRUE
+Salvelinus fontinalis,10080014,Shoshone,Introduced,TRUE
+Salvelinus fontinalis,10090101,Upper Tongue,Introduced,TRUE
+Salvelinus fontinalis,10090208,Little Powder,Introduced,TRUE
+Salvelinus fontinalis,10110201,Upper Little Missouri,Introduced,FALSE
+Salvelinus fontinalis,10180012,Horse,Introduced,TRUE
+Salvelinus fontinalis,10120201,Upper Belle Fourche,Introduced,TRUE
+Salvelinus fontinalis,17120007,Warner Lakes,Introduced,TRUE
+Salvelinus fontinalis,17100307,Upper Rogue,Introduced,TRUE
+Salvelinus fontinalis,17100310,Lower Rogue,Introduced,FALSE
+Salvelinus fontinalis,17120005,Summer Lake,Introduced,TRUE
+Salvelinus fontinalis,17120009,Alvord Lake,Introduced,TRUE
+Salvelinus fontinalis,17100102,Queets-Quinault,Introduced,TRUE
+Salvelinus fontinalis,17100104,Lower Chehalis,Introduced,TRUE
+Salvelinus fontinalis,17110012,Lake Washington,Introduced,FALSE
+Salvelinus fontinalis,17110013,Duwamish,Introduced,FALSE
+Salvelinus fontinalis,17110014,Puyallup,Introduced,FALSE
+Salvelinus fontinalis,03150102,Coosawattee,Introduced,FALSE
+Salvelinus fontinalis,03150104,Etowah,Introduced,FALSE
+Salvelinus fontinalis,06020003,Ocoee,Native,FALSE
+Salvelinus fontinalis,06020001,Middle Tennessee-Chickamauga,Introduced,FALSE
+Salvelinus fontinalis,06020002,Hiwassee,Native,TRUE
+Salvelinus fontinalis,07060002,Upper Iowa,Native,TRUE
+Salvelinus fontinalis,07060004,Turkey,Native,TRUE
+Salvelinus fontinalis,07060006,Maquoketa,Native,FALSE
+Salvelinus fontinalis,07060005,Apple-Plum,Native,TRUE
+Salvelinus fontinalis,10230006,Big Papillion-Mosquito,Introduced,FALSE
+Salvelinus fontinalis,07060003,Grant-Little Maquoketa,Native,TRUE
+Salvelinus fontinalis,16010201,Bear Lake,Introduced,TRUE
+Salvelinus fontinalis,17110020,Dungeness-Elwha,Introduced,FALSE
+Salvelinus fontinalis,17010301,Upper Coeur d'Alene,Introduced,TRUE
+Salvelinus fontinalis,17010302,South Fork Coeur d'Alene,Introduced,TRUE
+Salvelinus fontinalis,17040202,Upper Henrys,Introduced,TRUE
+Salvelinus fontinalis,17040203,Lower Henrys,Introduced,TRUE
+Salvelinus fontinalis,17040205,Willow,Introduced,FALSE
+Salvelinus fontinalis,17040209,Lake Walcott,Introduced,TRUE
+Salvelinus fontinalis,17040212,Upper Snake-Rock,Introduced,FALSE
+Salvelinus fontinalis,17040214,Beaver-Camas,Introduced,TRUE
+Salvelinus fontinalis,17040216,Birch,Introduced,FALSE
+Salvelinus fontinalis,17040219,Big Wood,Introduced,TRUE
+Salvelinus fontinalis,17040221,Little Wood,Introduced,TRUE
+Salvelinus fontinalis,17050112,Boise-Mores,Introduced,TRUE
+Salvelinus fontinalis,17050114,Lower Boise,Introduced,FALSE
+Salvelinus fontinalis,17050120,South Fork Payette,Introduced,FALSE
+Salvelinus fontinalis,17050123,North Fork Payette,Introduced,TRUE
+Salvelinus fontinalis,17060201,Upper Salmon,Introduced,TRUE
+Salvelinus fontinalis,17060202,Pahsimeroi,Introduced,FALSE
+Salvelinus fontinalis,17060203,Middle Salmon-Panther,Introduced,FALSE
+Salvelinus fontinalis,17060205,Upper Middle Fork Salmon,Introduced,TRUE
+Salvelinus fontinalis,17060207,Middle Salmon-Chamberlain,Introduced,TRUE
+Salvelinus fontinalis,17060208,South Fork Salmon,Introduced,TRUE
+Salvelinus fontinalis,17060210,Little Salmon,Introduced,TRUE
+Salvelinus fontinalis,17060303,Lochsa,Introduced,FALSE
+Salvelinus fontinalis,17060305,South Fork Clearwater,Introduced,FALSE
+Salvelinus fontinalis,17060306,Clearwater,Introduced,FALSE
+Salvelinus fontinalis,17060307,Upper North Fork Clearwater,Introduced,TRUE
+Salvelinus fontinalis,17060308,Lower North Fork Clearwater,Introduced,TRUE
+Salvelinus fontinalis,17010105,Moyie,Introduced,FALSE
+Salvelinus fontinalis,17010214,Pend Oreille Lake,Introduced,FALSE
+Salvelinus fontinalis,17010306,Hangman,Introduced,FALSE
+Salvelinus fontinalis,17040105,Salt,Introduced,TRUE
+Salvelinus fontinalis,17040204,Teton,Introduced,TRUE
+Salvelinus fontinalis,17010102,Fisher,Introduced,TRUE
+Salvelinus fontinalis,17010201,Upper Clark Fork,Introduced,FALSE
+Salvelinus fontinalis,17010202,Flint-Rock,Introduced,FALSE
+Salvelinus fontinalis,17010203,Blackfoot,Introduced,FALSE
+Salvelinus fontinalis,17010204,Middle Clark Fork,Introduced,TRUE
+Salvelinus fontinalis,17010205,Bitterroot,Introduced,TRUE
+Salvelinus fontinalis,17010207,Middle Fork Flathead,Introduced,FALSE
+Salvelinus fontinalis,17010208,Flathead Lake,Introduced,FALSE
+Salvelinus fontinalis,17010210,Stillwater,Introduced,FALSE
+Salvelinus fontinalis,17010211,Swan,Introduced,FALSE
+Salvelinus fontinalis,17010103,Yaak,Introduced,FALSE
+Salvelinus fontinalis,17010206,North Fork Flathead,Introduced,FALSE
+Salvelinus fontinalis,17010213,Lower Clark Fork,Introduced,TRUE
+Salvelinus fontinalis,17010101,Middle Kootenai,Introduced,TRUE
+Salvelinus fontinalis,17050102,Bruneau,Introduced,TRUE
+Salvelinus fontinalis,17050104,Upper Owyhee,Introduced,FALSE
+Salvelinus fontinalis,17050105,South Fork Owyhee,Introduced,FALSE
+Salvelinus fontinalis,17050116,Upper Malheur,Introduced,TRUE
+Salvelinus fontinalis,04040002,Pike-Root,Native,TRUE
+Salvelinus fontinalis,07090003,Pecatonica,Native,TRUE
+Salvelinus fontinalis,07090004,Sugar,Native,TRUE
+Salvelinus fontinalis,07120006,Upper Fox,Native,FALSE
+Salvelinus fontinalis,04040001,Little Calumet-Galien,Introduced,FALSE
+Salvelinus fontinalis,05120104,Eel,Introduced,FALSE
+Salvelinus fontinalis,05120110,Sugar,Introduced,FALSE
+Salvelinus fontinalis,05120208,Lower East Fork White,Introduced,FALSE
+Salvelinus fontinalis,07120001,Kankakee,Introduced,FALSE
+Salvelinus fontinalis,04050001,St. Joseph,Introduced,TRUE
+Salvelinus fontinalis,17050203,Powder,Introduced,TRUE
+Salvelinus fontinalis,17060105,Wallowa,Introduced,TRUE
+Salvelinus fontinalis,17070103,Umatilla,Introduced,FALSE
+Salvelinus fontinalis,17070202,North Fork John Day,Introduced,TRUE
+Salvelinus fontinalis,17070301,Upper Deschutes,Introduced,TRUE
+Salvelinus fontinalis,17070302,Little Deschutes,Introduced,TRUE
+Salvelinus fontinalis,17090001,Middle Fork Willamette,Introduced,TRUE
+Salvelinus fontinalis,17090004,Mckenzie,Introduced,TRUE
+Salvelinus fontinalis,17090006,South Santiam,Introduced,TRUE
+Salvelinus fontinalis,17090010,Tualatin,Introduced,FALSE
+Salvelinus fontinalis,17090011,Clackamas,Introduced,FALSE
+Salvelinus fontinalis,17070105,Middle Columbia-Hood,Introduced,TRUE
+Salvelinus fontinalis,17080003,Lower Columbia-Clatskanie,Introduced,TRUE
+Salvelinus fontinalis,17040210,Raft,Introduced,FALSE
+Salvelinus fontinalis,17010307,Lower Spokane,Introduced,FALSE
+Salvelinus fontinalis,17010308,Little Spokane,Introduced,FALSE
+Salvelinus fontinalis,17020003,Colville,Introduced,FALSE
+Salvelinus fontinalis,17020004,Sanpoil,Introduced,TRUE
+Salvelinus fontinalis,17020011,Wenatchee,Introduced,TRUE
+Salvelinus fontinalis,17020014,Banks Lake,Introduced,FALSE
+Salvelinus fontinalis,17020015,Lower Crab,Introduced,FALSE
+Salvelinus fontinalis,17030001,Upper Yakima,Introduced,TRUE
+Salvelinus fontinalis,17030002,Naches,Introduced,TRUE
+Salvelinus fontinalis,17070106,Klickitat,Introduced,TRUE
+Salvelinus fontinalis,17080002,Lewis,Introduced,TRUE
+Salvelinus fontinalis,17080004,Upper Cowlitz,Introduced,TRUE
+Salvelinus fontinalis,17080005,Lower Cowlitz,Introduced,TRUE
+Salvelinus fontinalis,17020001,Franklin D. Roosevelt Lake,Introduced,TRUE
+Salvelinus fontinalis,17020002,Kettle,Introduced,FALSE
+Salvelinus fontinalis,17020006,Okanogan,Introduced,TRUE
+Salvelinus fontinalis,17010216,Pend Oreille,Introduced,FALSE
+Salvelinus fontinalis,17010305,Upper Spokane,Introduced,TRUE
+Salvelinus fontinalis,17040101,Snake Headwaters,Introduced,TRUE
+Salvelinus fontinalis,17040102,Gros Ventre,Introduced,FALSE
+Salvelinus fontinalis,17040103,Greys-Hobock,Introduced,TRUE
+Salvelinus fontinalis,10250016,Middle Republican,Introduced,FALSE
+Salvelinus fontinalis,05100204,Upper Kentucky,Introduced,FALSE
+Salvelinus fontinalis,05100205,Lower Kentucky,Introduced,FALSE
+Salvelinus fontinalis,01070004,Nashua,Native,TRUE
+Salvelinus fontinalis,01070005,Concord,Native,TRUE
+Salvelinus fontinalis,01080202,Miller,Native,TRUE
+Salvelinus fontinalis,01080204,Chicopee,Native,TRUE
+Salvelinus fontinalis,01090002,Cape Cod,Native,TRUE
+Salvelinus fontinalis,01070006,Merrimack River,Native,TRUE
+Salvelinus fontinalis,01080201,Middle Connecticut,Native,TRUE
+Salvelinus fontinalis,02020003,Hudson-Hoosic,Native,TRUE
+Salvelinus fontinalis,01090003,Blackstone,Native,TRUE
+Salvelinus fontinalis,01080203,Deerfield,Native,TRUE
+Salvelinus fontinalis,02060003,Gunpowder-Patapsco,Native,TRUE
+Salvelinus fontinalis,02070009,Monocacy,Native,TRUE
+Salvelinus fontinalis,02070002,North Branch Potomac,Native,TRUE
+Salvelinus fontinalis,05020006,Youghiogheny,Native,TRUE
+Salvelinus fontinalis,01010002,Allagash,Native,TRUE
+Salvelinus fontinalis,01010003,Fish,Native,TRUE
+Salvelinus fontinalis,01010004,Aroostook,Native,TRUE
+Salvelinus fontinalis,01010005,Meduxnekeag,Native,TRUE
+Salvelinus fontinalis,01020001,West Branch Penobscot,Native,TRUE
+Salvelinus fontinalis,01020002,East Branch Penobscot,Native,TRUE
+Salvelinus fontinalis,01020003,Mattawamkeag,Native,TRUE
+Salvelinus fontinalis,01020004,Piscataquis,Native,TRUE
+Salvelinus fontinalis,01020005,Lower Penobscot,Native,TRUE
+Salvelinus fontinalis,01030002,Dead,Native,TRUE
+Salvelinus fontinalis,01030003,Lower Kennebec,Native,TRUE
+Salvelinus fontinalis,01050002,Maine Coastal,Native,TRUE
+Salvelinus fontinalis,01050003,St. George-Sheepscot,Native,TRUE
+Salvelinus fontinalis,01060001,Presumpscot,Native,TRUE
+Salvelinus fontinalis,01010006,Headwaters Saint John River,Native,TRUE
+Salvelinus fontinalis,01010007,Big Black River-Saint John River,Native,TRUE
+Salvelinus fontinalis,01010008,St. Francis River-Saint John River,Native,TRUE
+Salvelinus fontinalis,01010010,Becaguimec Stream-Saint John River,Native,TRUE
+Salvelinus fontinalis,01050001,St. Croix,Native,TRUE
+Salvelinus fontinalis,01050004,Passamaquoddy Bay-Bay of Fundy,Native,TRUE
+Salvelinus fontinalis,04150600,Chaudiere River,Native,FALSE
+Salvelinus fontinalis,01040002,Lower Androscoggin,Native,TRUE
+Salvelinus fontinalis,04030109,Cedar-Ford,Native,TRUE
+Salvelinus fontinalis,04050003,Kalamazoo,Introduced,TRUE
+Salvelinus fontinalis,04050005,Maple,Introduced,TRUE
+Salvelinus fontinalis,04050006,Lower Grand,Introduced,TRUE
+Salvelinus fontinalis,04050007,Thornapple,Introduced,TRUE
+Salvelinus fontinalis,04060104,Betsie-Platte,Native,FALSE
+Salvelinus fontinalis,04080202,Pine,Introduced,TRUE
+Salvelinus fontinalis,04030108,Menominee,Native,TRUE
+Salvelinus fontinalis,07010201,Platte-Spunk,Introduced,TRUE
+Salvelinus fontinalis,07010202,Sauk,Introduced,TRUE
+Salvelinus fontinalis,07010203,Clearwater-Elk,Introduced,TRUE
+Salvelinus fontinalis,07010206,Twin Cities,Native,FALSE
+Salvelinus fontinalis,07020007,Middle Minnesota,Introduced,FALSE
+Salvelinus fontinalis,07040002,Cannon,Native,TRUE
+Salvelinus fontinalis,07040004,Zumbro,Native,TRUE
+Salvelinus fontinalis,07040008,Root,Native,TRUE
+Salvelinus fontinalis,07040001,Rush-Vermillion,Native,TRUE
+Salvelinus fontinalis,07040003,Buffalo-Whitewater,Native,TRUE
+Salvelinus fontinalis,07040006,La Crosse-Pine,Native,TRUE
+Salvelinus fontinalis,09040001,St. Marys,Introduced,TRUE
+Salvelinus fontinalis,09040002,Belly,Introduced,FALSE
+Salvelinus fontinalis,10020001,Red Rock,Introduced,FALSE
+Salvelinus fontinalis,10020002,Beaverhead,Introduced,FALSE
+Salvelinus fontinalis,10020003,Ruby,Introduced,FALSE
+Salvelinus fontinalis,10020004,Big Hole,Introduced,TRUE
+Salvelinus fontinalis,10020005,Jefferson,Introduced,TRUE
+Salvelinus fontinalis,10020006,Boulder,Introduced,TRUE
+Salvelinus fontinalis,10020008,Gallatin,Introduced,TRUE
+Salvelinus fontinalis,10030101,Upper Missouri,Introduced,TRUE
+Salvelinus fontinalis,10030102,Upper Missouri-Dearborn,Introduced,TRUE
+Salvelinus fontinalis,10030103,Smith,Introduced,TRUE
+Salvelinus fontinalis,10030104,Sun,Introduced,TRUE
+Salvelinus fontinalis,10030105,Belt,Introduced,TRUE
+Salvelinus fontinalis,10030201,Two Medicine,Introduced,TRUE
+Salvelinus fontinalis,10030205,Teton,Introduced,FALSE
+Salvelinus fontinalis,10040101,Bullwhacker-Dog,Introduced,FALSE
+Salvelinus fontinalis,10040102,Arrow,Introduced,FALSE
+Salvelinus fontinalis,10040103,Judith,Introduced,TRUE
+Salvelinus fontinalis,10040201,Upper Musselshell,Introduced,TRUE
+Salvelinus fontinalis,10050002,Upper Milk,Introduced,FALSE
+Salvelinus fontinalis,10050004,Middle Milk,Introduced,TRUE
+Salvelinus fontinalis,10050005,Big Sandy,Introduced,FALSE
+Salvelinus fontinalis,10050008,Battle,Introduced,FALSE
+Salvelinus fontinalis,10050009,Peoples,Introduced,FALSE
+Salvelinus fontinalis,10050014,Beaver,Introduced,FALSE
+Salvelinus fontinalis,10070002,Upper Yellowstone,Introduced,FALSE
+Salvelinus fontinalis,10070003,Shields,Introduced,TRUE
+Salvelinus fontinalis,10070005,Stillwater,Introduced,TRUE
+Salvelinus fontinalis,10100001,Lower Yellowstone-Sunday,Introduced,FALSE
+Salvelinus fontinalis,10020007,Madison,Introduced,TRUE
+Salvelinus fontinalis,10080016,Little Bighorn,Introduced,TRUE
+Salvelinus fontinalis,04120104,Niagara,Native,TRUE
+Salvelinus fontinalis,07010101,Mississippi Headwaters,Introduced,TRUE
+Salvelinus fontinalis,04030107,Michigamme,Native,FALSE
+Salvelinus fontinalis,04030110,Escanaba,Native,TRUE
+Salvelinus fontinalis,04030111,Tacoosh-Whitefish,Native,TRUE
+Salvelinus fontinalis,04030112,Fishdam-Sturgeon,Native,TRUE
+Salvelinus fontinalis,04060102,Muskegon,Introduced,TRUE
+Salvelinus fontinalis,04060103,Manistee,Native,TRUE
+Salvelinus fontinalis,04060106,Manistique,Native,TRUE
+Salvelinus fontinalis,04060107,Brevoort-Millecoquins,Native,TRUE
+Salvelinus fontinalis,04080201,Tittabawassee,Introduced,TRUE
+Salvelinus fontinalis,04080204,Flint,Introduced,TRUE
+Salvelinus fontinalis,04090003,Clinton,Introduced,TRUE
+Salvelinus fontinalis,04030106,Brule,Native,TRUE
+Salvelinus fontinalis,07010103,Prairie-Willow,Introduced,FALSE
+Salvelinus fontinalis,07030003,Kettle,Native,FALSE
+Salvelinus fontinalis,09030001,Rainy Headwaters,Native,TRUE
+Salvelinus fontinalis,09030002,Vermilion,Native,TRUE
+Salvelinus fontinalis,09030005,Little Fork,Introduced,TRUE
+Salvelinus fontinalis,07030002,Namekagon,Native,TRUE
+Salvelinus fontinalis,07050001,Upper Chippewa,Native,TRUE
+Salvelinus fontinalis,07050002,Flambeau,Native,TRUE
+Salvelinus fontinalis,07070001,Upper Wisconsin,Native,TRUE
+Salvelinus fontinalis,07030001,Upper St. Croix,Native,TRUE
+Salvelinus fontinalis,04070001,St. Marys,Native,TRUE
+Salvelinus fontinalis,04070002,Carp-Pine,Native,TRUE
+Salvelinus fontinalis,04070005,Black,Native,TRUE
+Salvelinus fontinalis,04070006,Thunder Bay,Native,TRUE
+Salvelinus fontinalis,04070007,Au Sable,Native,TRUE
+Salvelinus fontinalis,04080101,Au Gres-Rifle,Introduced,TRUE
+Salvelinus fontinalis,04020203,Waiska,Native,TRUE
+Salvelinus fontinalis,04020202,Tahquamenon,Native,TRUE
+Salvelinus fontinalis,04020101,Black-Presque Isle,Native,TRUE
+Salvelinus fontinalis,04020102,Ontonagon,Native,TRUE
+Salvelinus fontinalis,04020105,Dead-Kelsey,Native,TRUE
+Salvelinus fontinalis,04020201,Betsy-Chocolay,Native,TRUE
+Salvelinus fontinalis,04020104,Sturgeon,Native,TRUE
+Salvelinus fontinalis,04020103,Keweenaw Peninsula,Native,TRUE
+Salvelinus fontinalis,04010201,St. Louis,Native,TRUE
+Salvelinus fontinalis,04010301,Beartrap-Nemadji,Native,TRUE
+Salvelinus fontinalis,04010302,Bad-Montreal,Native,TRUE
+Salvelinus fontinalis,04060105,Boardman-Charlevoix,Native,TRUE
+Salvelinus fontinalis,04060200,Lake Michigan,Native,FALSE
+Salvelinus fontinalis,04070003,Lone Lake-Ocqueoc,Native,TRUE
+Salvelinus fontinalis,04070004,Cheboygan,Native,TRUE
+Salvelinus fontinalis,04010202,Cloquet,Native,TRUE
+Salvelinus fontinalis,04080300,Lake Huron,Native,TRUE
+Salvelinus fontinalis,04010101,Baptism-Brule,Native,TRUE
+Salvelinus fontinalis,04010102,Beaver-Lester,Native,TRUE
+Salvelinus fontinalis,04020300,Lake Superior,Native,TRUE
+Salvelinus fontinalis,17060107,Lower Snake-Tucannon,Introduced,FALSE
+Salvelinus fontinalis,17060108,Palouse,Introduced,FALSE
+Salvelinus fontinalis,19010204,Admiralty Island,Introduced,FALSE
+Salvelinus fontinalis,19010102,Ketchikan,Introduced,TRUE
+Salvelinus fontinalis,19010103,Prince of Wales,Introduced,TRUE
+Salvelinus fontinalis,19020401,Anchorage,Introduced,TRUE
+Salvelinus fontinalis,19010208,Thomas Bay,Introduced,FALSE
+Salvelinus fontinalis,19010500,Icy Strait-Chatham Strait,Introduced,FALSE
+Salvelinus fontinalis,19010302,Glacier Bay,Introduced,FALSE
+Salvelinus fontinalis,19010303,Chilkat-Skagway Rivers,Introduced,FALSE
+Salvelinus fontinalis,19010105,Burroughs Bay,Introduced,FALSE
+Salvelinus fontinalis,19010207,Stikine River,Introduced,FALSE
+Salvelinus fontinalis,19010212,Baranof Island,Introduced,FALSE
+Salvelinus fontinalis,19010301,Lynn Canal,Introduced,FALSE

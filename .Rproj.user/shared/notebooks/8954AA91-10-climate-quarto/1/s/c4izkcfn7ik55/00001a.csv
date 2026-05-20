@@ -1,0 +1,6 @@
+"0","#| warning: false"
+"0","#| message: false"
+"0","# Make histogram of Elevation_m from previous version of dataset"
+"0","ggplot(data = sculpins_v2, aes(x = Elevation_m)) +"
+"0","  # Use geom_histogram for univariate data"
+"0","  geom_histogram()"

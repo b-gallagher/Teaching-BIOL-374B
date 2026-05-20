@@ -1,0 +1,381 @@
+---
+title: "Lecture #10"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-28
+date-format: "DD MMMM, YYYY"
+format:
+  html:
+    embed-resources: true
+    page-layout: article
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete the quiz. Raise your hand if you have any questions.
+
+![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}
+
+## Outline
+
+Today will be an unusual class, where we will **walk through an analysis** to answer a research question from start to finish. Although the focal species and key response variable differ, this is meant to serve as a **helpful guide for your final project**.
+
+## Climate Change
+
+Temperature and precipitation patterns have **changed considerably** across the US over the last 30 years, with different patterns in the western and eastern US. These trends are driven, at least in part, by human-induced climate change from greenhouse gas emissions.
+
+These trends are **likely to continue into the future**, which means that many important research questions in fish ecology are about the effects of temperature and precipitation patterns on specific species. If a species is negatively impacted by high temperatures **today**, we can anticipate that this will result in some **future habitat loss** and allow us to plan accordingly.
+
+![Source: NOAA](images/10-justclimatechange.png){width="500"}
+
+## Setting Up R
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 28, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-10.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse package for data wrangling and visualization
+library(tidyverse)
+
+# Load sf package for spatial analysis
+library(sf)
+
+# Load library for StreamCatTools
+library(StreamCatTools)
+
+
+# Import Data -----
+# Load sf object for US states from Canvas
+states <- read_rds("sf-states.RDS")
+
+# Load sf object for HUC2 boundaries from Canvas
+huc2 <- read_rds("sf-huc2.RDS")
+
+# Load fish dataset from Canvas and convert it to an sf object
+fishdata <- read_rds("fish-data.RDS") |>
+  # First, convert lat/lon to CRS 4326 in units of degrees
+  st_as_sf(coords = c("Longitude_dd", "Latitude_dd"), 
+           crs = 4326, remove = FALSE) |>
+  # Second, convert to CRS 5070 in units of meters
+  st_transform(crs = 5070)
+
+
+# Settings -----
+# Turn off scientific notation
+options(scipen = 999)
+
+# Use simple black and white theme for all ggplots
+theme_set(theme_bw(base_size = 14))
+```
+
+## Step 1: Ask a Question
+
+[Question:]{.underline} *"How is the abundance of slimy sculpin (Cottus cognatus) at different sites influenced by maximum air temperature?"*
+
+[Prediction:]{.underline} Abundance will **decrease** with temperature because slimy sculpins are coldwater fishes according to FishBase ([link](https://www.fishbase.se/summary/Cottus-cognatus)).
+
+![Source: Wikimedia Commons](images/10-slimy-sculpin.jpg){width="500"}
+
+## Explore Species Data
+
+First, let's explore our species data by creating a map of slimy sculpin observations and by plotting *`Count`* against *`Width_m`.*
+
+```{r}
+# Create first version of sculpin dataset with slimy sculpin
+sculpins_v1 <- fishdata |> 
+  filter(CommonName == "Slimy sculpin")
+
+# Map slimy sculpin observations
+ggplot() +
+  geom_sf(data = states, fill = "beige") +
+  geom_sf(data = sculpins_v1, color = "red")
+
+# Plot slimy sculpin counts against stream width
+ggplot(data = sculpins_v1, aes(y = Count, x = Width_m)) +
+  geom_point(size = 3, alpha = 0.5) +
+  geom_smooth()
+```
+
+[***Results:***]{.underline}
+
+***Slimy sculpin exist in several regions across the northern US, including the western mountains, midwest, and northeast. This distribution looks pretty similar to the longnose sucker, our species for the final project! They also tend to occupy relatively small streams (mostly \<100m), with the highest counts in very small streams \<25m wide.***
+
+## Explore Climate Data
+
+We do not have any information about climate or water temperature in our dataset, so we need to obtain temperature data from *`StreamCatTools`*. First, we will create our list of COMIDs.
+
+```{r}
+# Create list of unique COMIDs from sculpins_v1
+comids <- sculpins_v1 |>
+  # Remove geometry column
+  st_drop_geometry() |>
+  # Select COMID column
+  select(COMID) |>
+  # Retain unique values of COMID
+  unique() |>
+  # Use pull() to create a list
+  pull()
+
+# Print first few entries of comids list
+head(comids)
+```
+
+Then, we can use these COMID values to extract **maximum normal air temperature** (averaged from 1991-2020) at the watershed scale from *`StreamCatTools`*...
+
+```{r}
+# Extract air temp data for each COMID and exclude area calculations
+scdata <- sc_get_data(metric = 'tmax9120', aoi = 'ws', 
+                      comid = comids, showAreaSqKm = FALSE) |>
+  # Rename variables so they are uppercase
+  rename(
+    COMID = comid,
+    MaxTemp_ws = tmax9120ws
+  )
+
+# View data extracted from StreamCat in scdata
+head(scdata)
+
+# Create histogram of IWI data from StreamCat
+ggplot(data = scdata, aes(x = MaxTemp_ws)) +
+  geom_histogram()
+```
+
+... and use `left_join()` to join it with our sculpin dataset.
+
+```{r}
+# Create new dataset that joins StreamCat data with sculpin data
+sculpins_v2 <- sculpins_v1 |>
+  left_join(scdata, by = join_by(COMID))
+
+# Inspect new version of sculpin dataset
+sculpins_v2 |>
+  select(SampleID, SiteNumber, CommonName, Count, MaxTemp_ws, geometry)
+```
+
+[***Results:***]{.underline}
+
+***Streams with slimy sculpin tend to have relatively low maximum normal air temperatures (`MaxTemp_ws`), ranging from about 8-16°C. For context, the maximum normal air temperature in Walla Walla is about 18°C. So, the StreamCat data support the idea that the species prefers coldwater habitats!***
+
+## Step 2: Build a Minimalist Dataset
+
+[Question:]{.underline} *"How is the abundance of slimy sculpin (Cottus cognatus) at different sites influenced by maximum air temperature?"*
+
+Based on our question, we already have some idea which variables **are necessary** to answer our question:
+
+-   [Sampling unit:]{.underline} sites (`SiteNumber`)
+-   [Species of interest:]{.underline} slimy sculpin (`CommonName` or `Species`)
+-   [Response variable:]{.underline} abundance (`Count`)
+-   [Key predictor variable:]{.underline} maximum air temperature (`MaxTemp_ws`)
+
+As well as others that are **potentially useful**:
+
+-   [Other predictor variables:]{.underline} sampling and habitat details for each site (`Width_m`, `StreamOrder`, `LengthFished_m`, `Effort_min`, `SampleTypeCode`)
+-   [Helpful for visualization:]{.underline} sf geometry column for making maps (`geometry`)
+
+Since we already used `filter()` to explore our slimy sculpin data, we can just use `select()` to create our minimalist dataset that only has columns that we think are necessary.
+
+```{r}
+# Create new version of sculpin data with necessary columns
+sculpins_v3 <- sculpins_v2 |>
+  # Select ten columns from above
+  select(SiteNumber, CommonName, Count, MaxTemp_ws, Width_m, StreamOrder, 
+         LengthFished_m, Effort_min, SampleTypeCode, geometry)
+```
+
+[***Results:***]{.underline}
+
+***Our dataset now has 163 rows and 10 columns. Almost ready for analysis...***
+
+## Step 3: Clean and Visualize Dataset
+
+Now we must **remove NAs** and **non-independent observations**. NAs are removed from models by default, and typically create warning messages. Non-independent observations violate the assumptions of models we will use.
+
+-   Use `drop_na()` and `slice_head()` functions from `dplyr`
+
+```{r}
+# Remove NAs and non-independent obs from slimy sculpin dataset 
+sculpins_v4 <- sculpins_v3 |>
+  # Drop all NAs
+  drop_na() |>
+  # Keep only one observation per site
+  slice_head(n = 1, by = SiteNumber)
+
+# View updated version of slimy sculpin dataset
+sculpins_v4
+```
+
+Then, we can identify numeric variables by using `glimpse()`, then plot them all individually using `geom_histogram()` within `ggplot()` to visually inspect them and check if they're skewed.
+
+```{r}
+# Use glimpse to to view variable types
+glimpse(sculpins_v4)
+
+# Make histogram of Count
+ggplot(data = sculpins_v4, aes(x = Count)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+
+# Make histogram of MaxTemp_ws
+ggplot(data = sculpins_v4, aes(x = MaxTemp_ws)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+
+# Make histogram of Width_m
+ggplot(data = sculpins_v4, aes(x = Width_m)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+
+# Make histogram of StreamOrder
+ggplot(data = sculpins_v4, aes(x = StreamOrder)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+
+# Make histogram of LengthFished_m
+ggplot(data = sculpins_v4, aes(x = LengthFished_m)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+
+# Make histogram of Effort_min
+ggplot(data = sculpins_v4, aes(x = Effort_min)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+```
+
+Histograms suggested that **three variables** are skewed: `Count`, `LengthFished_m`, and `Width_m`.
+
+To finalize our dataset, we use `mutate()` to add columns for log~10~-transformed length fished (`log10_LengthFished`), width (`log10_Width`), and natural log-transformed fish counts (`log_Count`).
+
+```{r}
+# Create final slimy sculpin dataset with transformed variables
+sculpins_final <- sculpins_v4 |>
+  # Create three new log or log10 transformed columns
+  mutate(
+    log10_LengthFished = log10(LengthFished_m),
+    log10_Width = log10(Width_m),
+    log_Count = log(Count)
+  )
+
+# View final slimy sculpin dataset
+sculpins_final
+```
+
+[***Results:***]{.underline}
+
+***The final version of our dataset now has 87 rows and 13 columns. There are no NAs and no duplicate observations at the same site. We are now ready to figure out what variables to include in a linear model!***
+
+## Step 4: Build a Model
+
+Before we run our model, we need to figure out **exactly** **which predictors** we want to include aside from `MaxTemp_ws`. Let's check bivariate relationships using `geom_boxplot()` for categorical vs. numeric predictors, or `geom_point()` for two numeric predictors.
+
+```{r}
+# Make scatter plot of log10_Width vs log10_LengthFished
+ggplot(data = sculpins_final, aes(x = log10_Width, y = log10_LengthFished)) +
+  # Use geom_point for two numeric variables
+  geom_point() +
+  # Add fitted line
+  geom_smooth(method = lm)
+
+# Make scatter plot of log10_Width vs StreamOrder
+ggplot(data = sculpins_final, aes(x = log10_Width, y = StreamOrder)) +
+  # Use geom_point for two numeric variables
+  geom_point() +
+  # Add fitted line
+  geom_smooth(method = lm)
+
+# Make scatter plot of log10_Width vs Effort_min
+ggplot(data = sculpins_final, aes(x = log10_Width, y = Effort_min)) +
+  # Use geom_point for two numeric variables
+  geom_point() +
+  # Add fitted line
+  geom_smooth(method = lm)
+
+# Make boxplot of SampleTypeCode vs log10_Width
+ggplot(data = sculpins_final, aes(x = SampleTypeCode, y = log10_Width)) +
+  # Use geom_boxplot for numeric and categorical variables
+  geom_boxplot()
+```
+
+We found that four potential predictors are strongly correlated (`log10_Width`, `log10_LengthFished`, `StreamOrder`, and `SampleTypeCode`), so we should **only include one of these**. There is no absolutely correct way to navigate this decision, but I usually ask myself two questions:
+
+-   Which variable is **most interesting**?
+
+-   Which variable **captures the most information**?
+
+-   For me, I think `log10_Width` is more interesting than other variables, while also capturing features of both the stream habitat and sampling methodology.
+
+-   [Downside:]{.underline} Habitat variables have the most NAs by far, which *reduces sample size*. But I'm going to proceed with `log10_Width` in my `lm()` model formula anyway...
+
+```{r}
+# Run model using lm() and include width*effort interaction
+mod <- lm(data = sculpins_final, 
+          log_Count ~ MaxTemp_ws + log10_Width + Effort_min + 
+            log10_Width*Effort_min)
+```
+
+[***Results:***]{.underline}
+
+***The model I chose estimates the effect of normal maximum air temperature (our key predictor) on log-transformed counts for slimy sculpin (our response), while also accounting for other predictors (log~10~-transformed stream width, electrofishing effort, and their interaction). The interaction is included to help separate any potential effects of habitat from the effects of sampling methodology.***
+
+## Step 5: Answer Your Question
+
+As we've reviewed in previous lectures, you can use `summary()` to view your model coefficients, which are the most important thing for answering our question.
+
+```{r}
+# View model summary
+summary(mod)
+```
+
+Looks like we have a **weak positive effect** of `MaxTemp_ws`! Lastly, we can verify this slope coefficient using `geom_smooth()` and color points according to one of our other predictors (`log10_Width`).
+
+```{r}
+# Create plot to verify relationship
+ggplot(data = sculpins_final, aes(y = log_Count, x = MaxTemp_ws)) +
+  # Use scatter plot for two numeric variables
+  geom_point(aes(color = log10_Width), size = 3, alpha = 0.5) +
+  # Add best-fit line
+  geom_smooth(method = lm, formula = 'y ~ x') +
+  # Use a viridis color scheme
+  scale_color_viridis_c()
+```
+
+[***Results:***]{.underline}
+
+***Maximum normal air temperature has a weak, non-significant positive effect on slimy sculpin abundance (estimate = 0.108, SE = 0.104, p = 0.30). This does [not]{.underline} support our initial prediction of a negative effect.***
+
+## Interpretation
+
+For slimy sculpin (*Cottus cognatus*), we did not find strong evidence that higher temperatures have a negative impact on abundance at different sites, in contrast with our expectations. This may seem like a "disappointing" result, but estimated effects of climate variables are **often weak** and sometimes **don't follow the expected direction**.
+
+This does not necessarily mean that climate change isn't a problem for these species, but it is **very hard to know**. We also might have gotten a very different answer if we looked at the effects of climate *over time* instead of *over space*. Our dataset is simply best-suited to look at spatial patterns, but they are not the whole story!
+
+I have sometimes found similar patterns in my previous research. For example, salmonid fishes (i.e., salmon, trout, charr, whitefish) are considered the archetypal coldwater fish that is threatened by climate warming. However, there are many populations where the effect of increased temperature is **positive**, especially at high latitudes and elevations where temperatures are often sub-optimal.
+
+[![Source: Gallagher et al. (2022)](images/10-salmonid-effects-01.png)](https://onlinelibrary.wiley.com/doi/full/10.1111/gcb.16446)
+
+Could this perhaps be the case for slimy sculpin? Let's check their elevation data...
+
+```{r}
+#| warning: false
+#| message: false
+# Make histogram of Elevation_m from previous version of dataset
+ggplot(data = sculpins_v2, aes(x = Elevation_m)) +
+  # Use geom_histogram for univariate data
+  geom_histogram()
+```
+
+Not really! They are generally found at **low to moderate elevations** (range: \~100-1050m) and US populations are at **fairly low latitudes** since their range extends into Canada, Alaska, and Russia.
+
+I suspect a bigger problem is that we used 30-year average air temperature data to study the effects of climate, but this is probably **only loosely related to** **stream temperatures** that are actually experienced by slimy sculpins on daily or monthly timescales. If you wanted to get better estimates of the effects of climate warming, the gold standard these days is to account for **observed changes in stream temperature and stream flow**, which are not available at most locations.
+
+Despite the urgency of climate change and its continued impacts, it is **very hard to know what these impacts are!** There is much more to learn.

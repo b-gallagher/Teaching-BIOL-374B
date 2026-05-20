@@ -1,0 +1,7 @@
+"0","# Visualize New Dataset -----"
+"0","# Display HUC2 boundaries in ggplot"
+"0","ggplot() +"
+"0","  # Use geom_sf() to plot spatial object, with simpler labels and theme"
+"0","  geom_sf(data = huc2, aes(fill = name)) +"
+"0","  labs(fill = ""USGS HUC2"") +"
+"0","  theme_bw()"

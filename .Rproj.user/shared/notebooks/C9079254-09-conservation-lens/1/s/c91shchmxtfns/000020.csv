@@ -1,0 +1,8 @@
+"0","#| echo: false"
+"0","#| out-width: ""100%"""
+"0","# Map distributions of both species"
+"0","ggplot() +"
+"0","  geom_sf(data = states, fill = ""grey70"", linetype = ""dotted"") +"
+"0","  geom_sf(data = huc2, fill = NA, color = ""firebrick"") +"
+"0","  geom_sf(data = sp_data, size = 1, aes(color = CommonName)) +"
+"0","  scale_color_manual(values = c(""lightgreen"", ""lightgoldenrod""))"

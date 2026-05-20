@@ -1,0 +1,82 @@
+SPECIES_NAME,HUC8,NAME,ORIGIN,POINTDATA
+Hesperoleucus symmetricus,18010202,Sprague,Native,FALSE
+Hesperoleucus symmetricus,16050101,Lake Tahoe,Introduced,TRUE
+Hesperoleucus symmetricus,18010103,Upper Eel,Introduced,TRUE
+Hesperoleucus symmetricus,18010104,Middle Fork Eel,Introduced,TRUE
+Hesperoleucus symmetricus,18010105,Lower Eel,Introduced,TRUE
+Hesperoleucus symmetricus,18010106,South Fork Eel,Introduced,TRUE
+Hesperoleucus symmetricus,18010108,Big-Navarro-Garcia,Native,TRUE
+Hesperoleucus symmetricus,18010109,Gualala-Salmon,Native,TRUE
+Hesperoleucus symmetricus,18010110,Russian,Native,TRUE
+Hesperoleucus symmetricus,18020002,Upper Pit,Native,TRUE
+Hesperoleucus symmetricus,18020003,Lower Pit,Native,TRUE
+Hesperoleucus symmetricus,18020004,McCloud,Native,TRUE
+Hesperoleucus symmetricus,18020005,Sacramento Headwaters,Native,TRUE
+Hesperoleucus symmetricus,18020104,Sacramento-Stone Corral,Native,TRUE
+Hesperoleucus symmetricus,18020111,Lower American,Native,TRUE
+Hesperoleucus symmetricus,18020115,Upper Stony,Native,TRUE
+Hesperoleucus symmetricus,18020116,Upper Cache,Native,TRUE
+Hesperoleucus symmetricus,18020121,North Fork Feather,Native,TRUE
+Hesperoleucus symmetricus,18020123,Middle Fork Feather,Native,FALSE
+Hesperoleucus symmetricus,18020125,Upper Yuba,Native,TRUE
+Hesperoleucus symmetricus,18020126,Upper Bear,Native,FALSE
+Hesperoleucus symmetricus,18020128,North Fork American,Native,TRUE
+Hesperoleucus symmetricus,18020129,South Fork American,Native,TRUE
+Hesperoleucus symmetricus,18020151,Cow Creek,Native,TRUE
+Hesperoleucus symmetricus,18020152,Cottonwood Creek,Native,TRUE
+Hesperoleucus symmetricus,18020153,Battle Creek,Native,FALSE
+Hesperoleucus symmetricus,18020154,Clear Creek-Sacramento River,Native,TRUE
+Hesperoleucus symmetricus,18020155,Paynes Creek-Sacramento River,Native,TRUE
+Hesperoleucus symmetricus,18020156,Thomes Creek-Sacramento River,Native,TRUE
+Hesperoleucus symmetricus,18020157,Big Chico Creek-Sacramento River,Native,TRUE
+Hesperoleucus symmetricus,18020158,Butte Creek,Native,TRUE
+Hesperoleucus symmetricus,18020159,Honcut Headwaters-Lower Feather,Native,TRUE
+Hesperoleucus symmetricus,18020161,Upper Coon-Upper Auburn,Native,FALSE
+Hesperoleucus symmetricus,18020162,Upper Putah,Native,TRUE
+Hesperoleucus symmetricus,18020163,Lower Sacramento,Native,TRUE
+Hesperoleucus symmetricus,18030004,Upper Poso,Native,FALSE
+Hesperoleucus symmetricus,18030005,Upper Deer-Upper White,Native,TRUE
+Hesperoleucus symmetricus,18030006,Upper Tule,Native,TRUE
+Hesperoleucus symmetricus,18030007,Upper Kaweah,Native,TRUE
+Hesperoleucus symmetricus,18030009,Upper Dry,Native,FALSE
+Hesperoleucus symmetricus,18030010,Upper King,Native,TRUE
+Hesperoleucus symmetricus,18030012,Tulare Lake Bed,Native,TRUE
+Hesperoleucus symmetricus,18040001,Middle San Joaquin-Lower Chowchilla,Native,TRUE
+Hesperoleucus symmetricus,18040002,Lower San Joaquin River,Native,TRUE
+Hesperoleucus symmetricus,18040003,San Joaquin Delta,Native,TRUE
+Hesperoleucus symmetricus,18040006,Upper San Joaquin,Native,FALSE
+Hesperoleucus symmetricus,18040007,Fresno River,Native,TRUE
+Hesperoleucus symmetricus,18040008,Upper Merced,Native,TRUE
+Hesperoleucus symmetricus,18040009,Upper Tuolumne,Native,TRUE
+Hesperoleucus symmetricus,18040010,Upper Stanislaus,Native,TRUE
+Hesperoleucus symmetricus,18040011,Upper Calaveras California,Native,TRUE
+Hesperoleucus symmetricus,18040012,Upper Mokelumne,Native,TRUE
+Hesperoleucus symmetricus,18040013,Upper Cosumnes,Native,TRUE
+Hesperoleucus symmetricus,18040014,Panoche-San Luis Reservoir,Native,FALSE
+Hesperoleucus symmetricus,18040051,Rock Creek-French Camp Slough,Native,FALSE
+Hesperoleucus symmetricus,18050002,San Pablo Bay,Native,TRUE
+Hesperoleucus symmetricus,18050003,Coyote,Native,TRUE
+Hesperoleucus symmetricus,18050004,San Francisco Bay,Native,TRUE
+Hesperoleucus symmetricus,18050005,Tomales-Drake Bays,Native,TRUE
+Hesperoleucus symmetricus,18050006,San Francisco Coastal South,Native,TRUE
+Hesperoleucus symmetricus,18060002,Pajaro,Native,TRUE
+Hesperoleucus symmetricus,18060005,Salinas,Native,TRUE
+Hesperoleucus symmetricus,18060006,Central Coastal,Native,FALSE
+Hesperoleucus symmetricus,18060007,Cuyama,Introduced,TRUE
+Hesperoleucus symmetricus,18060008,Santa Maria,Native,TRUE
+Hesperoleucus symmetricus,18060013,Santa Barbara Coastal,Introduced,TRUE
+Hesperoleucus symmetricus,18060015,Monterey Bay,Native,TRUE
+Hesperoleucus symmetricus,18070101,Ventura,Introduced,TRUE
+Hesperoleucus symmetricus,18050001,Suisun Bay,Native,TRUE
+Hesperoleucus symmetricus,18060004,Estrella,Native,TRUE
+Hesperoleucus symmetricus,18070102,Santa Clara,Introduced,TRUE
+Hesperoleucus symmetricus,18080002,Madeline Plains,Native,TRUE
+Hesperoleucus symmetricus,18090102,Crowley Lake,Introduced,TRUE
+Hesperoleucus symmetricus,18090208,Mojave,Introduced,TRUE
+Hesperoleucus symmetricus,18080003,Honey-Eagle Lakes,Introduced,TRUE
+Hesperoleucus symmetricus,18010204,Lost,Native,TRUE
+Hesperoleucus symmetricus,18020001,Goose Lake,Native,TRUE
+Hesperoleucus symmetricus,17120007,Warner Lakes,Native,TRUE
+Hesperoleucus symmetricus,17120002,Silvies,Introduced,TRUE
+Hesperoleucus symmetricus,17120005,Summer Lake,Native,TRUE
+Hesperoleucus symmetricus,17120006,Lake Abert,Native,FALSE

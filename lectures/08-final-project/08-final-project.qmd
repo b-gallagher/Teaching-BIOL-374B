@@ -1,0 +1,331 @@
+---
+title: "Lecture #8"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-22
+date-format: "DD MMMM, YYYY"
+format:
+  revealjs:
+    embed-resources: true
+    df-print: tibble
+    code-line-numbers: false
+    # This CSS block forces grey background and removes the scrollbar
+    include-in-header:
+      text: |
+        <style>
+        .reveal pre.sourceCode {
+          background-color: #f0f0f0 !important;
+          border: 1px solid #ccc !important;
+          overflow-x: auto !important;
+          width: 100% !important;
+          box-sizing: border-box;
+        }
+        </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! Our quiz is different today - you will all answer four questions that will help us **choose a research question for our final project**.
+
+-   Question: *"How is the abundance of \_\_\_\_\_ at different sites influenced by \_\_\_\_\_\_?"*
+
+-   Want to determine our **focal species** and **key predictor variable**
+
+-   You have **5 minutes** to complete the quiz
+
+-   Raise your hand if you have any questions
+
+## Results: Geographic Area
+
+Best choice: West (7 votes)
+
+```{r}
+#| echo: false
+#| out-width: "70%"
+# Call tidyverse
+library(tidyverse)
+
+# Create tibble with results from Question #1
+q1 <- tibble(
+  Choices = c("a - Western US", "b - Eastern US", "c - Central US", 
+              "d - No preference"),
+  Votes = c(8, 5, 1, 1)
+  )
+
+# Plot results in ggplot using geom_col()
+ggplot(data = q1, aes(x = Choices, y = Votes)) +
+  geom_col() +
+  scale_x_discrete(limits = rev) +
+  coord_flip() +
+  theme_bw()
+```
+
+## Results: Species Type
+
+Best choice: Any (7 votes) or non-game (5 votes)
+
+```{r}
+#| echo: false
+#| out-width: "70%"
+# Create tibble with results from Question #2
+q2 <- tibble(
+  Choices = c("a - Game fish", "b - Non-game fish", "c - No preference"),
+  Votes = c(3, 5, 7)
+  )
+
+# Plot results in ggplot using geom_col()
+ggplot(data = q2, aes(x = Choices, y = Votes)) +
+  geom_col() +
+  scale_x_discrete(limits = rev) +
+  coord_flip() +
+  theme_bw()
+```
+
+## Results: Species Status
+
+Best choice: Both (6 votes)
+
+```{r}
+#| echo: false
+#| out-width: "70%"
+# Create tibble with results from Question #3
+q3 <- tibble(
+  Choices = c("a - Native fish", "b - Introduced fish", "c - Both", 
+              "d - No preference"),
+  Votes = c(3, 1, 6, 5)
+  )
+
+# Plot results in ggplot using geom_col()
+ggplot(data = q3, aes(x = Choices, y = Votes)) +
+  geom_col() +
+  scale_x_discrete(limits = rev) +
+  coord_flip() +
+  theme_bw()
+```
+
+## Results: Human Impacts
+
+Best choice: Dams (5 votes)\*
+
+*\*a few people listed multiple impacts, so I counted all of them*
+
+```{r}
+#| echo: false
+#| out-width: "70%"
+# Create tibble with results from Question #4
+q4 <- tibble(
+  Choices = c("a - Sediment diameter", "b - Woody cover", "c - Dams", 
+              "d - Watershed integrity", "e - Precipitation", 
+              "f - Temperature", "g - Other", "h - No preference"),
+  Votes = c(2, 1, 5, 3, 1, 3, 0, 2)
+  )
+
+# Plot results in ggplot using geom_col()
+ggplot(data = q4, aes(x = Choices, y = Votes)) +
+  geom_col() +
+  scale_x_discrete(limits = rev) +
+  coord_flip() +
+  theme_bw()
+```
+
+## Summary
+
+-   In terms of **focal species**, we want to focus on a **non-game fish** in the **western region** of the US
+
+    -   We will narrow this down to a *single species* in the next section
+
+-   In terms of the **key predictor variable**, we want to focus on the effects of **dams**
+
+    -   This might also influence the species we choose
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## Next Step: Choosing a Species
+
+-   We must now do a bit more work to find our focal species, which should satisfy these criteria:
+
+    -   `HUC2` should correspond to the western region
+
+    -   `Type` should be "Non-Game"
+
+    -   `Status` should be "Native" or "Introduced"
+
+    -   Ideally, the species should also have a fairly high sample size (n \> 100) and should respond to our key predictor variable
+
+-   First, let's set up R and import data the same way as in previous lectures
+
+## R Setup and Data Import
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 22, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-08.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse package for data wrangling and visualization
+library(tidyverse)
+
+# Load sf package for spatial analysis
+library(sf)
+
+
+# Import Data -----
+# Load sf object for US states from Canvas
+states <- read_rds("sf-states.RDS")
+
+# Load sf object for HUC2 boundaries from Canvas
+huc2 <- read_rds("sf-huc2.RDS")
+
+# Load fish dataset from Canvas and convert it to an sf object
+fishdata <- read_rds("fish-data.RDS") |>
+  # First, convert lat/lon to CRS 4326 in units of degrees
+  st_as_sf(coords = c("Longitude_dd", "Latitude_dd"), 
+           crs = 4326, remove = FALSE) |>
+  # Second, convert to CRS 9311 in units of meters
+  st_transform(crs = 5070)
+
+
+# Settings -----
+# Turn off scientific notation
+options(scipen = 999)
+```
+
+## Species List {.smaller}
+
+First, let's pull out all unique non-game species in the western regions (based on HUC2 codes) and put them in a list (n = 28 species overall).
+
+```{r}
+# Create list of species
+sp_list <- fishdata |>
+  st_drop_geometry() |>
+  filter(HUC2 %in% c("14", "15", "16", "17", "18"),
+         Type == "Non-Game") |>
+  select(CommonName) |>
+  unique() |>
+  pull()
+
+# View species list
+sp_list
+```
+
+## Species Sample Sizes {.smaller}
+
+Then, we will list these species in order of their sample sizes in our fish dataset. The only three "western" species with data for \>100 sites are cutthroat trout, longnose sucker, and northern pikeminnow!
+
+```{r}
+# List species in order of their sample size in fishdata
+fishdata |>
+  st_drop_geometry() |>
+  filter(CommonName %in% sp_list) |>
+  group_by(CommonName, Species) |>
+  summarize(
+    n_sites = n_distinct(SiteNumber), 
+    n_total = n()
+    ) |>
+  arrange(desc(n_sites)) |>
+  filter(n_sites > 100) |>
+  print(n = 11)
+```
+
+## Checking Stream Order {.smaller}
+
+Let's narrow this down a bit more by checking if our three "western" species experience a lot of variation in habitat conditions based on `StreamOrder`. Since our key predictor variable is dams, it makes sense to look for species that use a wide variety of stream orders! Results suggest that all three species were observed across first-order streams to high-order rivers (range \> 5).
+
+```{r}
+# Summarize species by StreamOrder
+fishdata |>
+  st_drop_geometry() |>
+  filter(CommonName %in% c("Longnose sucker", "Cutthroat trout", 
+                           "Northern pikeminnow")) |>
+  drop_na(StreamOrder) |>
+  group_by(CommonName) |>
+  summarize(
+    n_sites = n_distinct(SiteNumber),
+    order_mean = mean(StreamOrder),
+    order_min = min(StreamOrder),
+    order_max = max(StreamOrder),
+    order_range = order_max-order_min
+    ) |>
+  arrange(desc(order_range))
+```
+
+## Checking Elevation {.smaller}
+
+We can do the same thing with `Elevation_m`. Since our key predictor variable is dams, it makes sense to look for species that use a wide elevation gradient! Results suggest that all three species exist at both low-elevation and high elevation sites (range \> 1500m).
+
+```{r}
+# Summarize species by Elevation
+fishdata |>
+  st_drop_geometry() |>
+  filter(CommonName %in% c("Longnose sucker", "Cutthroat trout", 
+                           "Northern pikeminnow")) |>
+  drop_na(Elevation_m) |>
+  group_by(CommonName) |>
+  summarize(
+    n_sites = n_distinct(SiteNumber),
+    elev_mean = mean(Elevation_m),
+    elev_min = min(Elevation_m),
+    elev_max = max(Elevation_m),
+    elev_range = elev_max-elev_min
+    ) |>
+  arrange(desc(elev_range))
+```
+
+## Focal Species {.smaller}
+
+We chose longnose sucker (*Catostomus catostomus*)! It was a narrow win against the northern pikeminnow (*Ptyocheilus oregonensis*), by 8 votes to 7. Let's finish up by look at a map of longnose sucker observations from our fish dataset:
+
+```{r}
+#| echo: false
+#| out-width: "80%"
+# Create dataset for focal species
+spdata <- fishdata |>
+  filter(CommonName == "Longnose sucker")
+
+# Map distribution of focal species
+ggplot() +
+  geom_sf(data = states, fill = "lightgrey", color = "grey50") +
+  geom_sf(data = huc2, fill = NA, color = "firebrick", 
+          alpha = 0.4, linetype = "dashed", linewidth = 0.7) +
+  geom_sf(data = spdata |>
+            arrange(Count), aes(color = Count)) +
+  scale_color_viridis_c() +
+  theme_bw()
+```
+
+## Research Question {.smaller}
+
+Our **focal species** is longnose sucker (*Catostomus catostomus*) and our **key predictor variable** is dam density. Together, this means our research question for the final project is:
+
+***"How is the abundance of longnose sucker at different sites influenced by dam density?"***
+
+[Next steps:]{.underline}
+
+I will post directions and supporting data (dam density from StreamCat) for the final project on Canvas **tomorrow**
+
+-   I recommend re-using your Quarto markdown file from Assignment #3, and simply adding more sections to it
+
+-   Based on our research question, you will create a dataset, explore your data, then build and interpret a statistical model to answer our question
+
+-   See Lecture #6 for guidance (especially the Final Project Checklist in Resources section)
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## [Next lecture topics:]{.underline} Applying a conservation lens to previous assignments {.center align="center" style="text-align: center;"}

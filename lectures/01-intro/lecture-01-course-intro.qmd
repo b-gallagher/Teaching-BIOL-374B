@@ -1,0 +1,273 @@
+---
+title: "Lecture #1"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-06
+date-format: "DD MMMM, YYYY"
+format:
+  revealjs:
+    embed-resources: true
+    df-print: tibble
+    code-line-numbers: false
+    # This CSS block forces grey background and removes the scrollbar
+    include-in-header:
+      text: |
+        <style>
+        .reveal pre.sourceCode {
+          background-color: #f0f0f0 !important;
+          border: 1px solid #ccc !important;
+          overflow-x: auto !important;
+          width: 100% !important;
+          box-sizing: border-box;
+        }
+        </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete our first quiz. Raise your hand if you have any questions.
+
+[![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}](https://giphy.com/gifs/quiz-time-weeronline-LOznMvZUKneOhiIscg)
+
+## Lecture Outline
+
+-   **Part 1:** Course information from the syllabus
+-   **Part 2 (fish):** Introduction to fish ecology, and topics we will cover in class
+-   **Part 3 (R):** Introduction to data analysis in R, and a brief overview of the dataset we will be using in class
+
+# Part 1: Course Information {.center align="center" style="text-align: center;"}
+
+## About Me
+
+::::: columns
+::: {.column width="30%"}
+-   Fish ecologist
+-   Data analyst
+-   R enthusiast
+-   From New York
+-   Loud
+-   Talk with my hands
+:::
+
+::: {.column width="70%"}
+![](images/01-MeWithFishes.png){fig-align="right" width="700"}
+:::
+:::::
+
+## Course Description
+
+This course will introduce basic concepts in fish ecology, aquatic habitat surveys and statistical analysis, with an emphasis on government monitoring programs that are designed to inform conservation and management decisions. In-class work and assignments will be conducted in R using publicly available datasets. Students will learn how to access these data, combine them into a database, analyze the data to quantify effects of human activities on fishes, and discuss policy implications. As a final project, the class will collectively choose a research question and each student will build their own statistical model to answer the question.
+
+## Learning Goals
+
+By the end of this course, you should understand how to:
+
+1.  Discuss key concepts in fish ecology, management, and conservation.
+2.  Collect ecological data from aquatic ecosystems and combine data from various sources into a single database.
+3.  Pose a basic scientific question and translate it into a statistical model.
+4.  Conduct a reproducible statistical analysis in R and summarize it in a Quarto document.
+
+## Course Materials
+
+-   **Software:** The latest versions of [R and RStudio]{.underline} will be required for this class. Install both programs on your computer using the instructions [here](https://posit.co/download/rstudio-desktop/).
+-   **Materials:** There is [no textbook]{.underline} for this class. Lecture slides, video tutorials, articles, and other resources will be posted on Canvas.
+-   **Helpful Websites:** We will regularly consult open-source textbooks that are available online, such as R for Data Science ([here](https://r4ds.hadley.nz/)) and Cleaning Biodiversity Data in R ([here](https://cleaning-data-r.ala.org.au/)). I recommend bookmarking these pages in your web browser.
+
+## Grading
+
+::: {style="font-size: 0.7em;"}
+| Component | Weight | Description |
+|----|----|----|
+| Attendance | 25% | Being present and on time will help your grade. |
+| Participation | 5% | Quality of contributions and engagement with class discussions. |
+| Quizzes | 30% | There will be a short quiz taken in-person at the beginning of **every class** (12 overall), on pen and paper. Your lowest quiz grade will be dropped. |
+| Assignments | 20% | Three take-home R assignments. You will have **\~7 days** to finish assignments, which will be given on Mondays and due the following Monday at 12pm. |
+| Final Project | 20% | Quarto document with detailed text, figures, and code for a reproducible statistical analysis in R. You will have **\~12** **days** to finish the final project, which will be due on the last day of class. |
+:::
+
+## Office Hours
+
+I've allocated **two time slots** for office hours in Science 300:
+
+-   Mondays 9am-12pm
+
+-   Wednesdays 2-5pm
+
+-   Send me an e-mail if you want to make an appointment at another time
+
+## Assignment #1
+
+Your first assignment has been posted on Canvas. It will be due on **Monday, April 13th at 12pm**. I tried to make it relatively easy, and just want to make sure:
+
+-   You have R and RStudio installed
+
+-   You have a folder for this class on your computer, organized in a way that will help you keep track of key files and assignments
+
+-   You get some experience loading a dataset in R and exploring it
+
+## Course Policies
+
+Detailed policies about the following topics are on the syllabus. If you have questions, please come talk to me or [send me an e-mail](mailto:gallagherb@whitman.edu)
+
+-   Attendance (*do NOT miss more than 20% of classes*)
+-   Accessibility (*happy to help and talk details with DAS*)
+-   Religious Accommodation (*happy to help*)
+-   Academic Integrity (*please don't cheat*)
+-   AI Use (*see next slide...*)
+
+## AI Policy
+
+This is a data analysis class where we will be using R, and generative AI is *very* useful for troubleshooting coding problems. Whitman provides access to a recent version of [Gemini](https://gemini.google.com/app) that I use myself. You are allowed to use it! **But please:**
+
+-   Cite all AI tools you use in assignments (if any).
+
+-   Do not over-rely on AI. There is value in understanding what your code is doing.
+
+-   Remember that quizzes will **purposely** evaluate your ability to interpret R code manually.
+
+# Part 2: Fish Ecology {.center align="center" style="text-align: center;"}
+
+## Topics
+
+I want to give you all a **broad but shallow** window into the world of fish ecology. We will cover topics such as:
+
+-   Socioeconomic value of fishes
+
+-   Fish taxonomy
+
+-   Fish habitat
+
+-   Human impacts on fishes
+
+-   Conservation and management
+
+## Terminology
+
+I don't want to be overly pedantic in this class, but one thing you should know is when to use **fish** versus **fishes**.
+
+![Made by Gemini](images/01_Fish%20vs%20Fishes_Gemini_Generated_Image.png)
+
+## Emphasis
+
+::::: columns
+::: {.column width="40%"}
+We will focus on freshwater and coastal fishes in the US because:
+
+-   They are convenient
+
+-   There are a lot of them
+
+-   They are cool!
+:::
+
+::: {.column width="60%"}
+[![Source: Jenkins et al. 2015](images/01-Fish_Richness%20Map.jpg){fig-align="right"}](https://www.pnas.org/doi/10.1073/pnas.1418034112)
+:::
+:::::
+
+# Part 3: Data Analysis {.center align="center" style="text-align: center;"}
+
+## Topics
+
+R is a free, open-source programming language that is used for data analysis of all kinds. We will use R to:
+
+-   Wrangle data
+
+-   Visualize data
+
+-   Analyze data with statistical models
+
+-   Document every step, so others can reproduce your results
+
+## Terminology
+
+Almost everything we do in class will use the [*`tidyverse`*](https://tidyverse.org/) package in R. To use *`tidyverse`*, run this code:
+
+```{r}
+#| eval: false
+#| echo: true
+install.packages("tidyverse")
+library(tidyverse)
+```
+
+**R packages** are bundles of code, data, and documentation that expand the capabilities of R
+
+-   In this class, you should only have to install a package **once**
+
+-   After, you can access packages by calling its `library()` during each R session
+
+-   Added to **base R**, which comes with the software by default
+
+## RStudio
+
+::::: columns
+::: {.column width="40%"}
+We will specifically be working in **RStudio**
+
+-   More user-friendly
+-   Four "windows" we will get used to
+-   Install [here](https://posit.co/download/rstudio-desktop/)
+:::
+
+::: {.column width="60%"}
+[![Source: R for Data Science](images/01-Rstudio.png){alt="Source: Wikimedia Commons" width="500"}](https://r4ds.hadley.nz/workflow-scripts.html)
+:::
+:::::
+
+## Emphasis
+
+::::: columns
+::: {.column width="70%"}
+We will spend most of class working with **one large dataset**:
+
+-   From US Geological Survey (USGS) and Environmental Protection Agency (EPA)
+-   Combines data from streams and rivers across the lower 48 states
+-   Hundreds of species at thousands of sites over many years
+-   *Available on Canvas for Assignment #1*
+:::
+
+::: {.column width="30%"}
+![Source: Wikimedia Commons](images/01-USGS_EPA_logos.png){fig-align="right"}
+:::
+:::::
+
+## Dataset Collection
+
+::::: columns
+::: {.column width="50%"}
+Our data exist because two agencies repeatedly sent field crews out to:
+
+-   Identify and count every fish species in electrofishing surveys
+
+-   Measure physical habitat
+
+-   Link samples to spatial databases
+:::
+
+::: {.column width="50%"}
+[![Source: Vaughan 2025](images/01-EfishingVaughan2025.png){alt="Source: Jenkins et al. 2015" width="600"}](https://www.nature.com/articles/d41586-025-02826-x)
+:::
+:::::
+
+## Dataset Details {.smaller}
+
+We are working with a **massive dataset**, but we should have a decent understanding of everything in it by the end of class!
+
+```{r}
+# Import dataset from Canvas
+fishdata <- readRDS("fish-data.RDS")
+
+# View dataset
+fishdata
+```
+
+## [Next lecture topics:]{.underline} Socioeconomic importance of fishes, data visualization in R {.center align="center" style="text-align: center;"}

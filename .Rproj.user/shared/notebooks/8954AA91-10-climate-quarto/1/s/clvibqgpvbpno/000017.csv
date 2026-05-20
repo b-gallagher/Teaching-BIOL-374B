@@ -1,0 +1,22 @@
+"0","# Remove NAs and non-independent obs from slimy sculpin dataset "
+"0","sculpins_v4 <- sculpins_v3 |>"
+"0","  # Drop all NAs"
+"0","  drop_na() |>"
+"0","  # Keep only one observation per site"
+"0","  slice_head(n = 1, by = SiteNumber)"
+"0",""
+"0","# View updated version of slimy sculpin dataset"
+"0","sculpins_v4"
+"1","Simple feature collection with 87 features and 9 fields"
+"1","
+"
+"1","Geometry type: POINT
+"
+"1","Dimension:     XY
+"
+"1","Bounding box:  "
+"1","xmin: -1850080 ymin: 2090094 xmax: 2135217 ymax: 2984737"
+"1","
+"
+"1","Projected CRS: NAD83 / Conus Albers
+"

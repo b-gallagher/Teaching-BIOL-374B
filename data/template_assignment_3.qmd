@@ -1,0 +1,40 @@
+---
+title: "Quarto Template"
+author: "Brian Gallagher"
+format:
+  html:
+    embed-resources: true
+    page-layout: article
+editor: visual
+---
+
+## Load Libraries
+
+Load R libraries in this section. We will need `tidyverse` and `sf` packages at a minimum.
+
+```{r}
+# Add R code below this comment
+
+```
+
+## Import Datasets
+
+Add a chunk of R code below that imports our three datsets from Canvas, and displays them by calling their names. Each line should have a `#comment` above it that briefly describes what it does.
+
+```{r}
+# Add R code below this comment
+
+```
+
+## Create Spatial Fish Dataset
+
+Add a chunk of R code below that creates a new dataset by converting the fish dataset you imported above (from *fish-dataset.RDS*) into a spatial `sf` object with a CRS that matches the other two datasets. You can re-use the code you wrote for Assignment #2 if needed, just be sure to have a `#comment` above each line.
+
+```{r}
+# Add R code below this comment
+
+```
+
+## Issues
+
+Type in any problems you've had with Quarto below, or leave it blank:

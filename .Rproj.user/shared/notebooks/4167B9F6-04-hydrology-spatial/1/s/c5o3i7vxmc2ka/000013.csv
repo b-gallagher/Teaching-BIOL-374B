@@ -1,0 +1,8 @@
+"0","#| echo: false"
+"0","#| out-width: ""100%"""
+"0","# Create ggplot with sf objects as layers"
+"0","ggplot() +"
+"0","  geom_sf(data = huc2, fill = ""white"", linetype = ""dashed"") +"
+"0","  geom_sf(data = states, fill = ""khaki"", color = ""grey"", alpha = 0.5) +"
+"0","  geom_sf(data = smallmouth, aes(color = Status)) +"
+"0","  theme_bw()"

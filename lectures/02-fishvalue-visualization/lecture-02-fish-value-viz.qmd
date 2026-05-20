@@ -1,0 +1,524 @@
+---
+title: "Lecture #2"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-07
+date-format: "DD MMMM, YYYY"
+format:
+  revealjs:
+    embed-resources: true
+    df-print: tibble
+    code-line-numbers: false
+    # This CSS block forces grey background and removes the scrollbar
+    include-in-header:
+      text: |
+        <style>
+        .reveal pre.sourceCode {
+          background-color: #f0f0f0 !important;
+          border: 1px solid #ccc !important;
+          overflow-x: auto !important;
+          width: 100% !important;
+          box-sizing: border-box;
+        }
+        </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete our first quiz. Raise your hand if you have any questions.
+
+![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}
+
+## Lecture Outline
+
+-   **Part 1 (fish):** The socioeconomic value of fishes
+    -   Why are fish important?
+-   **Part 2 (R):** Data visualization techniques using `ggplot()`
+    -   How can we start learning from data?
+
+## Dataset Questions
+
+-   We are working with a **massive dataset** in this class
+    -   \>55,000 observations of \>180 fish species from \>7,400 unique samples collected by EPA and USGS
+-   *Why does our dataset exist?*
+-   *Why do agencies devote so many resources to monitoring fishes?*
+-   *How can we explore relationships between variables in our dataset?*
+
+## Variables of Interest
+
+-   For each observation, we have **sample information**, **species counts**, and (some) **habitat information** we will use today
+
+```{r}
+#| echo: false
+# Load tidyverse
+library(tidyverse)
+
+# Read in fish data and display taxonomy columns
+readRDS("fish-data.RDS") |>
+  arrange(SiteNumber) |>
+  select(SampleID:Count, Width_m, StreamOrder)
+```
+
+# Part 1: The Value of Fishes {.center align="center" style="text-align: center;"}
+
+#  {background-image="images/02-NL.png" background-size="contain" background-color="black"}
+
+## Newfoundland
+
+::::: columns
+::: {.column width="50%"}
+-   Island in eastern Canada where I did my PhD research
+-   One of my favorite places
+-   Extraordinarily nice people
+-   Strong maritime culture
+-   Beautiful landscapes and wildlife
+-   **Local economy built by fish**
+:::
+
+::: {.column width="50%"}
+![Source: Wikimedia Commons](images/02-NL-map.png){width="450"}
+:::
+:::::
+
+## Cod Fishery
+
+::::: columns
+::: {.column width="60%"}
+-   **Atlantic cod** (*Gadus morhua*) built Newfoundland
+-   **Super productive** due to the Grand Banks off the coast, where the warm Gulf Stream collides with the cold Labrador Current
+-   Catching, processing, selling, and exporting cod supported **many jobs**, especially in rural areas
+:::
+
+::: {.column width="40%"}
+![Source: Wikimedia Commons](images/02-Cod-book.jpg){fig-align="right"}
+:::
+:::::
+
+## Fishery Collapse
+
+::::: columns
+::: {.column width="60%"}
+-   Much of this was lost in 1992
+-   Cod landings **collapsed rapidly** after decades of decline, leading to fishery closure
+-   Causes were complex, but **overfishing** **enabled by technology** [played a key role](https://cdnsciencepub.com/doi/abs/10.1139/f94-214)
+-   Mirrored global declines in cod landings from peak in 1970s-80s
+:::
+
+::: {.column width="40%"}
+[![Images: Wikipedia](images/02-Cod-landings.png){width="400"}](https://en.wikipedia.org/wiki/Collapse_of_the_Atlantic_northwest_cod_fishery)
+:::
+:::::
+
+## Economic Fallout
+
+::::: columns
+::: {.column width="60%"}
+-   Fishery collapse put \~30,000 people out of work, about 12% of the labor force
+-   Many local economies **never recovered**, despite government assistance and job training
+-   Nearly 10% of the population **left Newfoundland**, mostly in search of job opportunities in mainland Canada
+:::
+
+::: {.column width="40%"}
+[![Source: Heritage NL (2008)](images/02-NL-fallout.png){alt="Source: Wikipedia" fig-align="right" width="500"}](https://www.heritage.nf.ca/articles/economy/moratorium-impacts.php)
+:::
+:::::
+
+## Personal Fallout
+
+::::: columns
+::: {.column width="60%"}
+-   I met many who were deeply affected by the fishery collapse, including my friend **Lucas**
+-   His parents met at a rural cod processing plant, which employed most locals before 1992
+-   He started school with \~30 classmates, graduated with \~10
+-   He is one of very few his age who **hasn't left**
+:::
+
+::: {.column width="40%"}
+[![Portugal Cove South, NL, Canada](images/02-TheCove.jpg){alt="Source: Wikipedia" fig-align="right" width="500"}](https://www.tripadvisor.com/Tourism-g15781099-Portugal_Cove_South_Newfoundland_Newfoundland_and_Labrador-Vacations.html)
+:::
+:::::
+
+## Broader Lessons
+
+-   Fish are a **valuable natural resource**
+
+-   Much of their value comes from **harvest**
+
+-   Harvest **must be sustainable**, otherwise the resource can be depleted or lost
+
+-   Sustainable harvest is the goal of modern **fishery management**
+
+    -   There are many success stories, despite challenges
+
+    -   Three types of fisheries: *commercial,* *recreational, subsistence*
+
+## Commercial Fisheries
+
+::::: columns
+::: {.column width="60%"}
+-   [Definition:]{.underline} harvest of large numbers of a target species, sold to market as food or processed goods
+-   [Methods:]{.underline} often large vessels with high-tech gear
+-   [Jobs:]{.underline} fishing crews, processors, wholesalers, exporters
+-   [Success story:]{.underline} sustainable harvest of sockeye salmon in Bristol Bay, Alaska
+:::
+
+::: {.column width="40%"}
+[![Source: Hilborn et al. 2003](images/02-Hilborn2003-02.png){alt="Source: Wikipedia" width="356"}](https://www.pnas.org/doi/abs/10.1073/pnas.1037274100)
+:::
+:::::
+
+## Recreational Fisheries
+
+::::: columns
+::: {.column width="60%"}
+-   [Definition:]{.underline} harvest of small numbers of a target species, mostly for fun
+-   [Methods:]{.underline} often small vessels or from shore, with rod and reel
+-   [Jobs:]{.underline} charter boat crews, fishing guides, bait shops
+-   [Success story:]{.underline} walleye in Lake Erie support high harvests while maintaining abundance
+:::
+
+::: {.column width="40%"}
+[![Source: GLFC 2025](images/02-walleye.png){alt="Source: Wikipedia" fig-align="right" width="400"}](https://www.glfc.org/indicator.php?indicator=224)
+:::
+:::::
+
+## Subsistence Fisheries
+
+::::: columns
+::: {.column width="60%"}
+-   [Definition:]{.underline} harvest of modest numbers of a target species, mostly for food security and cultural heritage
+-   [Methods:]{.underline} can use traditional or modern methods
+-   [Jobs:]{.underline} food shared with community
+-   [Success story:]{.underline} Cree Nation of Misstissini in Quebec harvest brook trout, walleye, and more
+:::
+
+::: {.column width="40%"}
+[![Source: Dylan Fraser](images/02-Misstissini.png){alt="Source: Wikipedia" width="328"}](https://dylanfraser.com/northern-fisheries-monitoring/)
+:::
+:::::
+
+## US Freshwater Fisheries
+
+-   Most relevant for our class, and **dominated by recreational fishing**
+-   Not comparable to Newfoundland cod, **but...**
+-   Imagine a person who loves fishing, who regularly pays for gear, bait, licenses, hotels, and boat fees to fish
+-   Now multiply that spending by **millions** of passionate anglers every year
+-   That adds up to **a lot of money**!
+
+## Economic Value
+
+::::: columns
+::: {.column width="60%"}
+-   Global recreational fisheries are valued at **\~\$190 billion**, according to [World Bank](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/515701468152718292)
+-   Hard to estimate, but fishes provide **immense economic value** for hundreds of millions of people
+-   Fishes are the largest source of **wild food**
+-   This is what motivates **data collection**! (see Part 2)
+:::
+
+::: {.column width="40%"}
+[![Source: Embke et al. 2019](images/02-Embke-02.png){alt="Source: Wikipedia" fig-align="right" width="600"}](https://www.pnas.org/doi/full/10.1073/pnas.1913196116)
+:::
+:::::
+
+## Summary
+
+::::: columns
+::: {.column width="60%"}
+-   Fishes are valuable because they **support fisheries**
+    -   Commercial, recreational, and subsistence harvest
+    -   Linked to livelihoods, food, culture, and more
+-   We manage fisheries to ensure **sustainable harvest**
+    -   Maximizes long-term benefits
+    -   Data analysis supports this goal
+:::
+
+::: {.column width="40%"}
+[![Source: Lynch et al. 2016](images/02-Lynch-01.png){alt="Source: Wikipedia" fig-align="right" width="500"}](https://cdnsciencepub.com/doi/full/10.1139/er-2015-0064)
+:::
+:::::
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+# Part 2: Data Visualization in R {.center align="center" style="text-align: center;"}
+
+## Objectives
+
+-   As always, we will **build on our workflow** using the same fish dataset.
+-   We will explore basic data visualization methods using `ggplot()` within the *`tidyverse`* package.
+    -   Syntax will be key! ([link](https://rstudio.github.io/cheatsheets/html/data-visualization.html))
+-   We will also discuss how data structure, variable types, and scaling influence data visualization.
+-   We will **annotate every line** of code!
+
+## R Setup
+
+We start with descriptive `#>multi-line comments` at the top and using `library()` to call the R packages we want to use. Including `# Section headers -----` helps with organization
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 7, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-02.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse package
+library(tidyverse)
+```
+
+## Fish Dataset {.smaller}
+
+Then, we can import and view *`fish-data.RDS`* that we downloaded from Canvas
+
+```{r}
+# Import Data -----
+# Load dataset and call it fishdata
+fishdata <- read_rds("fish-data.RDS")
+
+# View dataset summary as a tibble
+fishdata
+```
+
+## Data Structure {.smaller}
+
+-   Remember the fundamental unit of our dataset is *`SampleID`*, which are distinct sampling events by an *`Agency`* at a specific *`SiteNumber`* on a given *`CollectionDate`*
+-   Within each sample, fish were identified by species *`CommonName`* and counted
+-   **Each row** of our dataset = 1 species from 1 sample
+
+```{r}
+# Summarize and Plot Data -----
+# Show species observed in each sample
+fishdata |> 
+  # Use count() to get number of rows for each sample and species
+  count(SampleID, CommonName)
+```
+
+## Variable Types {.smaller}
+
+Should also think about **type of data stored in each column** of our dataset, which are denoted using *`<tags>`* ([link](https://cleaning-data-r.ala.org.au/2_general-cleaning/column-names-and-classes.html)). Two broad classes:
+
+-   [Numeric variables:]{.underline} double *`<dbl>`*, integer *`<int>`*, etc.
+-   [Categorical variables:]{.underline} character *`<chr>`*, factor *`<fct>`*, etc.
+
+```{r}
+# View variable types using glimpse()
+glimpse(fishdata)
+```
+
+## Response Variable
+
+-   What is the variable that we are **most interested in**?
+
+-   We will mostly focus on *`Count`* here, which describes how many fish of a given species were caught in a sample
+
+-   Should tell us something about **fish abundance**, which many people care about (see Part 1)
+
+-   What does *`Count`* look like? Can find out using `summary(data$variable)` in base R
+
+```{r}
+# Summarize Count within fishdata
+summary(fishdata$Count)
+```
+
+## Visualizing the Response
+
+-   We can use `ggplot()` to create a **univariate** histogram visualizing our response variable
+
+<!-- -->
+
+-   `ggplot()` is the most popular way of visualizing data in R and comes with *`tidyverse`* ([link](https://ggplot2.tidyverse.org/reference/index.html))
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Visualize fish counts
+ggplot(data = fishdata, aes(x = Count)) +
+  # Response is numeric, so show distribution with geom_histogram
+  geom_histogram(bins = 100)
+```
+
+## Univariate Plot
+
+```{r}
+#| echo: false
+#| out-width: "90%"
+# Visualize fish counts
+ggplot(data = fishdata, aes(x = Count)) +
+  geom_histogram(bins = 100)
+```
+
+## Predictor Variable(s)
+
+-   What variables might influence *`Count`*?
+
+-   Let's say we want to explore whether **larger streams have more or less fish than smaller ones**
+
+-   A good index of stream size is *`Width_m`*, which we can summarize the same way as before
+
+-   Now includes some `NA` values!
+
+```{r}
+# Summarize Width_m within fishdata
+summary(fishdata$Width_m)
+```
+
+## Response vs Predictor
+
+-   Now that we know our dataset, response variable, and predictor variable, we are finally ready to make a **bivariate plot** in `ggplot()`!
+
+-   **Response = y-axis** and **predictor = x-axis**. We must define `x` and `y` using `aes()`, and choose a `geom_*()` based on data types ([link](https://ggplot2.tidyverse.org/reference/aes.html))
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Visualize relationship between fish counts and stream width
+ggplot(data = fishdata, aes(y = Count, x = Width_m)) +
+  # Both variables are numeric, so create scatter plot with geom_point
+  geom_point()
+```
+
+## Bivariate Plot
+
+```{r}
+#| echo: false
+#| out-width: "90%"
+# Visualize relationship between fish counts and stream width
+ggplot(data = fishdata, aes(y = Count, x = Width_m)) +
+  geom_point()
+```
+
+## Adding More Layers
+
+-   To add or adjust features on a plot, you simply **add layers** using `+` syntax
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Visualize relationship between fish counts and stream width
+ggplot(data = fishdata, aes(y = Count, x = Width_m)) +
+  # Make points smaller and color them red
+  geom_point(size = 0.5, color = "red") +
+  # Add smooth trendline
+  geom_smooth() +
+  # Adjust axis labels so they are more informative
+  labs(y = "Fish Counts (#)", x = "Stream Width (m)") +
+  # Change theme to a simpler black and white scheme
+  theme_bw()
+```
+
+## Cleaner Plot
+
+```{r}
+#| echo: false
+#| out-width: "90%"
+# Visualize relationship between fish counts and stream width
+ggplot(data = fishdata, aes(y = Count, x = Width_m)) +
+  geom_point(size = 0.5, color = "red") +
+  geom_smooth() +
+  labs(y = "Fish Counts (#)", x = "Stream Width (m)") +
+  theme_bw()
+```
+
+## Changing Predictor Type
+
+-   Can also explore relationship using a categorical predictor like *`StreamOrder`*.
+-   Larger values of *`StreamOrder`* = larger streams
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Change relationship to fish counts vs categorical stream order
+ggplot(data = fishdata, aes(y = Count, x = as.factor(StreamOrder))) +
+  # Use geom_boxplot() to visualize by category
+  geom_boxplot(fill = "red") +
+  # Adjust axis labels so they are more informative
+  labs(y = "Fish Counts (#)", x = "Stream Order") +
+  # Change theme to a simpler black and white scheme
+  theme_bw()
+```
+
+## Categorical Plot
+
+```{r}
+#| echo: false
+#| out-width: "90%"
+# Change relationship to fish counts vs stream order
+ggplot(data = fishdata, aes(y = Count, x = as.factor(StreamOrder))) +
+  geom_boxplot(fill = "red") +
+  labs(y = "Fish Counts (#)", x = "Stream Order") +
+  theme_bw()
+```
+
+## Transforming Axes
+
+-   *`Count`* is skewed and exhibits massive variation, so the plot might be clearer if the y-axis is **log-transformed**
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Change relationship to fish counts vs stream order
+ggplot(data = fishdata, aes(y = Count, x = as.factor(StreamOrder))) +
+  # Use geom_boxplot() to visualize by category
+  geom_boxplot(fill = "red") +
+  # Transform y-axis to log-10 scale
+  scale_y_log10() +
+  # Adjust axis labels so they are more informative
+  labs(y = "Fish Counts (#)", x = "Stream Order") +
+  # Change theme to a simpler black and white scheme
+  theme_bw()
+```
+
+## Transformed Categorical Plot
+
+```{r}
+#| echo: false
+#| out-width: "90%"
+# Change relationship to fish counts vs stream order
+ggplot(data = fishdata, aes(y = Count, x = as.factor(StreamOrder))) +
+  geom_boxplot(fill = "red") +
+  scale_y_log10() +
+  labs(y = "Fish Counts (#)", x = "Stream Order") +
+  theme_bw()
+```
+
+## Resources
+
+-   We will **barely scratch the surface** of `ggplot()` in this class
+
+    -   Default settings work well in many (but not all) contexts
+
+-   I encourage you all to try to **develop your own style** of data visualization. You will **never lose points** for experimenting with this in assignments!
+
+-   Many ways to customize **geoms** ([link](https://r-graph-gallery.com/ggplot2-package.html)), **colors** ([link](https://derekogle.com/NCGraphing/resources/colors)), **themes** ([link](https://rstudio.github.io/cheatsheets/html/data-visualization.html#themes)), and more
+
+-   Best place to get details is the ggplot cheat sheet ([link](https://rstudio.github.io/cheatsheets/html/data-visualization.html)) and R for Data Science ([link](https://r4ds.hadley.nz/data-visualize.html))
+
+## Summary
+
+-   `ggplot()` lets you build visualizations **piece by piece**
+
+    -   Lots of room for customization
+
+-   Variable types help determine **geoms** used for visualization
+
+    -   `geom_histogram()` univariate plot for a numeric variable
+    -   `geom_point()` scatter plot for numeric response vs numeric predictor
+    -   `geom_boxplot()` for numeric response vs categorical predictor
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## [Next lecture topics:]{.underline} Fish taxonomy and evolutionary history, data wrangling in R {.center align="center" style="text-align: center;"}

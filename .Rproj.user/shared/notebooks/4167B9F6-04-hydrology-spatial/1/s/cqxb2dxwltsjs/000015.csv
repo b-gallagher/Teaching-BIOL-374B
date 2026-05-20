@@ -1,0 +1,6 @@
+"0","#| echo: false"
+"0","# Read in HUC2 boundaries and display in ggplot"
+"0","ggplot() +"
+"0","  geom_sf(data = readRDS(""sf-huc2.RDS""), aes(fill = name)) +"
+"0","  labs(fill = ""USGS HUC2"") +"
+"0","  theme_bw()"

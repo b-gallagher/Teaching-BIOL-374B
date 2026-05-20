@@ -1,0 +1,5 @@
+"0",""
+"0","# Make histogram of LengthFished_m"
+"0","ggplot(data = rainbows_v2, aes(x = LengthFished_m)) +"
+"0","  # Use geom_histogram for univariate data"
+"0","  geom_histogram()"

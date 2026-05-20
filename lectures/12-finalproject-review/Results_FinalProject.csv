@@ -1,0 +1,16 @@
+Name,ID,Dam_Var,Rows_Final,Cols_Final,Log_Count,Other_Cov,Estimate,SE,p_value
+Rio Burk,6,log_DamDensity,96,11,Yes,3,5.90,17.96,0.7430
+Marika Cartier,10,,,,,,,,
+Ellie Cortes-Muniz,7,DamDensity_ws,68,8,Yes,3,-13.79,18.34,0.4550
+Emily de la Cruz Hofer,13,DamDensity_ws,69,11,Yes,2,-18.01,18.05,0.3222
+Hans Frautschi,9,,,,,,,,
+Lyle Hahn,12,DamDensity_ws,68,12,Yes,3,-17.59,18.08,0.3343
+Will Harrast,1,,,,,,,,
+Jayson Leem,8,log_DamDensity,96,13,Yes,4,10.27,18.37,0.5775
+Anna McCready,3,DamDensity_ws,69,13,Yes,3,-10.02,17.62,0.5714
+Pearl McCulloch,11,log_DamDensity,69,7,Yes,3,-13.69,18.99,0.4735
+Arushi Narinder,15,log10_DamDensity,69,11,Yes,3,-15.16,15.25,0.3240
+Kieren Quigley,2,log_DamCount,69,12,Sorta,2,0.02,0.04,0.5217
+Jake Sandberg,14,log_DamDensity,98,9,Sorta,4,3.96,7.76,0.6109
+Brita Stites,5,log10_DamDensity,98,15,Yes,2,-4.47,42.30,0.9161
+Camryn Zoeller,4,DamDensity_ws,69,9,Yes,3,-21.27,17.81,0.2370

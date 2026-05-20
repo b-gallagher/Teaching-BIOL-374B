@@ -1,0 +1,7 @@
+"0",""
+"0","# Make scatter plot of log10_Width vs StreamOrder"
+"0","ggplot(data = sculpins_final, aes(x = log10_Width, y = StreamOrder)) +"
+"0","  # Use geom_point for two numeric variables"
+"0","  geom_point() +"
+"0","  # Add fitted line"
+"0","  geom_smooth(method = lm)"

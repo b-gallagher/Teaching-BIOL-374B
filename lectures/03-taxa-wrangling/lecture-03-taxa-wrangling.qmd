@@ -1,0 +1,446 @@
+---
+title: "Lecture #3"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-08
+date-format: "DD MMMM, YYYY"
+format:
+  revealjs:
+    embed-resources: true
+    df-print: tibble
+    code-line-numbers: false
+    # This CSS block forces grey background and removes the scrollbar
+    include-in-header:
+      text: |
+        <style>
+        .reveal pre.sourceCode {
+          background-color: #f0f0f0 !important;
+          border: 1px solid #ccc !important;
+          overflow-x: auto !important;
+          width: 100% !important;
+          box-sizing: border-box;
+        }
+        </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete our first quiz. Raise your hand if you have any questions.
+
+![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}
+
+## Lecture Outline
+
+-   **Part 1 (fish):** Fish taxonomy and evolutionary history
+    -   Where does fish biodiversity come from?
+-   **Part 2 (R):** Data wrangling techniques using `dplyr`
+    -   How can we incorporate taxonomic information into data analysis?
+
+## Dataset Questions
+
+-   We are working with a **massive dataset** in this class
+    -   \>55,000 observations of \>180 fish species from \>7,400 unique samples collected by EPA and USGS
+-   *Why are there so many fish species?*
+-   *How does species-specific data improve monitoring efforts?*
+-   *How can we create smaller, species-specific datasets?*
+
+## Variables of Interest
+
+For every species, we have **taxonomic information** and **categorical descriptions** stored as character variables
+
+```{r}
+#| echo: false
+# Load tidyverse
+library(tidyverse)
+
+# Read in fish data and display taxonomy columns
+readRDS("fish-data.RDS") |>
+  select(CommonName:Type)
+```
+
+# Part 1: Fish Taxonomy and Evolutionary History {.center align="center" style="text-align: center;"}
+
+## Freshwater Fish Biodiversity
+
+-   Freshwater fishes account for **over 20%** of all known vertebrate biodiversity, despite inhabiting **\<1%** of the Earth's surface.
+
+-   Freshwater systems might be [particularly good](https://www.researchgate.net/publication/280856688_Speciation_in_Freshwater_Fishes) at generating biodiversity
+
+## Global Biodiversity Patterns
+
+::::: columns
+::: {.column width="50%"}
+Freshwater fish species richness is highest in **large tropical river basins**
+
+-   Amazon, Congo, Mekong
+
+Global hotspots are [similar in many ways](https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.788328/full?utm_source=researchgate.net&utm_medium=article)
+
+-   Geologically stable lowlands
+-   High precipitation
+:::
+
+::: {.column width="50%"}
+![Sources: Oberdorff et al. 2011, Val et al. 2022](images/03-GlobalRichness.png){fig-align="right"}
+:::
+:::::
+
+## US Fish Biodiversity
+
+::::: columns
+::: {.column width="40%"}
+The US has exceptional temperate fish diversity
+
+-   Highest richness in the central and eastern Mississippi Basin
+:::
+
+::: {.column width="60%"}
+[![Source: Jenkins et al. 2015](images/01-Fish_Richness%20Map.jpg){fig-align="right"}](https://www.pnas.org/doi/10.1073/pnas.1418034112)
+:::
+:::::
+
+## Geologic Stability
+
+[![Source: Gallagher et al. 2025](images/03-GeoHistory.jpg){width="825"}](https://onlinelibrary.wiley.com/doi/abs/10.1111/geb.70139)
+
+## Effects on Biodiversity
+
+::::: columns
+::: {.column width="40%"}
+Hotspot for US fish biodiversity in **geologically stable lowlands**
+
+-   Similar to global patterns!
+-   Stability allows species to **accumulate over time**
+:::
+
+::: {.column width="60%"}
+[![Source: Jenkins et al. 2015](images/01-Fish_Richness%20Map.jpg){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" fig-align="right"}](https://www.pnas.org/doi/10.1073/pnas.1418034112)
+:::
+:::::
+
+## Importance of Taxonomy
+
+::::: columns
+::: {.column width="50%"}
+We can't understand biodiversity if we don't know **how many species exist** and **how they are related**
+
+-   Primary goal of **taxonomy**
+
+-   Everything follows from this!
+:::
+
+::: {.column width="50%"}
+[![Source: Near and Thacker 2024](images/03-NearFishTree.jpg){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" width="418"}](https://bioone.org/journals/bulletin-of-the-peabody-museum-of-natural-history/volume-65/issue-1/014.065.0101/Phylogenetic-Classification-of-Living-and-Fossil-Ray-Finned-Fishes-Actinopterygii/10.3374/014.065.0101.full)
+:::
+:::::
+
+## Species Origins
+
+::::: columns
+::: {.column width="50%"}
+Taxonomists use **phylogenetic trees** to visualize species and their relationships, which highlight:
+
+-   Everywhere **starts with 0 species** (root)
+
+-   **More species** (branches) as time goes on
+
+-   Every species is **unique**!
+:::
+
+::: {.column width="50%"}
+[![Source: Miller and Román‐Palacios 2021](images/03-MillerTrees.jpg){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" fig-align="right"}](https://www.researchgate.net/publication/348547470_Evolutionary_time_best_explains_the_latitudinal_diversity_gradient_of_living_freshwater_fish_diversity)
+:::
+:::::
+
+## Species Ages
+
+::::: columns
+::: {.column width="40%"}
+-   Fishes have Devonian origins (419-359mya)
+
+-   Some US fishes are **over 300 million years** **old** (bowfin, gars, sturgeons, paddlefish)
+
+-   Most other species are "young"
+:::
+
+::: {.column width="60%"}
+[![Adapted from Miller and Román‐Palacios 2021](images/03-MillerSpAges.png){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" fig-align="right"}](https://www.researchgate.net/publication/348547470_Evolutionary_time_best_explains_the_latitudinal_diversity_gradient_of_living_freshwater_fish_diversity)
+:::
+:::::
+
+## Species Categorizations
+
+-   Taxonomy is also useful for categorizing fishes based on other characteristics
+
+    -   [Example 1:]{.underline} Is a species [native or introduced](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=910)?
+
+    -   [Example 2:]{.underline} Is a species [a game fish](https://igfa.org/game-fish-database/)?
+
+-   Introduced species are often (but not always) game fishes
+
+-   This information is in our dataset (details later), because it allows us to **target certain kinds of species** for analysis!
+
+## Value to Recreational Fisheries
+
+::::: columns
+::: {.column width="40%"}
+-   **Few species** are targeted by fisheries, so their taxonomy and traits matter
+
+-   "Game fishes" tend to be **larger** and **more predatory**
+
+-   Traits impact management!
+:::
+
+::: {.column width="60%"}
+[![Source: Donaldson et al. 2011](images/03-Donaldson%20Game%20Fish.png){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" fig-align="right"}](https://www.researchgate.net/publication/254305262_Contrasting_Global_Game_Fish_and_Non-Game_Fish_Species)
+:::
+:::::
+
+## Intrinsic Value
+
+::::: columns
+::: {.column width="60%"}
+-   All species have **intrinsic value**, including non-game fishes
+
+    -   Unique evolutionary history
+
+-   Much biodiversity remains **undiscovered**, even in the US
+
+-   Two new fish species were discovered in Alabama **last year**!
+
+    -   Gurley darter
+
+    -   Birmingham darter
+:::
+
+::: {.column width="40%"}
+[![Source: Brownstein et al. 2025](images/03-NewDarters-01.png){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" width="261"}](https://royalsocietypublishing.org/rsbl/article/21/4/20240652/235986)
+:::
+:::::
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+# Part 2: Data Wrangling in R {.center align="center" style="text-align: center;"}
+
+## Objectives
+
+-   As always, we will **build on our workflow** using the same fish dataset
+-   We will explore basic data wrangling functions using `dplyr` within the *`tidyverse`* package
+    -   Syntax and ordering will be key! ([link](https://dplyr.tidyverse.org/))
+-   We will also discuss how functions can be combined into a **pipeline**
+-   We will **annotate every line** of code!
+
+## R Setup and Data Import
+
+Again, we start with:
+
+-   Descriptive `#>multi-line comments` at the top
+
+-   Use `library()` to call our R packages
+
+-   Import *`fish-data.RDS`* from Canvas
+
+-   Separate different parts of our workflow with
+
+    `# Section headers -----`
+
+## R Setup and Data Import
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 8, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-03.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse package
+library(tidyverse)
+
+
+# Import Data -----
+# Load dataset and call it fishdata
+fishdata <- read_rds("fish-data.RDS")
+
+# View dataset as a tibble
+fishdata
+```
+
+## Wrangling Data
+
+Data must be **wrangled** before analysis. Examples include:
+
+-   Choosing a [subset of columns]{.underline} (e.g., fish counts with sampling info)
+
+-   Choosing a [subset of rows]{.underline} (e.g., game fishes in WA)
+
+-   Adding [new columns]{.underline} (e.g., fish counts per unit area)
+
+-   Collapsing rows into a [summary]{.underline} (e.g., total fish species per sample)
+
+The `dplyr` package can accomplish these tasks!
+
+## Key Functions in `dplyr`
+
+-   Use `select()` to subset columns
+
+-   Use `filter()` to subset rows
+
+-   Use `mutate()` to add new columns
+
+-   Use `summarize()` to calculate summary statistics
+
+-   Must always use **pipe operator** (`|>`) when applying functions to a dataset
+
+## Example with `select()` {.smaller}
+
+We can use `select()` to only retain columns with sampling and taxonomic information most relevant for today
+
+```{r}
+#> Data Wrangling -----
+# Subset columns with key taxonomic info
+fishdata |>
+  select(SampleID, Agency, SiteNumber, CollectionDate, CommonName, Count, 
+         Species, Genus, Family, Order, Status, Type)
+#> NOTE: Now has 12 columns instead of 29
+```
+
+## Example with `filter()` {.smaller}
+
+We can use `filter()` to only retain rows for game fishes sampled in the state of Washington
+
+```{r}
+# Subset rows with game fish species in WA
+fishdata |>
+  filter(Type == "Game", State == "WA")
+#> NOTE: Now has 237 rows instead of 55,640
+```
+
+## Example with `mutate()` {.smaller}
+
+We can use `mutate()` to create a new variable that divides fish counts by the area sampled (length\*width)
+
+```{r}
+# Create new variable called Density
+fishdata |>
+  mutate(Density = Count/(LengthFished_m*Width_m))
+#> NOTE: Now has 30 columns instead of 29
+```
+
+## Example with `summarize()` {.smaller}
+
+We can use `group_by()` and `summarize()` to calculate species richness in each sample, then sort our results using `arrange()`. These functions **often go together**!
+
+*BEWARE: grouping changes the structure of the data!*
+
+```{r}
+# Summarize species richness in each sample
+fishdata |>
+  # Summarize data according to SampleID
+  group_by(SampleID) |>
+  # Calculate number of distinct species in each sample
+  summarize(Richness = n_distinct(Species)) |>
+  # Sort Richness in descending order from largest to smallest
+  arrange(desc(Richness))
+#> NOTE: Only 2 columns in grouped dataset!
+```
+
+## Combining Functions {.smaller}
+
+Let's say we want to know how densities of native game fishes vary across states. We can now combine various `dplyr` operations to build a dataset designed to assess this
+
+*BEWARE: order matters! Always check your answers*
+
+```{r}
+#| warning: false
+#| message: false
+# Create new dataset with native game fish densities by state
+fishdata_v2 <- fishdata |>
+  # Choose rows with native game fish
+  filter(Type == "Game", Status == "Native") |>
+  # Calculate density for each species
+  mutate(Density = Count/(LengthFished_m*Width_m)) |>
+  # Sum species densities by sample and state
+  group_by(SampleID, State) |>
+  summarize(TotDensity = sum(Density))
+
+# View new dataset
+fishdata_v2
+```
+
+## Visualizing Wrangled Data
+
+Now that our data are wrangled, we can visualize the results using `ggplot()` like we learned how to do yesterday. Which states have the highest densities of native game fish?
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Visualize native fish density across states
+ggplot(data = fishdata_v2, aes(x = State, y = TotDensity)) +
+  # Create a boxplot since State is categorical
+  geom_boxplot(fill = "grey") +
+  # Transform y-axis to log-10 scale and re-label axis
+  scale_y_log10() +
+  labs(y = "Game fish density (# per m2)") +
+  # Flip x and y axes to make it easier to see all states
+  coord_flip() +
+  # Use simple black and white theme
+  theme_bw()
+```
+
+## State Rankings (GA \> NC \> CA...)
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Visualize native fish density across states
+ggplot(data = fishdata_v2, aes(x = State, y = TotDensity)) +
+  geom_boxplot(fill = "grey") +
+  scale_y_log10() +
+  labs(y = "Game fish density (# per m2)") +
+  coord_flip() +
+  theme_bw()
+```
+
+## Resources
+
+-   We will **try to stick to easier applications** of `dplyr` in this class
+
+    -   Mostly to create smaller, cleaner datasets
+    -   Check results of each line when using multiple functions in a pipe (`|>`)
+
+-   **Style is less important** when it comes to data wrangling. Try to do things **simply** and in the **correct order**!
+
+-   Best place to get details is the dplyr cheat sheet ([link](https://rstudio.github.io/cheatsheets/html/data-transformation.html))
+
+## Summary
+
+-   `dplyr` lets you wrangle your data **piece by piece**
+
+    -   Lots of room for customization, which is typical for *`tidyverse`*
+
+-   Most work can be done with just **four functions**
+
+    -   Use `select()` to subset columns
+    -   Use `filter()` to subset rows
+    -   Use `mutate()` to add new columns
+    -   Use `summarize()` to group and summarize rows
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## [Next lecture topics:]{.underline} Watershed hydrology, spatial data in R {.center align="center" style="text-align: center;"}

@@ -1,0 +1,305 @@
+SPECIES_NAME,HUC8,NAME,ORIGIN,POINTDATA
+Umbra limi,09010003,Lower Souris,Native,TRUE
+Umbra limi,09020204,Lower Sheyenne,Native,FALSE
+Umbra limi,09020107,Elm-Marsh,Native,TRUE
+Umbra limi,02020001,Upper Hudson,Introduced,TRUE
+Umbra limi,02020002,Sacandaga,Introduced,FALSE
+Umbra limi,02020004,Mohawk,Introduced,TRUE
+Umbra limi,04120102,Cattaraugus,Native,TRUE
+Umbra limi,04120103,Buffalo-Eighteenmile,Native,FALSE
+Umbra limi,04130001,Oak Orchard-Twelvemile,Native,TRUE
+Umbra limi,04130003,Lower Genesee,Native,TRUE
+Umbra limi,04140101,Irondequoit-Ninemile,Native,TRUE
+Umbra limi,04140102,Salmon-Sandy,Native,TRUE
+Umbra limi,04140201,Seneca,Native,TRUE
+Umbra limi,04140202,Oneida,Native,TRUE
+Umbra limi,04140203,Oswego,Native,TRUE
+Umbra limi,04150101,Black,Introduced,TRUE
+Umbra limi,04150102,Chaumont-Perch,Native,TRUE
+Umbra limi,04150302,Oswegatchie,Native,TRUE
+Umbra limi,04150303,Indian,Native,TRUE
+Umbra limi,04150304,Grass,Native,TRUE
+Umbra limi,04150305,Raquette,Native,TRUE
+Umbra limi,04150306,St. Regis,Native,TRUE
+Umbra limi,04150307,Salmon,Native,TRUE
+Umbra limi,04150309,Headwaters St. Lawrence River,Native,FALSE
+Umbra limi,04150310,Raisin River-St. Lawrence River,Native,TRUE
+Umbra limi,04150404,Ausable River,Native,FALSE
+Umbra limi,04150406,Saranac River,Native,TRUE
+Umbra limi,04150308,Chateaugay-English,Native,TRUE
+Umbra limi,02030101,Lower Hudson,Introduced,FALSE
+Umbra limi,04150401,Mettawee River,Native,TRUE
+Umbra limi,04150408,Lake Champlain,Native,TRUE
+Umbra limi,04100007,Auglaize,Native,FALSE
+Umbra limi,04100008,Blanchard,Native,TRUE
+Umbra limi,04100009,Lower Maumee,Native,TRUE
+Umbra limi,04100010,Cedar-Portage,Native,TRUE
+Umbra limi,04100011,Sandusky,Native,TRUE
+Umbra limi,04100012,Huron-Vermilion,Native,TRUE
+Umbra limi,04110001,Black-Rocky,Native,TRUE
+Umbra limi,04110002,Cuyahoga,Native,TRUE
+Umbra limi,04110003,Ashtabula-Chagrin,Native,TRUE
+Umbra limi,04110004,Grand,Native,TRUE
+Umbra limi,05030103,Mahoning,Native,TRUE
+Umbra limi,05030204,Hocking,Introduced,TRUE
+Umbra limi,05040001,Tuscarawas,Native,TRUE
+Umbra limi,05040002,Mohican,Native,TRUE
+Umbra limi,05040003,Walhonding,Native,TRUE
+Umbra limi,05040005,Wills,Introduced,FALSE
+Umbra limi,05040006,Licking,Native,TRUE
+Umbra limi,05060002,Lower Scioto,Introduced,TRUE
+Umbra limi,05090202,Little Miami,Native,TRUE
+Umbra limi,05080001,Upper Great Miami,Native,TRUE
+Umbra limi,05080002,Lower Great Miami,Native,FALSE
+Umbra limi,05120101,Upper Wabash,Native,FALSE
+Umbra limi,04100001,Ottawa-Stony,Native,TRUE
+Umbra limi,04100006,Tiffin,Native,TRUE
+Umbra limi,04120101,Chautauqua-Conneaut,Native,TRUE
+Umbra limi,05010003,Middle Allegheny-Tionesta,Native,FALSE
+Umbra limi,05010004,French,Native,FALSE
+Umbra limi,05030104,Beaver,Native,FALSE
+Umbra limi,05030105,Connoquenessing,Native,FALSE
+Umbra limi,02050105,Chemung,Introduced,TRUE
+Umbra limi,04130002,Upper Genesee,Native,TRUE
+Umbra limi,05010001,Upper Allegheny,Introduced,TRUE
+Umbra limi,05010002,Conewango,Native,TRUE
+Umbra limi,05030102,Shenango,Native,TRUE
+Umbra limi,05030101,Upper Ohio,Introduced,TRUE
+Umbra limi,10170201,Upper Big Sioux,Introduced,TRUE
+Umbra limi,09020101,Bois De Sioux,Native,FALSE
+Umbra limi,06040001,Lower Tennessee-Beech,Native,TRUE
+Umbra limi,08010203,South Fork Obion,Native,TRUE
+Umbra limi,08010204,North Fork Forked Deer,Native,TRUE
+Umbra limi,08010205,South Fork Forked Deer,Native,TRUE
+Umbra limi,08010206,Forked Deer,Native,FALSE
+Umbra limi,06040005,Kentucky Lake,Native,TRUE
+Umbra limi,08010202,Obion,Native,TRUE
+Umbra limi,08010100,Lower Mississippi-Memphis,Native,FALSE
+Umbra limi,04100004,St. Marys,Native,FALSE
+Umbra limi,07070006,Kickapoo,Native,TRUE
+Umbra limi,07060001,Coon-Yellow,Native,TRUE
+Umbra limi,07090005,Lower Rock,Native,FALSE
+Umbra limi,07130004,Mackinaw,Native,FALSE
+Umbra limi,07010104,Elk-Nokasippi,Native,TRUE
+Umbra limi,04120200,Lake Erie,Native,TRUE
+Umbra limi,04150200,Lake Ontario,Native,TRUE
+Umbra limi,02080201,Upper James,Introduced,TRUE
+Umbra limi,01080105,White,Introduced,TRUE
+Umbra limi,04150402,Otter Creek,Native,TRUE
+Umbra limi,04150403,Winooski River,Introduced,TRUE
+Umbra limi,04150407,Missiquoi River,Native,FALSE
+Umbra limi,04030101,Manitowoc-Sheboygan,Native,TRUE
+Umbra limi,04030102,Door-Kewaunee,Native,TRUE
+Umbra limi,04030103,Duck-Pensaukee,Native,TRUE
+Umbra limi,04030104,Oconto,Native,TRUE
+Umbra limi,04030105,Peshtigo,Native,TRUE
+Umbra limi,04030201,Upper Fox,Native,TRUE
+Umbra limi,04030202,Wolf,Native,TRUE
+Umbra limi,04030203,Lake Winnebago,Native,FALSE
+Umbra limi,04030204,Lower Fox,Native,TRUE
+Umbra limi,04040003,Milwaukee,Native,TRUE
+Umbra limi,07040005,Trempealeau,Native,TRUE
+Umbra limi,07040007,Black,Native,TRUE
+Umbra limi,07050003,South Fork Flambeau,Native,TRUE
+Umbra limi,07050004,Jump,Native,TRUE
+Umbra limi,07050005,Lower Chippewa,Native,TRUE
+Umbra limi,07050006,Eau Claire,Native,TRUE
+Umbra limi,07050007,Red Cedar,Native,TRUE
+Umbra limi,07070002,Lake Dubay,Native,TRUE
+Umbra limi,07070003,Castle Rock,Native,TRUE
+Umbra limi,07070004,Baraboo,Native,TRUE
+Umbra limi,07070005,Lower Wisconsin,Native,TRUE
+Umbra limi,07090001,Upper Rock,Native,TRUE
+Umbra limi,07090002,Middle Rock,Native,TRUE
+Umbra limi,07030005,Lower St. Croix,Native,TRUE
+Umbra limi,01100004,Quinnipiac,Introduced,TRUE
+Umbra limi,01080205,Lower Connecticut,Introduced,TRUE
+Umbra limi,01100001,Quinebaug,Introduced,TRUE
+Umbra limi,01100006,Saugatuck,Introduced,TRUE
+Umbra limi,07060002,Upper Iowa,Native,FALSE
+Umbra limi,07060004,Turkey,Native,FALSE
+Umbra limi,07080102,Upper Wapsipinicon,Native,FALSE
+Umbra limi,07080203,Winnebago,Native,TRUE
+Umbra limi,07080204,West Fork Cedar,Native,FALSE
+Umbra limi,07080205,Middle Cedar,Native,FALSE
+Umbra limi,07080206,Lower Cedar,Native,FALSE
+Umbra limi,07080207,Upper Iowa,Native,FALSE
+Umbra limi,07080209,Lower Iowa,Native,TRUE
+Umbra limi,07060005,Apple-Plum,Native,FALSE
+Umbra limi,07080201,Upper Cedar,Native,TRUE
+Umbra limi,07080202,Shell Rock,Native,TRUE
+Umbra limi,07060003,Grant-Little Maquoketa,Native,FALSE
+Umbra limi,07090006,Kishwaukee,Native,TRUE
+Umbra limi,07090007,Green,Native,FALSE
+Umbra limi,07120005,Upper Illinois,Native,FALSE
+Umbra limi,07120007,Lower Fox,Native,TRUE
+Umbra limi,07130001,Lower Illinois-Senachwine Lake,Native,TRUE
+Umbra limi,07130003,Lower Illinois-Lake Chautauqua,Native,TRUE
+Umbra limi,17010201,Upper Clark Fork,Native,FALSE
+Umbra limi,17010208,Flathead Lake,Native,FALSE
+Umbra limi,17010211,Swan,Native,FALSE
+Umbra limi,07130008,Lower Sangamon,Native,TRUE
+Umbra limi,07130011,Lower Illinois,Native,FALSE
+Umbra limi,07140106,Big Muddy,Native,TRUE
+Umbra limi,07140108,Cache,Native,TRUE
+Umbra limi,07080101,Copperas-Duck,Native,FALSE
+Umbra limi,07080104,Flint-Henderson,Native,FALSE
+Umbra limi,05120113,Lower Wabash,Native,FALSE
+Umbra limi,07120002,Iroquois,Native,TRUE
+Umbra limi,07120003,Chicago,Native,TRUE
+Umbra limi,05140203,Lower Ohio-Bay,Native,FALSE
+Umbra limi,07110004,The Sny,Native,FALSE
+Umbra limi,07110009,Peruque-Piasa,Native,FALSE
+Umbra limi,07140101,Cahokia-Joachim,Native,FALSE
+Umbra limi,07140105,Upper Mississippi-Cape Girardeau,Native,TRUE
+Umbra limi,07110001,Bear-Wyaconda,Native,FALSE
+Umbra limi,04040002,Pike-Root,Native,TRUE
+Umbra limi,07090003,Pecatonica,Native,TRUE
+Umbra limi,07090004,Sugar,Native,TRUE
+Umbra limi,07120004,Des Plaines,Native,TRUE
+Umbra limi,07120006,Upper Fox,Native,TRUE
+Umbra limi,04040001,Little Calumet-Galien,Native,TRUE
+Umbra limi,04100005,Upper Maumee,Native,TRUE
+Umbra limi,05080003,Whitewater,Native,FALSE
+Umbra limi,05120104,Eel,Native,TRUE
+Umbra limi,05120105,Middle Wabash-Deer,Native,FALSE
+Umbra limi,05120106,Tippecanoe,Native,TRUE
+Umbra limi,05120107,Wildcat,Introduced,TRUE
+Umbra limi,05120110,Sugar,Native,TRUE
+Umbra limi,05120201,Upper White,Native,FALSE
+Umbra limi,05120202,Lower White,Native,FALSE
+Umbra limi,05120204,Driftwood,Introduced,TRUE
+Umbra limi,05120207,Muscatatuck,Native,TRUE
+Umbra limi,05120208,Lower East Fork White,Native,TRUE
+Umbra limi,05120209,Patoka,Native,TRUE
+Umbra limi,05120108,Middle Wabash-Little Vermilion,Native,FALSE
+Umbra limi,05120111,Middle Wabash-Busseron,Native,FALSE
+Umbra limi,07120001,Kankakee,Native,TRUE
+Umbra limi,04050001,St. Joseph,Native,TRUE
+Umbra limi,04100003,St. Joseph,Native,TRUE
+Umbra limi,05120103,Mississinewa,Introduced,TRUE
+Umbra limi,06040006,Lower Tennessee,Native,TRUE
+Umbra limi,05140206,Lower Ohio,Native,FALSE
+Umbra limi,05140202,Highland-Pigeon,Native,FALSE
+Umbra limi,08010201,Bayou De Chien-Mayfield,Native,TRUE
+Umbra limi,01080201,Middle Connecticut,Introduced,TRUE
+Umbra limi,02020003,Hudson-Hoosic,Introduced,TRUE
+Umbra limi,01080203,Deerfield,Introduced,TRUE
+Umbra limi,01020005,Lower Penobscot,Introduced,FALSE
+Umbra limi,01010008,St. Francis River-Saint John River,Introduced,FALSE
+Umbra limi,04030109,Cedar-Ford,Native,TRUE
+Umbra limi,04050002,Black-Macatawa,Native,TRUE
+Umbra limi,04050003,Kalamazoo,Native,TRUE
+Umbra limi,04050004,Upper Grand,Native,TRUE
+Umbra limi,04050005,Maple,Native,TRUE
+Umbra limi,04050006,Lower Grand,Native,TRUE
+Umbra limi,04050007,Thornapple,Native,TRUE
+Umbra limi,04060101,Pere Marquette-White,Native,TRUE
+Umbra limi,04060104,Betsie-Platte,Native,FALSE
+Umbra limi,04080202,Pine,Native,TRUE
+Umbra limi,04090004,Detroit,Native,TRUE
+Umbra limi,04090005,Huron,Native,TRUE
+Umbra limi,04100002,Raisin,Native,TRUE
+Umbra limi,04030108,Menominee,Native,TRUE
+Umbra limi,07010102,Leech Lake,Native,TRUE
+Umbra limi,07010105,Pine,Native,TRUE
+Umbra limi,07010106,Crow Wing,Native,TRUE
+Umbra limi,07010107,Redeye,Native,TRUE
+Umbra limi,07010108,Long Prairie,Native,TRUE
+Umbra limi,07010201,Platte-Spunk,Native,TRUE
+Umbra limi,07010202,Sauk,Native,TRUE
+Umbra limi,07010203,Clearwater-Elk,Native,TRUE
+Umbra limi,07010204,Crow,Native,TRUE
+Umbra limi,07010205,South Fork Crow,Native,TRUE
+Umbra limi,07010206,Twin Cities,Native,TRUE
+Umbra limi,07010207,Rum,Native,TRUE
+Umbra limi,07020002,Pomme De Terre,Native,TRUE
+Umbra limi,07020004,Hawk-Yellow Medicine,Native,TRUE
+Umbra limi,07020005,Chippewa,Native,TRUE
+Umbra limi,07020007,Middle Minnesota,Native,TRUE
+Umbra limi,07020011,Le Sueur,Introduced,TRUE
+Umbra limi,07020012,Lower Minnesota,Native,TRUE
+Umbra limi,07030004,Snake,Native,TRUE
+Umbra limi,07040002,Cannon,Native,TRUE
+Umbra limi,07040004,Zumbro,Native,TRUE
+Umbra limi,07040008,Root,Native,TRUE
+Umbra limi,09020103,Otter Tail,Native,TRUE
+Umbra limi,09020106,Buffalo,Native,TRUE
+Umbra limi,09020108,Eastern Wild Rice,Native,TRUE
+Umbra limi,09020303,Red Lake,Native,TRUE
+Umbra limi,09020305,Clearwater,Native,TRUE
+Umbra limi,09020309,Snake,Introduced,TRUE
+Umbra limi,09020312,Two Rivers,Introduced,TRUE
+Umbra limi,09020104,Upper Red,Native,TRUE
+Umbra limi,09020301,Sandhill-Wilson,Native,TRUE
+Umbra limi,09020311,Middle Red,Introduced,TRUE
+Umbra limi,07020001,Upper Minnesota,Native,FALSE
+Umbra limi,07040001,Rush-Vermillion,Native,TRUE
+Umbra limi,07040003,Buffalo-Whitewater,Native,TRUE
+Umbra limi,07040006,La Crosse-Pine,Native,TRUE
+Umbra limi,04120104,Niagara,Native,TRUE
+Umbra limi,09020314,Roseau,Native,TRUE
+Umbra limi,09020302,Red Lakes,Native,TRUE
+Umbra limi,09020304,Thief,Native,TRUE
+Umbra limi,07010101,Mississippi Headwaters,Native,TRUE
+Umbra limi,09030006,Big Fork,Native,TRUE
+Umbra limi,09030007,Rapid,Native,TRUE
+Umbra limi,09030008,Lower Rainy,Native,TRUE
+Umbra limi,09030003,Rainy Lake,Native,TRUE
+Umbra limi,09030009,Lake of the Woods,Native,TRUE
+Umbra limi,04030107,Michigamme,Native,TRUE
+Umbra limi,04030110,Escanaba,Native,TRUE
+Umbra limi,04030111,Tacoosh-Whitefish,Native,TRUE
+Umbra limi,04030112,Fishdam-Sturgeon,Native,TRUE
+Umbra limi,04060102,Muskegon,Native,TRUE
+Umbra limi,04060103,Manistee,Native,TRUE
+Umbra limi,04060106,Manistique,Native,TRUE
+Umbra limi,04060107,Brevoort-Millecoquins,Native,TRUE
+Umbra limi,04080201,Tittabawassee,Native,TRUE
+Umbra limi,04080203,Shiawassee,Native,TRUE
+Umbra limi,04080204,Flint,Native,TRUE
+Umbra limi,04080205,Cass,Native,TRUE
+Umbra limi,04090003,Clinton,Native,TRUE
+Umbra limi,04030106,Brule,Native,TRUE
+Umbra limi,07010103,Prairie-Willow,Native,TRUE
+Umbra limi,07030003,Kettle,Native,TRUE
+Umbra limi,09030001,Rainy Headwaters,Native,TRUE
+Umbra limi,09030002,Vermilion,Native,TRUE
+Umbra limi,09030005,Little Fork,Native,TRUE
+Umbra limi,07030002,Namekagon,Native,TRUE
+Umbra limi,07050001,Upper Chippewa,Native,TRUE
+Umbra limi,07050002,Flambeau,Native,TRUE
+Umbra limi,07070001,Upper Wisconsin,Native,TRUE
+Umbra limi,07030001,Upper St. Croix,Native,TRUE
+Umbra limi,04070001,St. Marys,Native,TRUE
+Umbra limi,04070002,Carp-Pine,Native,TRUE
+Umbra limi,04070005,Black,Native,TRUE
+Umbra limi,04070006,Thunder Bay,Native,TRUE
+Umbra limi,04070007,Au Sable,Native,TRUE
+Umbra limi,04080101,Au Gres-Rifle,Native,TRUE
+Umbra limi,04080102,Kawkawlin-Pine,Native,TRUE
+Umbra limi,04080103,Pigeon-Wiscoggin,Native,TRUE
+Umbra limi,04080206,Saginaw,Native,TRUE
+Umbra limi,04020203,Waiska,Native,TRUE
+Umbra limi,04020202,Tahquamenon,Native,TRUE
+Umbra limi,04020101,Black-Presque Isle,Native,TRUE
+Umbra limi,04020102,Ontonagon,Native,TRUE
+Umbra limi,04020105,Dead-Kelsey,Native,TRUE
+Umbra limi,04020201,Betsy-Chocolay,Native,TRUE
+Umbra limi,04020104,Sturgeon,Native,TRUE
+Umbra limi,04020103,Keweenaw Peninsula,Native,TRUE
+Umbra limi,04010201,St. Louis,Native,TRUE
+Umbra limi,04010301,Beartrap-Nemadji,Native,TRUE
+Umbra limi,04010302,Bad-Montreal,Native,TRUE
+Umbra limi,04060105,Boardman-Charlevoix,Native,TRUE
+Umbra limi,04060200,Lake Michigan,Native,TRUE
+Umbra limi,04070003,Lone Lake-Ocqueoc,Native,TRUE
+Umbra limi,04070004,Cheboygan,Native,TRUE
+Umbra limi,04090002,Lake St. Clair,Native,TRUE
+Umbra limi,04010202,Cloquet,Native,TRUE
+Umbra limi,04080104,Birch-Willow,Native,TRUE
+Umbra limi,04080300,Lake Huron,Native,TRUE
+Umbra limi,04010101,Baptism-Brule,Native,TRUE
+Umbra limi,04010102,Beaver-Lester,Native,TRUE
+Umbra limi,04020300,Lake Superior,Native,FALSE
+Umbra limi,05060001,Upper Scioto,Native,TRUE

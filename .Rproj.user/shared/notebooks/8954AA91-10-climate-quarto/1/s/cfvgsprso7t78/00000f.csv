@@ -1,0 +1,8 @@
+"0","# Create first version of sculpin dataset with slimy sculpin"
+"0","sculpins_v1 <- fishdata |> "
+"0","  filter(CommonName == ""Slimy sculpin"")"
+"0",""
+"0","# Map slimy sculpin observations"
+"0","ggplot() +"
+"0","  geom_sf(data = states, fill = ""beige"") +"
+"0","  geom_sf(data = sculpins_v1, color = ""red"")"

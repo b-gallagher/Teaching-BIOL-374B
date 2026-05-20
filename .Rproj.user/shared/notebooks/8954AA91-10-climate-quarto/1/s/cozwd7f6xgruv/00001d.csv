@@ -1,0 +1,8 @@
+"0","# Create plot to verify relationship"
+"0","ggplot(data = sculpins_final, aes(y = log_Count, x = MaxTemp_ws)) +"
+"0","  # Use scatter plot for two numeric variables"
+"0","  geom_point(aes(color = log10_Width), size = 3, alpha = 0.5) +"
+"0","  # Add best-fit line"
+"0","  geom_smooth(method = lm, formula = 'y ~ x') +"
+"0","  # Use a viridis color scheme"
+"0","  scale_color_viridis_c()"

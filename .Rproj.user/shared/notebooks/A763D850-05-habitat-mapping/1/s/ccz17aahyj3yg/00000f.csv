@@ -1,0 +1,8 @@
+"0","#| echo: false"
+"0","#| out-width: ""100%"""
+"0","# Map StreamOrder using scale_color_viridis()"
+"0","ggplot() +"
+"0","  geom_sf(data = states, fill = ""white"") +"
+"0","  geom_sf(data = habdata, aes(color = StreamOrder)) +"
+"0","  scale_color_viridis_c() +"
+"0","  theme_bw()"

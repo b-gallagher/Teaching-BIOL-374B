@@ -1,0 +1,6 @@
+"0","# Import Data -----"
+"0","# Load dataset and call it fishdata"
+"0","fishdata <- read_rds(""fish-data.RDS"")"
+"0",""
+"0","# View dataset summary as a tibble"
+"0","fishdata"

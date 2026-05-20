@@ -1,0 +1,8 @@
+"0","# Summarize species richness in each sample"
+"0","fishdata |>"
+"0","  # Summarize data according to SampleID"
+"0","  group_by(SampleID) |>"
+"0","  # Calculate number of distinct species in each sample"
+"0","  summarize(Richness = n_distinct(Species)) |>"
+"0","  # Sort Richness in descending order from largest to smallest"
+"0","  arrange(desc(Richness))"

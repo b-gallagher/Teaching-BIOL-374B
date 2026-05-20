@@ -1,0 +1,3 @@
+"0","# Create new variable called Density"
+"0","fishdata |>"
+"0","  mutate(Density = Count/(LengthFished_m*Width_m))"

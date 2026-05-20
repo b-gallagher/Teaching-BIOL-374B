@@ -1,0 +1,124 @@
+---
+title: "Quarto Template - Final Project"
+author: "Brian Gallagher"
+format:
+  html:
+    embed-resources: true
+    page-layout: article
+editor: visual
+---
+
+## 1.) Load Libraries
+
+Load R libraries in this section, and re-use the text you wrote for Assignment #3.
+
+```{r}
+# Add R code below this comment
+```
+
+## 2.) Import Datasets
+
+Import datasets in this section, and re-use the text you wrote for Assignment #3.
+
+```{r}
+# Add R code below this comment
+```
+
+## 3.) Create Spatial Fish Dataset
+
+Create a new dataset that converts the fish dataset to an `sf` object. You can also re-use the text and code you wrote for Assignment #3.
+
+```{r}
+# Add R code below this comment
+```
+
+## 4.) Research Question
+
+[Our research question is:]{.underline}\
+***How is the abundance of longnose sucker (Catostomus catostomus) at different sites influenced by dam density?***
+
+[Optional:]{.underline}
+
+Add an image of longnose sucker here!
+
+## 5.) Explore Species Data
+
+Before we start our data analysis workflow, it will be helpful to get some basic information about our species of interest. Create a new R code chunk, then use `filter()` to create a new dataset from your spatial fish dataset that only contains observations for longnose sucker (*Catostomus catostomus*). Do **not** use any other functions or worry about `NA` or duplicate values at this point. Next, use `geom_sf()` to create a map displaying observations of longnose sucker on top of a basemap of US states and HUC2 boundaries. Lastly, create four histograms that visualize the variables *Width_m*, *Slope_pct*, *Diameter_mm*, and *WoodyCover* for longnose sucker. Use `scale_x_log10()` to visualize width, slope, and diameter.
+
+Run your code to complete all the steps above, which should generate five plots. Below the code chunk, write a summary of the spatial distribution and habitat preferences of longnose sucker based on your results. How would you compare these to the patterns we observed for cutthroat trout and goldeye in Assignments #1 and #2?
+
+```{r}
+# Add R code below this comment
+```
+
+**Answer any questions for Section #5 here.**
+
+## 6.) Explore Dam Data
+
+The last thing we need to do before jumping into our data analysis workflow is explore data for our key predictor variable, which will be used to quantify the effect of dams on longnose sucker. Data were obtained from the *StreamCatTools* R package and you can download the data file from Canvas (*dam-data.RDS*), then copy it into your “R_files” subfolder. Create a new code chunk and write some code to import the data file into R. The dataset has five columns: *`COMID`* (unique ID for each stream), *`DamDensity_ws`* (number of dams divided by watershed area), *`DamCount_ws`* (number of dams in the entire watershed), *`log_DamDensity`* (natural log-transformed *`DamDensity_ws`*), and *`log_DamCount`* (natural log-transformed *`DamCount_ws`*). Next, use `ggplot()` to create histograms of the four dam-related variables to visualize them **without** any transformations or re-scaling the x-axis. Lastly, use `left_join()` to add the dam data to your existing dataset for longnose sucker, using COMID as the shared variable in both datasets. (Click [here](https://dplyr.tidyverse.org/reference/mutate-joins.html#ref-examples) for join examples, or see Lecture #6).
+
+Run your code to complete all the steps above, which should generate four plots. The new dam dataset should also be visible in your environment in the top-right corner, and your longnose sucker dataset should now have four additional columns. Below your code chunk, choose one of the four dam metrics to use as your key predictor variable, and briefly justify your choice. All four variables are skewed, but you must pick one and stick with it!.
+
+```{r}
+# Add R code below this comment
+```
+
+**Answer any questions for Section #6 here.**
+
+## 7.) Create a Minimalist Dataset
+
+We are ready to start our data analysis workflow! Create a new code chunk, then use `select()` to create another version of your longnose sucker dataset with a smaller number of columns, since we already used `filter()` to reduce the number of rows in Section #5. When selecting your columns, you should mostly try to retain variables that you are interested in using as predictor variables in subsequent steps. Aside from the key predictor you chose above, you will need to choose **at least three** additional predictors that could plausibly influence fish abundance (e.g., sampling details, habitat data, native status, elevation, or stream order).
+
+Run your code, then add text below your code chunk that provides a brief justification for each variable you chose to keep in your minimalist dataset.
+
+```{r}
+# Add R code below this comment
+```
+
+**Answer any questions for Section #7 here.**
+
+## 8.) Visualize and Clean Dataset
+
+Create a new code chunk, then create a new version of your longnose sucker dataset that uses `drop_na()` and `slice_head()` to remove NAs and duplicate site observations. Next, use `glimpse()` to summarize your dataset and identify numeric variables based on their *\<type\>*, then use `ggplot()` to create histograms for each numeric variable (you do **not** have to visualize your dam variable from Section #6 again). If any of your variables are highly skewed, create the final version of your dataset by using `mutate()` to add new columns with natural log- or log~10~-transformed values of your skewed variables. Print a summary of your final dataset by calling its name.
+
+Run your code to complete all the steps above, which should generate multiple plots and two sets of text output. Below your code chunk, report the number of rows and columns in your final dataset.
+
+```{r}
+# Add R code below this comment
+```
+
+**Answer any questions for Section #8 here.**
+
+## 9.) Build A Model
+
+Now you’re ready to translate your research question and your final dataset into a statistical model! But before you come up with your model formula, you should make sure that the secondary predictors you are interested in (i.e., those unrelated to dams) are not strongly correlated with each other. Create a new code chunk, and use `ggplot()` to visualize relationships between predictors. Specifically, use `geom_point()` for two numeric variables and `geom_boxplot()` for one numeric and one categorical variable (see Lecture #6 for examples). If two variables appear to be strongly related, you should only choose one. Finally, use `lm()` to build a model with your final dataset and a model formula that contains your response variable, key predictor variable, and other predictors that are not strongly related.
+
+Run your code, then write a summary and justification of your model formula below your code chunk. Did you use transformed *`Count`* as your response variable? How do you think each predictor might influence fish abundance?
+
+```{r}
+# Add R code below this comment
+```
+
+**Answer any questions for Section #9 here.**
+
+## 10.) Answer Your Question
+
+Create a code chunk where you use `summary()` to print a summary of your model, and find the coefficient for your key predictor variable that will help you answer our research question. Next, verify the relationship from your model summary by using `ggplot()`. Specifically, use `geom_point()` and vary the color of your points so they correspond to one of your other predictor variables, and use `geom_smooth(method = lm)` to add a best-fit line.
+
+Run your code to complete the steps above, which should generate text output and one plot. Below the code chunk, report the estimate, standard error, and p-value for your key predictor variable. How would you describe the strength and direction of the effect overall?
+
+```{r}
+# Add R code below this comment
+```
+
+**Answer any questions for Section #10 here.**
+
+## 11.) AI Assistance
+
+Write some text in this section that says whether you used AI assistance in this assignment, which tools (if any) you used, and how they were useful. Remember that you will **not lose any points** for using AI assistance.
+
+**Answer Section #11 here.**
+
+## Last Step: Render!
+
+Once you have your sections written and verify that all your code is running, click the “Render” button with the blue arrow. This will open an HTML document in your web browser, displaying your headers, written text, R code, and R output in each section. Right click anywhere in the document and click “Save as…” and name the file *final_project_yourlastname* (see suggested file names above). E-mail this to me along with your Quarto markdown file.

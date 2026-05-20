@@ -1,0 +1,652 @@
+---
+title: "Lecture #5"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-15
+date-format: "DD MMMM, YYYY"
+format:
+  revealjs:
+    embed-resources: true
+    df-print: tibble
+    code-line-numbers: false
+    # This CSS block forces grey background and removes the scrollbar
+    include-in-header:
+      text: |
+        <style>
+        .reveal pre.sourceCode {
+          background-color: #f0f0f0 !important;
+          border: 1px solid #ccc !important;
+          overflow-x: auto !important;
+          width: 100% !important;
+          box-sizing: border-box;
+        }
+        </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete our first quiz. Raise your hand if you have any questions.
+
+![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}
+
+## Lecture Outline
+
+-   **Part 1 (fish):** Fish habitat
+    -   How do habitat characteristics influence fish ecology?
+-   **Part 2 (R):** More detailed mapping and data visualization examples using `sf` and `ggplot`
+    -   How can we visualize habitat data to capture multiple dimensions?
+
+## Dataset Questions
+
+-   We are working with a **massive dataset** in this class
+
+    -   \>55,000 observations of \>180 fish species from \>7,400 unique samples collected by EPA and USGS
+
+-   *What are some important aspects of fish habitat?*
+
+-   *Why are habitat data useful for monitoring fishes?*
+
+-   *What can we learn from mapping species-specific data?*
+
+    *(Part 2)*
+
+## Variables of Interest
+
+Every unique site in our dataset has **four** **habitat variables** (with lots of NAs), which are also influenced by **stream order and elevation**
+
+```{r}
+#| echo: false
+# Load tidyverse
+library(tidyverse)
+
+# Read in fish data and display habitat columns
+readRDS("fish-data.RDS") |>
+  arrange(Elevation_m) |>
+  select(SiteNumber, StreamOrder:WoodyCover) |>
+  slice_head(n = 1, by = SiteNumber)
+```
+
+# Part 1: Fish Habitat {.center align="center" style="text-align: center;"}
+
+## What is Habitat?
+
+-   For the purposes of our class, habitat is the **physical environment where fishes live**
+
+-   Can be studied for **communities with multiple species**
+
+    -   "Trout streams" have distinct habitat features
+
+-   More often, habitats are studied for **individual species**
+
+    -   This is what we'll prioritize!
+
+    -   Habitats occupied by species give you clues into their ecological niche ([see here](https://www.canr.msu.edu/resources/habitat-niche)), behavior, and even their evolutionary history
+
+## Example 1: Longnose Gar
+
+-   Live in warm, low-elevation rivers, backwaters and swamps, where they have persisted for hundreds of millions of years
+
+[![Sources: Gemini, FishBase](images/05-GeminiGarHab.png){width="627"}](https://www.fishbase.se/summary/Lepisosteus-osseus)
+
+## Example 2: Bull Trout
+
+-   Live in cold, high-elevation lakes and rivers, where they first evolved during the Ice Age \~1 million years ago
+
+[![Source: Gemini, FishBase](images/05-GeminiTroutHab.png){width="627"}](https://fishbase.se/summary/2690)
+
+## Why Measure Habitat?
+
+-   US agencies devote a lot of resources to **precisely measuring habitat** in rivers and streams
+
+    -   Provides a more complete picture of *what species need*, which allows for *more targeted conservation*
+
+    -   Real world example: [Essential Fish Habitat](https://www.fisheries.noaa.gov/insight/understanding-essential-fish-habitat) for harvested species
+
+-   We will focus on four key habitat variables in this class: stream **width**, **slope**, **sediment diameter**, and **riparian woody cover**
+
+## Habitat Variables: Width
+
+-   [Name:]{.underline} `Width_m`, [Units:]{.underline} meters
+
+-   Measure of **stream size**, based on wetted width from bank-to-bank
+
+[![Source: Doyle et al. 2023](images/05-ChannelMeasures.jpg){width="800"}](https://onlinelibrary.wiley.com/doi/epdf/10.1111/1752-1688.13116)
+
+## Habitat Variables: Slope
+
+-   [Name:]{.underline} `Slope_pct`, [Units:]{.underline} % (meter/meter)
+
+-   Measure of how steeply a stream **drops in elevation** per unit distance downstream
+
+[![Source: Geography 101](images/05-Slope.png)](https://laulima.hawaii.edu/access/content/group/dbd544e4-dcdd-4631-b8ad-3304985e1be2/book/chapter11/erode.htm)
+
+## Habitat Variables: Sediment Diameter
+
+-   [Name:]{.underline} `Diameter_mm`, [Units:]{.underline} milimeters
+
+-   Measure of **average** **sediment size** on the stream bottom
+
+[![Source: Wikipedia](images/05-GrainSize.png){width="550"}](https://en.wikipedia.org/wiki/Grain_size)
+
+## Habitat Variables: Woody Cover
+
+-   [Name:]{.underline} `WoodyCover`, [Units:]{.underline} unitless index
+
+-   Measure of how much area along the stream bank is covered by **trees, woody shrubs, and debris**
+
+[![Source: CID Bio-Science](images/05-Riparian.png){width="579"}](https://cid-inc.com/blog/the-importance-of-riparian-canopy-cover-for-water-quality-and-wildlife/)
+
+## Controls on Habitat: Stream Order
+
+::::: columns
+::: {.column width="60%"}
+-   **Stream order** has a strong impact on habitat
+
+-   Measured in stream segments using **Strahler numbers**
+
+    -   Start with 1st order headwaters (*n = 1*)
+
+    -   When two segments with order *n* meet, downstream segments have order *n + 1*
+:::
+
+::: {.column width="40%"}
+[![Source: Wikipedia](images/05-Strahler.png){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" width="346"}](https://en.wikipedia.org/wiki/Strahler_number)
+:::
+:::::
+
+## Effects of Stream Order {.smaller}
+
+-   Streams get **wider** and **flatter** as stream order increases!
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Turn off scientific notation
+options(scipen = 999)
+
+# Lengthen habitat data, and make faceted plot against stream order
+readRDS("fish-data.RDS") |>
+  select(SiteNumber, StreamOrder:WoodyCover) |>
+  slice_head(n = 1, by = SiteNumber) |>
+  pivot_longer(cols = Width_m:WoodyCover) |>
+  drop_na() |>
+  ggplot(aes(x = StreamOrder, y = value)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(method = lm, se = TRUE) +
+  scale_x_continuous(breaks = seq(1, 10, by = 1)) +
+  scale_y_log10() +
+  annotation_logticks(sides = "l") +
+  labs(y = "Habitat Variable (log-10 scale)", x = "Strahler Stream Order") +
+  theme_bw() +
+  facet_wrap(~name, scales = "free")
+```
+
+## Controls on Habitat: Elevation
+
+::::: columns
+::: {.column width="50%"}
+-   **Elevation** also has strong impacts on habitat
+
+    -   Related to stream order: usually highest in 1st-order headwaters
+
+-   Mountains influence size and steepness of stream segments, which in turn influence sediments
+:::
+
+::: {.column width="50%"}
+[![Source: Open Education Alberta](images/05-Elevation.png){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" width="545"}](https://pressbooks.openeducationalberta.ca/planetearth/chapter/surface-water-lakes-and-rivers/)
+:::
+:::::
+
+## Effects of Elevation {.smaller}
+
+-   Streams get **narrower,** **steeper**, and have **larger sediments** as elevation increases!
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Lengthen habitat data, and make faceted plot against elevation
+readRDS("fish-data.RDS") |>
+  select(SiteNumber, StreamOrder:WoodyCover) |>
+  slice_head(n = 1, by = SiteNumber) |>
+  pivot_longer(cols = Width_m:WoodyCover) |>
+  drop_na() |>
+  ggplot(aes(x = Elevation_m, y = value)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(method = lm, se = TRUE) +
+  scale_y_log10() +
+  annotation_logticks(sides = "l") +
+  labs(y = "Habitat Variable (log-10 scale)", x = "Elevation (m)") +
+  theme_bw() +
+  facet_wrap(~name, scales = "free")
+```
+
+## Habitat Alteration
+
+-   Most streams in the US have been **altered by humans**
+
+-   Example: Index of Watershed Integrity (IWI)
+
+[![Johnson et al. 2019](images/05-IWI-01.png){width="740"}](https://www.sciencedirect.com/science/article/abs/pii/S0048969718339913)
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+# Part 2: Mapping Habitat Data in R {.center align="center" style="text-align: center;"}
+
+## Objectives
+
+-   As always, we will **build on our workflow** using the same fish dataset
+-   We will continue building spatial datasets and creating maps using *`tidyverse`* and *`sf`* packages
+    -   Will explore **a lot more color variations today**
+    -   As always, syntax is important!
+-   We will **annotate every line** of code!
+
+## R Setup and Data Import
+
+Again, we start with:
+
+-   Descriptive `#>multi-line comments` at the top
+
+-   Use `library()` to call our R packages
+
+-   Import datasets from Canvas
+
+-   Separate different parts of our workflow with
+
+    `# Section headers -----`
+
+-   **Same as last lecture**, but adding a Settings section
+
+## R Setup and Data Import
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 15, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-05.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse package for data wrangling and visualization
+library(tidyverse)
+
+# Load sf package for spatial analysis
+library(sf)
+
+
+# Import Data -----
+# Load sf object for US states from Canvas
+states <- read_rds("sf-states.RDS") |>
+  # Convert to US National Atlas Equal Area projection
+  st_transform(crs = 9311)
+
+# Load sf object for HUC2 boundaries from Canvas
+huc2 <- read_rds("sf-huc2.RDS") |>
+  # Convert to US National Atlas Equal Area projection
+  st_transform(crs = 9311)
+
+# Load fish dataset from Canvas and convert it to an sf object
+fishdata <- read_rds("fish-data.RDS") |>
+  # First, convert lat/lon to CRS 4326 in units of degrees
+  st_as_sf(coords = c("Longitude_dd", "Latitude_dd"), 
+           crs = 4326, remove = FALSE) |>
+  # Second, convert to CRS 9311 in units of meters
+  st_transform(crs = 9311)
+
+
+# Settings -----
+# Turn off scientific notation
+options(scipen = 999)
+```
+
+## Subsetted Habitat Dataset
+
+-   Habitat variables are structured by site (`SiteNumber`)
+-   Our fish dataset often has many observations at each site, which creates **duplicate values**
+    -   Some sites have multiple samples
+    -   Most samples have multiple species
+-   Let's remove these to create a **smaller dataset**
+
+```{r}
+# Create habitat dataset with one observation per site
+habdata <- fishdata |>
+  # Use slice_head() to retain first observation at each site
+  slice_head(n = 1, by = SiteNumber) |>
+  # Remove fish taxonomic info since we are not using it
+  select(-c(CommonName:Type))
+```
+
+## Mapping Controls {.smaller}
+
+-   Let's map `StreamOrder` and `Elevation_m` using two new color schemes (with NAs)
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Map StreamOrder using scale_color_viridis()
+ggplot() +
+  # Map states first
+  geom_sf(data = states, fill = "white") +
+  # Map habitat data on top and color by StreamOrder
+  geom_sf(data = habdata, aes(color = StreamOrder)) +
+  # Change color scale to viridis
+  scale_color_viridis_c() +
+  # Adjust theme
+  theme_bw()
+
+# Map Elevation_m using scale_color_gradient2()
+ggplot() +
+  # Map states first
+  geom_sf(data = states, fill = "white") +
+  # Map habitat data on top, coloring by StreamOrder
+  geom_sf(data = habdata, aes(color = Elevation_m)) +
+  # Use manual scale with three colors
+  scale_color_gradient2(
+    low = "darkgreen", 
+    mid = "gold", 
+    high = "grey90", 
+    midpoint = 1500
+  ) +
+  # Adjust theme
+  theme_bw()
+```
+
+## Stream Order Map
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Map StreamOrder using scale_color_viridis()
+ggplot() +
+  geom_sf(data = states, fill = "white") +
+  geom_sf(data = habdata, aes(color = StreamOrder)) +
+  scale_color_viridis_c() +
+  theme_bw()
+```
+
+## Elevation Map
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Map Elevation_m using scale_color_gradient2()
+ggplot() +
+  geom_sf(data = states, fill = "white") +
+  geom_sf(data = habdata, aes(color = Elevation_m)) +
+  scale_color_gradient2(
+    low = "darkgreen", 
+    mid = "gold", 
+    high = "grey90", 
+    midpoint = 1500
+  ) +
+  theme_bw()
+```
+
+## Color Scheme Details
+
+-   `scale_color_viridis_*()` provides **ready-made** scales
+
+    -   Many colorblind-friendly schemes (`option = ""`)
+
+    -   [Beware:]{.underline} must specify whether scale is continuous (`_viridis_c()`) or discrete (`_viridis_d()`)
+
+-   `scale_color_gradient2()` creates a **custom scale** from three colors and a midpoint
+
+    -   TONS of individual colors ([link](https://derekogle.com/NCGraphing/resources/colors))
+
+    -   [Beware:]{.underline} try to maintain high contrast and match your data (e.g., more green = more trees)
+
+## Mapping Habitat Variables {.smaller}
+
+-   Let's explore these color options while visualizing our four habitat variables
+-   Can also remove NAs and use `arrange()` before mapping
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Map Width_m with a log10 scale
+ggplot() +
+  # Map states first
+  geom_sf(data = states, fill = "white") +
+  # Map habitat data on top, arrange and color by width
+  geom_sf(data = habdata |>
+            filter(!is.na(Width_m)) |>
+            arrange(Width_m), aes(color = Width_m)) +
+  # Change color scale to viridis mako with log10 axis
+  scale_color_viridis_c(option = "mako", trans = "log10", direction = -1) +
+  # Adjust theme
+  theme_bw()
+
+# Map Slope_pct with a log10 scale
+ggplot() +
+  # Map states first
+  geom_sf(data = states, fill = "white") +
+  # Map habitat data on top, arrange and color by slope
+  geom_sf(data = habdata |>
+            filter(!is.na(Slope_pct)) |>
+            arrange(desc(Slope_pct)), aes(color = Slope_pct)) +
+  # Change color scale to viridis with log10 axis
+  scale_color_viridis_c(option = "viridis", trans = "log10") +
+  # Adjust theme
+  theme_bw()
+
+# Map Diameter_mm with a log10 scale
+ggplot() +
+  # Map states first
+  geom_sf(data = states, fill = "white") +
+  # Map habitat data on top, arrange and color by diameter
+  geom_sf(data = habdata |>
+            filter(!is.na(Diameter_mm)) |>
+            arrange(Diameter_mm), aes(color = Diameter_mm)) +
+  # Change color scale to viridis turbo with log10 axis
+  scale_color_viridis_c(option = "turbo", trans = "log10") +
+  # Adjust theme
+  theme_bw()
+
+# Map WoodyCover
+ggplot() +
+  # Map states first
+  geom_sf(data = states, fill = "grey80") +
+  # Map habitat data on top, arrange and color by woody cover
+  geom_sf(data = habdata |>
+            filter(!is.na(WoodyCover)) |>
+            arrange(WoodyCover), aes(color = WoodyCover)) +
+  # Use manual scale with three colors
+  scale_color_gradient2(
+    low = "beige", 
+    mid = "green3", 
+    high = "darkgreen", 
+    midpoint = 1.3
+  ) +
+  # Adjust theme
+  theme_bw()
+```
+
+## Stream Width Map
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Map Width_m
+ggplot() +
+  geom_sf(data = states, fill = "white") +
+  geom_sf(data = habdata |>
+            filter(!is.na(Width_m)) |>
+            arrange(Width_m), aes(color = Width_m)) +
+  scale_color_viridis_c(option = "mako", trans = "log10", direction = -1) +
+  theme_bw()
+```
+
+## Slope Map
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Map Slope_pct
+ggplot() +
+  geom_sf(data = states, fill = "white") +
+  geom_sf(data = habdata |>
+            filter(!is.na(Slope_pct)) |>
+            arrange(desc(Slope_pct)), aes(color = Slope_pct)) +
+  scale_color_viridis_c(option = "viridis", trans = "log10") +
+  theme_bw()
+```
+
+## Sediment Diameter Map
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Map Diameter_mm
+ggplot() +
+  geom_sf(data = states, fill = "white") +
+  geom_sf(data = habdata |>
+            filter(!is.na(Diameter_mm)) |>
+            arrange(Diameter_mm), aes(color = Diameter_mm)) +
+  scale_color_viridis_c(option = "turbo", trans = "log10") +
+  theme_bw()
+```
+
+## Woody Cover Map
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Map WoodyCover
+ggplot() +
+  geom_sf(data = states, fill = "grey80") +
+  geom_sf(data = habdata |>
+            filter(!is.na(WoodyCover)) |>
+            arrange(WoodyCover), aes(color = WoodyCover)) +
+  scale_color_gradient2(
+    low = "beige", 
+    mid = "green3", 
+    high = "darkgreen", 
+    midpoint = 1.3
+  ) +
+  theme_bw()
+```
+
+## Species-Specific Habitat
+
+-   Let's use `geom_histogram()` and `geom_density()` to look at habitat for channel catfish (*Ictalurus punctatus*)
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Create dataset for channel catfish
+cats <- fishdata |>
+  # Filter by species
+  filter(Species == "Ictalurus punctatus") |>
+  # Use slice_head() to retain first observation at each site
+  slice_head(n = 1, by = SiteNumber)
+
+# Plot histogram and density of Slope_pct for channel catfish
+ggplot(data = cats, aes(x = Slope_pct)) +
+  # Plot histogram with proportional density instead of counts
+  geom_histogram(aes(y = after_stat(density))) +
+  # Plot density over histogram, to show they are similar
+  geom_density(aes(x = Slope_pct), alpha = 0.5, fill = "grey40") +
+  # Log-transform x-axis
+  scale_x_log10()
+```
+
+## Species-Specific Habitat
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Create dataset for channel catfish
+cats <- fishdata |>
+  filter(Species == "Ictalurus punctatus") |>
+  slice_head(n = 1, by = SiteNumber)
+
+# Plot histogram of Slope_pct for channel catfish
+ggplot(data = cats, aes(x = Slope_pct)) +
+  geom_histogram(aes(y = after_stat(density))) +
+  geom_density(aes(x = Slope_pct), alpha = 0.5, fill = "grey40") +
+  scale_x_log10()
+```
+
+## Comparing to Available Habitat
+
+-   `geom_density()` provides a good way to **compare** **two or more histograms**
+
+-   In this case, we can compare habitats from our channel catfish dataset (`cats`) to all available habitats in our national dataset (`habdat`)
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Make density plot comparing slopes in cats vs habdata
+ggplot() +
+  # Plot all available slope data from habdat
+  geom_density(data = habdata, aes(x = Slope_pct), fill = "grey40") +
+  # Overlay slope data for catfish dataset
+  geom_density(data = cats, aes(x = Slope_pct),
+               fill = "orange", alpha = 0.5) +
+  # Log10-transform x axis
+  scale_x_log10()
+```
+
+## Comparing to Available Habitat
+
+-   Suggests channel catfish **prefer flat streams** and avoid steep ones! Supports the idea of habitat selection
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Make density plot comparing cats to habdata
+ggplot() +
+  geom_density(data = habdata, aes(x = Slope_pct), fill = "grey40") +
+  geom_density(data = cats, aes(x = Slope_pct),
+               fill = "orange", alpha = 0.5) +
+  scale_x_log10()
+```
+
+## Resources
+
+-   We learned about two main **color schemes** in `ggplot()`
+
+    -   `scale_color_virids_*()` provides good read-made pallettes ([link](https://ggplot2.tidyverse.org/reference/scale_viridis.html))
+
+    -   `scale_color_gradient2()` lets you customize ([link](https://ggplot2.tidyverse.org/reference/scale_gradient.html))
+
+    -   Other scales available if you are interested!
+
+-   Also learned to **compare histograms**
+
+    -   `geom_density()` is the best option ([link](https://ggplot2.tidyverse.org/reference/geom_density.html))
+
+-   Helpful examples can be found online ([link](https://r-graph-gallery.com/ggplot2-color.html))
+
+## Summary
+
+-   **Maps** and **density** **histograms** are powerful ways to visualize habitat data
+
+    -   `geom_sf()` for maps (with tons of color options)
+
+    -   `geom_density()` for comparing two or more histograms
+
+-   Habitat data provides a lot of valuable information about *where* *fishes live and why*
+
+    -   This is why agencies work hard to collect it!
+
+    -   Will eventually inform analysis, which we start **next week**!
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## [Next lecture topics:]{.underline} Research questions in fish ecology and statistical analysis in Quarto {.center align="center" style="text-align: center;"}

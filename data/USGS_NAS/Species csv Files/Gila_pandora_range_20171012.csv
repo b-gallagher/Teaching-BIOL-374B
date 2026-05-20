@@ -1,0 +1,29 @@
+SPECIES_NAME,HUC8,NAME,ORIGIN,POINTDATA
+Gila pandora,11080004,Mora,Introduced,TRUE
+Gila pandora,13020101,Upper Rio Grande,Native,TRUE
+Gila pandora,13020102,Rio Chama,Native,TRUE
+Gila pandora,13020201,Rio Grande-Santa Fe,Native,TRUE
+Gila pandora,13020202,Jemez,Native,TRUE
+Gila pandora,13020203,Rio Grande-Albuquerque,Native,FALSE
+Gila pandora,13020204,Rio Puerco,Native,FALSE
+Gila pandora,13020207,Rio San Jose,Native,TRUE
+Gila pandora,13020211,Elephant Butte Reservoir,Native,TRUE
+Gila pandora,13030101,Caballo,Native,TRUE
+Gila pandora,13060001,Pecos Headwaters,Native,TRUE
+Gila pandora,13060002,Pintada Arroyo,Native,FALSE
+Gila pandora,13060003,Upper Pecos,Native,FALSE
+Gila pandora,13060005,Arroyo Del Macho,Native,FALSE
+Gila pandora,13060007,Upper Pecos-Long Arroyo,Native,FALSE
+Gila pandora,13060008,Rio Hondo,Native,TRUE
+Gila pandora,13060010,Rio Penasco,Native,TRUE
+Gila pandora,13060011,Upper Pecos-Black,Native,FALSE
+Gila pandora,13010005,Conejos,Native,TRUE
+Gila pandora,13030102,El Paso-Las Cruces,Native,FALSE
+Gila pandora,13070003,Toyah,Native,TRUE
+Gila pandora,13070005,Barrilla Draw,Native,FALSE
+Gila pandora,13070001,Lower Pecos-Red Bluff Reservoir,Native,FALSE
+Gila pandora,13010001,Rio Grande Headwaters,Native,FALSE
+Gila pandora,13010002,Alamosa-Trinchera,Native,TRUE
+Gila pandora,13010003,San Luis,Native,FALSE
+Gila pandora,13010004,Saguache,Native,TRUE
+Gila pandora,14020003,Tomichi,Native,FALSE

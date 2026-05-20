@@ -1,0 +1,465 @@
+---
+title: "Lecture #4"
+subtitle: "BIOL-374-B: Fish Ecology and Data Analysis"
+author: "[Brian Gallagher](mailto:gallagherb@whitman.edu)"
+date: 2026-04-13
+date-format: "DD MMMM, YYYY"
+format:
+  revealjs:
+    embed-resources: true
+    df-print: tibble
+    code-line-numbers: false
+    # This CSS block forces grey background and removes the scrollbar
+    include-in-header:
+      text: |
+        <style>
+        .reveal pre.sourceCode {
+          background-color: #f0f0f0 !important;
+          border: 1px solid #ccc !important;
+          overflow-x: auto !important;
+          width: 100% !important;
+          box-sizing: border-box;
+        }
+        </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: "#>"
+    collapse: true
+editor: visual
+---
+
+## Quiz
+
+Welcome to class! You have **10 minutes** to complete our first quiz. Raise your hand if you have any questions.
+
+![Source: Weeronline via Giphy](images/00-QuizTime.gif){fig-align="center" width="400"}
+
+## Lecture Outline
+
+-   **Part 1 (fish):** Watershed hydrology
+    -   How does the structure of watersheds influence fish ecology?
+-   **Part 2 (R):** Working with spatial data using `sf`
+    -   How can we incorporate spatial information into data analysis?
+
+## Dataset Questions
+
+-   We are working with a **massive dataset** in this class
+    -   \>55,000 observations of \>180 fish species from \>7,400 unique samples collected by EPA and USGS
+-   *What are watersheds and how are they grouped together?*
+-   *Why is spatial information important for monitoring fishes?*
+-   *What can we learn from mapping species-specific data?*
+
+## Variables of Interest
+
+Every unique site in our dataset has **latitude/longitude coordinates** and other **spatial information**
+
+```{r}
+#| echo: false
+# Load tidyverse
+library(tidyverse)
+
+# Read in fish data and display spatial columns
+readRDS("fish-data.RDS") |>
+  select(SiteNumber, Latitude_dd:COMID) |>
+  slice_head(n = 1, by = SiteNumber)
+```
+
+## New Datasets
+
+We have two new datasets on Canvas that span the continental US, which show state boundaries...
+
+```{r}
+#| echo: false
+# Read in state boundaries and display in ggplot
+ggplot() +
+  geom_sf(data = readRDS("sf-states.RDS"), fill = "beige") +
+  theme_bw()
+```
+
+## New Datasets
+
+... and 2-digit hydrologic unit (HUC2) boundaries
+
+```{r}
+#| echo: false
+# Read in HUC2 boundaries and display in ggplot
+ggplot() +
+  geom_sf(data = readRDS("sf-huc2.RDS"), aes(fill = name)) +
+  labs(fill = "USGS HUC2") +
+  theme_bw()
+```
+
+# Part 1: Watershed Hydrology {.center align="center" style="text-align: center;"}
+
+## What is a Watershed?
+
+-   Area where all surface water flows towards a single **outlet**
+
+-   Also called a **river basin**
+
+![Source: Gemini](images/04-Diagram-01.png)
+
+## US Watershed Map
+
+[![Source: Cascadia Underground](images/04-ShedMap-Cascadia.jpg){width="756"}](https://cascadiaunderground.org/watershed-map-united-states-cascadia-szucs-robert/)
+
+## US Watersheds
+
+-   Dominated by the **Mississippi Basin**
+
+    -   Drains \~41% of the lower 48 US states
+
+    -   Among the largest river basins on Earth
+
+-   Other large basins include the **Colorado**, **Columbia**, and **Great Lakes**
+
+    -   Extend into Canada or Mexico
+
+-   Basins are generally smaller and more fragmented near **coasts** and **deserts**
+
+## Defining Watersheds
+
+::::: columns
+::: {.column width="60%"}
+-   Based on a surprisingly simple principle: **water flows downhill!**
+
+-   If you have a **detailed elevation map** and **outlet locations**, you can identify watersheds and infer flow direction
+
+-   Neighboring watersheds are separated by **drainage divides**
+:::
+
+::: {.column width="40%"}
+[![Source: Ed in Space](images/04-ShedDelinExample.png){alt="Source: [Jenkins et al. 2015](https://www.pnas.org/doi/10.1073/pnas.1418034112)" width="400"}](https://medium.com/@edinspace/delineating-and-mapping-watersheds-in-arcgis-pro-f989f15f4a4c)
+:::
+:::::
+
+## Fish Population Genetics
+
+::::: columns
+::: {.column width="60%"}
+-   Watersheds have a strong influence on **genetic structure** in freshwater fishes
+
+-   Different watersheds \~ different genetics
+
+-   Can happen at very small spatial scales (\<5km)
+
+-   Much more to learn!
+
+    -   Some species may have 1,000+ distinct populations
+:::
+
+::: {.column width="40%"}
+[![Source: Michaelides et al. 2025](images/04-SozosBT-01.png){width="450"}](https://onlinelibrary.wiley.com/doi/full/10.1111/fwb.70033)
+:::
+:::::
+
+## Connectivity and Dispersal
+
+::::: columns
+::: {.column width="70%"}
+-   Watershed characteristics influence **connectivity** of river networks
+
+    -   *How easy is it to get from Point A to Point B?*
+
+-   Connectivity limits **where fish can move**
+
+    -   Cannot cross drainage divides
+
+    -   Water flows downhill, so usually easier to move downstream
+:::
+
+::: {.column width="30%"}
+[![Source: Carrara et al. 2012](images/04-ConnectivityExample.png){width="350"}](https://www.pnas.org/doi/10.1073/pnas.1119651109)
+:::
+:::::
+
+## Species Ranges
+
+::::: columns
+::: {.column width="50%"}
+-   By limiting dispersal, watersheds strongly influence **species ranges**
+
+-   Example: smallmouth bass (*Micropterus dolomieu*)
+
+    -   Native to Mississippi Basin and Great Lakes (orange)
+
+    -   **Widely introduced** elsewhere (brown)
+:::
+
+::: {.column width="50%"}
+[![Source: USGS NAS](images/04-RangeMap.png){alt="Source: Michaelides et al. 2025" width="500"}](https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=396)
+:::
+:::::
+
+## Effects of Introduced Species
+
+-   Species are often introduced to new watersheds to **promote popular fisheries**, BUT:
+
+    -   They can eat and/or compete with native species
+
+    -   Smallmouth bass are a cautionary tale!
+
+![Source: US Fish and Wildlife](images/04-Smallmouth.png){width="500"}
+
+## Effects of Dams
+
+::::: columns
+::: {.column width="50%"}
+-   Dams act as **barriers to dispersal** in fishes
+
+    -   Can't get around (most) dams
+
+-   Effectively turns watersheds into **smaller fragments**
+
+    -   Some fish may have access to less habitat than they would naturally
+:::
+
+::: {.column width="50%"}
+[![Source: Cooper et al. 2017](images/04-BasinsDams.png){alt="Source: Michaelides et al. 2025" width="375"}](https://www.sciencedirect.com/science/article/abs/pii/S004896971730308X)
+:::
+:::::
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+# Part 2: Spatial Data in R {.center align="center" style="text-align: center;"}
+
+## Objectives
+
+-   As always, we will **build on our workflow** using the same fish dataset
+-   We will explore basic spatial analysis and visualization functions using the *`sf`* package
+    -   Already compatible with *`tidyverse`*
+    -   As always, syntax is important!
+-   Analogous to **GIS** and similar spatial analysis software
+-   We will **annotate every line** of code!
+
+## R Setup and Data Import
+
+Again, we start with:
+
+-   Descriptive `#>multi-line comments` at the top
+
+-   Use `library()` to call our R packages
+
+-   Import datasets from Canvas
+
+-   Separate different parts of our workflow with
+
+    `# Section headers -----`
+
+-   Adding `sf` package and two new spatial datasets this time!
+
+## R Setup and Data Import
+
+```{r}
+#| warning: false
+#| message: false
+#> Name: Brian Gallagher
+#> Date: April 13, 2026
+#> Folder: C:\Users\gallagherb\Desktop\Teaching\BIOL_374B\lectures
+#> Project: BIOL_374B.prj
+#> Script: lecture-04.R
+#> AI Tools: None
+
+#> The purpose of this script is to...
+
+
+# Libraries -----
+# Load tidyverse data wrangling and visualization
+library(tidyverse)
+
+# Load sf package for spatial analysis
+library(sf)
+
+
+# Import Data -----
+# Load fish dataset
+fishdata <- read_rds("fish-data.RDS")
+
+# Load sf object for US states from Canvas
+states <- read_rds("sf-states.RDS") |>
+  # Convert to US National Atlas Equal Area projection
+  st_transform(crs = 9311)
+
+# Load sf object for HUC2 boundaries from Canvas
+huc2 <- read_rds("sf-huc2.RDS") |>
+  # Convert to US National Atlas Equal Area projection
+  st_transform(crs = 9311)
+```
+
+## New HUC2 Dataset
+
+-   `sf` object with **spatial attributes** (geometry, CRS, etc.)
+
+```{r}
+# View New Datasets ------
+# Print summary of HUC2 sf object
+print(huc2, n = 0)
+
+# Print all columns (fields) of huc2
+huc2
+```
+
+## HUC2 Map with `geom_sf()`
+
+```{r}
+# Visualize New Dataset -----
+# Display HUC2 boundaries in ggplot
+ggplot() +
+  # Use geom_sf() to plot spatial object, with simpler labels and theme
+  geom_sf(data = huc2, aes(fill = name)) +
+  labs(fill = "USGS HUC2") +
+  theme_bw()
+```
+
+## What the HUC?
+
+-   Hydrologic Unit Codes (HUCs) were created by USGS to manage regional water resources
+
+-   **Not the same** as actual watersheds!
+
+    -   Often combine multiple watersheds (e.g., New England), or break up a large watershed into multiple HUCs (e.g., Lower Mississippi)
+
+-   **Four hierarchical levels** in our dataset ([example here](https://nas.er.usgs.gov/hucs.aspx))
+
+    -   HUC8s are nested within HUC6s, which are nested within HUC4s, which are nested within HUC2s
+
+## 
+
+![](images/04-HUC2_map.png)
+
+## 
+
+![](images/04-HUC4_map.png)
+
+## 
+
+![](images/04-HUC6_map.png)
+
+## 
+
+![](images/04-HUC8_map.png)
+
+## Hierarchical HUC Names
+
+-   The nested nature of HUCs at different spatial scales is reflected in their **numeric codes**
+
+    -   HUC8 contains HUC6, which contains HUC4, which contains HUC2
+
+    -   HUC8 codes can be used to infer all lower-level HUCs!
+
+```{r}
+#| echo: false
+# Read in fish data and select HUC columns
+fishdata |>
+  select(SiteNumber, HUC2:HUC8) |>
+  slice_head(n = 1, by = SiteNumber) |>
+  head()
+```
+
+## Adding Fish Data
+
+-   Our fish dataset is NOT an `sf` object, so we can't map it over our spatial datasets
+
+-   We can use coordinates (*`Latitude_dd`*, *`Longitude_dd`*) to convert it!
+
+-   Dataset is **too large**, so first we will use `filter()` to subset rows with smallmouth bass
+
+```{r}
+# Create smallmouth bass dataset using filter()
+smallmouth <- fishdata |>
+  filter(Species == "Micropterus dolomieu")
+
+# Print dimensions of smallmouth dataset (# rows, # columns)
+dim(smallmouth)
+```
+
+## Converting to `sf`
+
+-   First, convert latitude and longitude to a **Coordinate Reference System** (CRS) using a 4-digit code
+
+    -   4326 used in Google Maps and most GPS apps ([link](https://epsg.io/4326))
+
+-   Next, convert it to a CRS that **matches other datasets**
+
+    -   Everything in an analysis should have **same CRS**!
+
+    -   9311 used for National Atlas projection ([link](https://epsg.io/9311))
+
+```{r}
+# Convert smallmouth into an sf object
+smallmouth <- smallmouth |>
+  # First, convert lat/lon to CRS 4326 in units of degrees
+  st_as_sf(coords = c("Longitude_dd", "Latitude_dd"), 
+           crs = 4326, remove = FALSE) |>
+  # Second, convert to CRS 9311 in units of meters
+  st_transform(crs = 9311)
+```
+
+## Layering Spatial Datasets in `ggplot()`
+
+-   Can now show all datasets in a single plot
+
+-   Think carefully about how **layers are ordered**
+
+    -   Adjusting `alpha`, `linetype`, and `color`/`fill` helps with visuals
+
+```{r}
+#| eval: false
+#| fig-show: hide
+# Create ggplot with sf objects in three layers
+ggplot() +
+  # Place HUC2 boundaries at the bottom
+  geom_sf(data = huc2, fill = "white", linetype = "dashed") +
+  # Add state boundaries next and make them transparent
+  geom_sf(data = states, fill = "khaki", color = "grey", alpha = 0.5) +
+  # Overlay smallmouth observations last, coloring by Status
+  geom_sf(data = smallmouth, aes(color = Status)) +
+  # Add simple black and white theme
+  theme_bw()
+```
+
+## Layering Spatial Datasets in `ggplot()`
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+# Create ggplot with sf objects as layers
+ggplot() +
+  geom_sf(data = huc2, fill = "white", linetype = "dashed") +
+  geom_sf(data = states, fill = "khaki", color = "grey", alpha = 0.5) +
+  geom_sf(data = smallmouth, aes(color = Status)) +
+  theme_bw()
+```
+
+## Resources
+
+-   As with most things, we will **try to stick to easier applications** of `sf` in this class
+
+    -   Mostly to visualize spatial data in a map
+    -   Be careful to do things in the correct order
+
+-   As with data visualization, **you should develop your own style when making maps**. Try to adjust [color/fill](https://derekogle.com/NCGraphing/resources/colors), [alpha](https://ggplot2.tidyverse.org/reference/aes_colour_fill_alpha.html), [linetype](https://ggplot2.tidyverse.org/reference/aes_linetype_size_shape.html), and more to suit your preferences!
+
+-   Useful descriptions can be found in the sf cheat sheet ([link](https://github.com/rstudio/cheatsheets/blob/main/sf.pdf))
+
+## Summary
+
+-   `sf` package lets you work with **spatial data** in R
+
+    -   Compatible with `tidyverse` functions for data wrangling and visualization
+
+    -   Can do *most* of what GIS can do, and for free!
+
+-   Any dataset with latitude and longitude coordinates can be **converted** to an `sf` object
+
+    -   Use `st_as_sf()` and `st_transform()` to set an appropriate CRS
+
+-   All of this will be useful for **Assignment #2**!
+
+# Questions? {.center align="center" style="text-align: center;"}
+
+## [Next lecture topics:]{.underline} Fish habitat and mapping habitat data in R {.center align="center" style="text-align: center;"}

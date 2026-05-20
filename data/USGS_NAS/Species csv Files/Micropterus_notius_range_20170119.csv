@@ -1,0 +1,12 @@
+Species,HUC8,Origin,PointData
+Micropterus notius,03110102,Native,False
+Micropterus notius,03110205,Native,True
+Micropterus notius,03110206,Native,True
+Micropterus notius,03120003,Native,True
+Micropterus notius,03110103,Introduced,True
+Micropterus notius,03110201,Native,True
+Micropterus notius,03110202,Native,False
+Micropterus notius,03110203,Native,True
+Micropterus notius,03120001,Introduced,True
+Micropterus notius,03110204,Native,False
+Micropterus notius,03120002,Native,False

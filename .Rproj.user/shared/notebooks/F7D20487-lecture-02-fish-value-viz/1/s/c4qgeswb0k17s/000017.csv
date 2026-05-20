@@ -1,0 +1,8 @@
+"0","#| echo: false"
+"0","# Load tidyverse"
+"0","library(tidyverse)"
+"0",""
+"0","# Read in fish data and display taxonomy columns"
+"0","readRDS(""fish-data.RDS"") |>"
+"0","  arrange(SiteNumber) |>"
+"0","  select(SampleID:Count, Width_m, StreamOrder)"

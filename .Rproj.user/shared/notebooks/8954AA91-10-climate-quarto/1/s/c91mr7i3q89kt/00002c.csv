@@ -1,0 +1,5 @@
+"0",""
+"0","# Make boxplot of SampleTypeCode vs log10_Width"
+"0","ggplot(data = sculpins_final, aes(x = SampleTypeCode, y = log10_Width)) +"
+"0","  # Use geom_boxplot for numeric and categorical variables"
+"0","  geom_boxplot()"

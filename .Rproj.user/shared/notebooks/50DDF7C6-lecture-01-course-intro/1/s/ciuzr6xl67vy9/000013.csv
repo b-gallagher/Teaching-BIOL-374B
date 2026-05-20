@@ -1,0 +1,5 @@
+"0","# Import dataset from Canvas"
+"0","fishdata <- readRDS(""fish-data.RDS"")"
+"0",""
+"0","# View dataset"
+"0","fishdata"
