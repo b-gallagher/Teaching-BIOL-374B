@@ -1,4 +1,25 @@
-.Rproj.user
+# ----------------------------------------------------
+# Ignore Word Documents (but keep PDFs)
+# ----------------------------------------------------
+*.docx
+*.doc
+*.~ Kingsoft* # Deletes temporary Word/Office backup files
+~$*.doc* # Ignores Windows temporary owner files for Word
+
+# ----------------------------------------------------
+# Ignore Image Files
+# ----------------------------------------------------
+*.png
+*.jpg
+*.jpeg
+
+# ----------------------------------------------------
+# Ignore Miscellaneous R & RStudio System Files
+# ----------------------------------------------------
 .Rhistory
-.RData
+.Rdata
 .Ruserdata
+.Rproj.user/
+/.quarto/
+
+
