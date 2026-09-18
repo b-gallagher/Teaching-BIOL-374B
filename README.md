@@ -1,0 +1,1 @@
+This project contains files from an "open source course" on fish ecology and data analysis at Whitman College, which taught students how to use R and Quarto. Data were gathered from multiple sources and collated in R, while lectures and assignments were built from reproducible Quarto markdown files. Please feel free to contact me with questions.
